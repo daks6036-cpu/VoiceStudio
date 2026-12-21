@@ -1,0 +1,55 @@
+# ──────────────────────────────────────────────────────────────
+#  smartoai.voicestudio — Docker Compose (full repo, built from source)
+#
+#  Quick start:
+#    export OMNIVOICE_API_KEY="$(openssl rand -hex 32)"
+#    docker compose -f deploy/smartoai/docker-compose.yml up -d --build
+#
+#  The whole repository is built by deploy/Dockerfile: the bun stage compiles
+#  the React web UI (frontend/dist) and the runtime stage installs the Python
+#  backend with the repo's pinned constraints, then serves API + UI on one
+#  port (3900) via backend/docker_entrypoint.py.
+#
+#  Unlike upstream deploy/docker-compose.yml this publishes on 0.0.0.0 so the
+#  LAN can reach it (that is the point of a server deployment). Put a TLS
+#  reverse proxy or an encrypted overlay in front before exposing it beyond
+#  a trusted network. OMNIVOICE_SERVER_MODE=1 relaxes the desktop-only
+#  loopback origin gate so /system/* and /api/settings/* work through NAT.
+# ──────────────────────────────────────────────────────────────
+
+services:
+  smartoai-voicestudio:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+      args:
+        # Default is the CUDA runtime base (runs fine on CPU-only hosts and
+        # stays GPU-ready). For a smaller CPU-only image you can override:
+        #   BASE_IMAGE=ubuntu:24.04
+        # (the dependency install then pulls PyPI torch, which includes CUDA
+        # wheels that run CPU-only as well).
+        BASE_IMAGE: pytorch/pytorch:2.10.0-cuda12.8-cudnn9-runtime
+    image: smartoai-voicestudio:latest
+    container_name: smartoai-voicestudio
+    ports:
+      - "3900:3900"
+    volumes:
+      - smartoai-data:/app/omnivoice_data
+    environment:
+      - HF_HOME=/app/omnivoice_data/huggingface
+      - HF_TOKEN=${HF_TOKEN:-}
+      - OMNIVOICE_DATA_DIR=/app/omnivoice_data
+      - PYTHONPATH=/app/backend
+      - PYTHONUNBUFFERED=1
+      - OMNIVOICE_SERVER_MODE=1
+      - OMNIVOICE_API_KEY=${OMNIVOICE_API_KEY:?export a long random OMNIVOICE_API_KEY (install.sh generates one in deploy/smartoai/.env)}
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:3900/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
+    restart: unless-stopped
+
+volumes:
+  smartoai-data:

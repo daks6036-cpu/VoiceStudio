@@ -203,3 +203,8 @@ backend/assets/samples/demo/dubbing/*.src.wav
 
 # Per-user Visual Studio Code workspace settings.
 /.vscode/settings.json
+
+# smartoai.voicestudio server deployment
+/deploy/smartoai/.env
+/.data/
+/smartoai-voicestudio-full.tar.gz
