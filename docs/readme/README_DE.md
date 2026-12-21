@@ -1,7 +1,7 @@
 <div align="center">
-  <h1><sub><img src="../../docs/logo.png" alt="" width="36" height="36" /></sub> VoiceStudio</h1>
+  <h1><sub><img src="../../docs/logo.png" alt="" width="36" height="36" /></sub> smartoai.voicestudio</h1>
   <p>
-    <a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="Trendshift-Abzeichen, das zeigt, wo VoiceStudio zu den Trend-Repositories zählt" width="220" height="48" /></a>
+    <a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="Trendshift-Abzeichen, das zeigt, wo smartoai.voicestudio zu den Trend-Repositories zählt" width="220" height="48" /></a>
   </p>
   <p>
     <strong>🎉 <a href="https://github.com/debpalash/VoiceStudio/stargazers">100.000 GitHub-Sterne — vielen Dank!</a></strong>
@@ -14,8 +14,8 @@
     <a href="https://github.com/debpalash/VoiceStudio/releases/latest">Herunterladen</a> ·
     <a href="#get-started">Erste Schritte</a> ·
     <a href="#documentation">Dokumentation</a> ·
-    <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">VoiceStudio Pro</a> ·
-    <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">VoiceStudio Cloud</a>
+    <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">smartoai.voicestudio Pro</a> ·
+    <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">smartoai.voicestudio Cloud</a>
   </p>
   <!-- README_LANGUAGES_START -->
   <a id="readme-languages"></a>
@@ -29,7 +29,7 @@
     <a href="https://github.com/debpalash/VoiceStudio/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/debpalash/VoiceStudio/ci.yml?branch=main&amp;style=flat-square&amp;label=build&amp;labelColor=27272a" alt="CI" /></a>
     <a href="https://github.com/debpalash/VoiceStudio/releases/latest"><img src="https://img.shields.io/github/v/release/debpalash/VoiceStudio?style=flat-square&amp;labelColor=27272a&amp;color=52525b" alt="Neueste Veröffentlichung" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-52525b?style=flat-square&amp;labelColor=27272a" alt="AGPL-3.0" /></a>
-    <a href="https://supermetry.com"><img src="https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudio" alt="Aufrufe" /></a>
+    <a href="https://supermetry.com"><img src="https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=smartoai.voicestudio" alt="Aufrufe" /></a>
     <a href="https://discord.gg/bzQavDfVV9"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white" alt="Join Discord" /></a>
   </p>
   <p>
@@ -55,8 +55,8 @@
 <p align="center">
   <a href="https://github.com/debpalash/VoiceStudio/releases/latest"><img src="https://img.shields.io/badge/Herunterladen-993f61?style=for-the-badge&amp;logo=github&amp;logoColor=ffffff" alt="Herunterladen" height="24" /></a>
   <a href="#get-started"><img src="https://img.shields.io/badge/Erste%20Schritte-27272a?style=for-the-badge" alt="Erste Schritte" height="24" /></a>
-  <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/VoiceStudio%20Pro-27272a?style=for-the-badge" alt="VoiceStudio Pro" height="24" /></a>
-  <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/VoiceStudio%20Cloud-27272a?style=for-the-badge" alt="VoiceStudio Cloud" height="24" /></a>
+  <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/smartoai.voicestudio%20Pro-27272a?style=for-the-badge" alt="smartoai.voicestudio Pro" height="24" /></a>
+  <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/smartoai.voicestudio%20Cloud-27272a?style=for-the-badge" alt="smartoai.voicestudio Cloud" height="24" /></a>
 </p>
 
 <a id="what-you-can-do"></a>
@@ -106,7 +106,7 @@ Wählen Sie Ihre Motoren und laden Sie nur die Modelle herunter, die Sie benöti
 - **Erzählen und Stapeln** – Geschichten, Hörbücher und Aufträge in der Warteschlange
 - **Verbinden und automatisieren** – Lokale API, MCP, wiederverwendbare Rezepte und Überwachungsordner
 
-Beginnen Sie mit **VoiceStudio** (Standard, unterstützt von k2-fsa/OmniVoice) oder wählen Sie im Model Manager aus Dutzenden anderer Engines aus. Siehe den [Features- und Engine-Katalog](../../docs/feature-catalog.md).
+Beginnen Sie mit **smartoai.voicestudio** (Standard, unterstützt von k2-fsa/OmniVoice) oder wählen Sie im Model Manager aus Dutzenden anderer Engines aus. Siehe den [Features- und Engine-Katalog](../../docs/feature-catalog.md).
 
 <p align="center"><a href="https://discord.gg/bzQavDfVV9"><img src="../../docs/assets/discord-community.svg" alt="Come say hello! Join us on Discord" height="64" /></a></p>
 
@@ -117,10 +117,10 @@ Alles oben ist kostenlos, läuft auf Ihrer eigenen Hardware und braucht kein Kon
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section"><img src="../assets/voicestudio-pro.svg" alt="" width="56" height="56" align="middle" /></a>&nbsp;&nbsp;<strong><a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">VoiceStudio Pro</a></strong><br /><br />
+      <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section"><img src="../assets/voicestudio-pro.svg" alt="" width="56" height="56" align="middle" /></a>&nbsp;&nbsp;<strong><a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">smartoai.voicestudio Pro</a></strong><br /><br />
       Für bezahlte Kundenprojekte auf mehr als einem Rechner.
       <ul>
-        <li>Eine kommerzielle Lizenz für den Code von VoiceStudio in Ihrer Kundenarbeit, per E-Mail zugestellt</li>
+        <li>Eine kommerzielle Lizenz für den Code von smartoai.voicestudio in Ihrer Kundenarbeit, per E-Mail zugestellt</li>
         <li>Ein Nutzer auf bis zu 3 Geräten gleichzeitig</li>
         <li>Aufträge an Ihre anderen GPUs senden, während Ihre Projekte lokal bleiben</li>
         <li>Neue Funktionen und Korrekturen zuerst</li>
@@ -129,7 +129,7 @@ Alles oben ist kostenlos, läuft auf Ihrer eigenen Hardware und braucht kein Kon
       <strong><a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">Pro-Tarife ansehen →</a></strong>
     </td>
     <td width="50%" valign="top">
-      <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section"><img src="../assets/voicestudio-cloud.svg" alt="" width="56" height="56" align="middle" /></a>&nbsp;&nbsp;<strong><a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">VoiceStudio Cloud</a></strong><br /><br />
+      <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section"><img src="../assets/voicestudio-cloud.svg" alt="" width="56" height="56" align="middle" /></a>&nbsp;&nbsp;<strong><a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">smartoai.voicestudio Cloud</a></strong><br /><br />
       Eine gehostete Sprach- und Synchronisations-API, kommt bald. Keine GPU nötig.
       <ul>
         <li>Sprachausgabe, Stimmengestaltung und Stimmenklonen mit Einwilligung</li>
@@ -171,7 +171,7 @@ brew install --cask debpalash/tap/voicestudio
 <details>
 <summary>DMG</summary>
 
-Laden Sie die DMG-Datei für Ihren Mac herunter, öffnen Sie sie und ziehen Sie VoiceStudio in den Ordner „Programme“ (Applications).
+Laden Sie die DMG-Datei für Ihren Mac herunter, öffnen Sie sie und ziehen Sie smartoai.voicestudio in den Ordner „Programme“ (Applications).
 
 [Herunterladen](https://github.com/debpalash/VoiceStudio/releases/latest) · [Anleitung](../../docs/install/macos.md)
 
@@ -189,14 +189,14 @@ curl -fsSL https://voicestudio.sh/install | sh
 <details>
 <summary>Intel Mac · Remote-Backend · Limited</summary>
 
-Die App-Benutzeroberfläche läuft auf Intel; Verbinden Sie es mit einem VoiceStudio-Backend auf einem anderen Computer.
+Die App-Benutzeroberfläche läuft auf Intel; Verbinden Sie es mit einem smartoai.voicestudio-Backend auf einem anderen Computer.
 
 [Anleitung](../../docs/install/macos.md)
 
 </details>
 
 > [!NOTE]
-> Unter macOS bedeutet „VoiceStudio ist beschädigt und kann nicht geöffnet werden“, dass Gatekeeper die App blockiert hat. Die heruntergeladene Datei ist dadurch nicht beschädigt. [Gatekeeper-Problem beheben](../../docs/install/macos.md#gatekeeper-quarantine).
+> Unter macOS bedeutet „smartoai.voicestudio ist beschädigt und kann nicht geöffnet werden“, dass Gatekeeper die App blockiert hat. Die heruntergeladene Datei ist dadurch nicht beschädigt. [Gatekeeper-Problem beheben](../../docs/install/macos.md#gatekeeper-quarantine).
 
 </blockquote>
 
@@ -286,7 +286,7 @@ Laden Sie `.deb` in den aktuellen Ordner herunter und installieren Sie es dann:
 [Herunterladen](https://github.com/debpalash/VoiceStudio/releases/latest)
 
 ```sh
-sudo apt install ./VoiceStudio-*-linux-x64.deb
+sudo apt install ./smartoai.voicestudio-*-linux-x64.deb
 ```
 
 </details>
@@ -318,8 +318,8 @@ Laden Sie das AppImage in den aktuellen Ordner herunter und starten Sie es dann:
 [Herunterladen](https://github.com/debpalash/VoiceStudio/releases/latest)
 
 ```sh
-chmod +x VoiceStudio-*-linux-x64.AppImage
-./VoiceStudio-*-linux-x64.AppImage
+chmod +x smartoai.voicestudio-*-linux-x64.AppImage
+./smartoai.voicestudio-*-linux-x64.AppImage
 ```
 
 </details>
@@ -331,7 +331,7 @@ Rufen Sie die FHS-Entwicklungsumgebung des Repositorys auf und führen Sie sie d
 
 ```sh
 git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+cd smartoai.voicestudio
 nix develop .#fhs
 bun run dev
 ```
@@ -392,12 +392,12 @@ Android 10+ · Vorschau · Auf dem Gerät, offline nach Modell-Download.
 [APK herunterladen](https://github.com/debpalash/VoiceStudio/releases/latest) · [Anleitung](../../docs/mobile.md#install)
 
 <details>
-<summary>F-Droid · VoiceStudio-Repository</summary>
+<summary>F-Droid · smartoai.voicestudio-Repository</summary>
 
 Fügen Sie dieses Repository in einem F-Droid-kompatiblen Client hinzu; Überprüfen Sie den Fingerabdruck in der Anleitung.
 
 ```text
-https://debpalash.github.io/VoiceStudio/fdroid/repo
+https://debpalash.github.io/smartoai.voicestudio/fdroid/repo
 ```
 
 [Anleitung](../../store/fdroid/README.md)
@@ -413,7 +413,7 @@ Fügen Sie diese Quelle in Obtainium hinzu oder importieren Sie die bereitgestel
 https://github.com/debpalash/VoiceStudio
 ```
 
-[Konfiguration importieren](https://debpalash.github.io/VoiceStudio/obtainium.json)
+[Konfiguration importieren](https://debpalash.github.io/smartoai.voicestudio/obtainium.json)
 
 </details>
 
@@ -421,7 +421,7 @@ https://github.com/debpalash/VoiceStudio
 <summary>Über USB mit adb installieren</summary>
 
 ```sh
-adb install -r VoiceStudio-*-android.apk
+adb install -r smartoai.voicestudio-*-android.apk
 ```
 
 </details>
@@ -471,7 +471,7 @@ Wenn `voicestudio.sh` nicht erreichbar ist, führen Sie das Skript direkt aus de
 
 ```bash
 git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+cd smartoai.voicestudio
 bun run dev
 ```
 
@@ -482,7 +482,7 @@ Siehe [Electron-Einrichtung](../../electron/README.md).
 **Mit einem Codierungsagenten** (Claude Code, Codex, Cursor, …) fügen Sie Folgendes ein:
 
 ```text
-Install the VoiceStudio app on this device and verify it works, following
+Install the smartoai.voicestudio app on this device and verify it works, following
 https://github.com/debpalash/VoiceStudio/blob/main/docs/install/agent.md
 ```
 
@@ -511,7 +511,7 @@ Agenten-Skills: `npx skills add debpalash/VoiceStudio` (**voicestudio** für Aud
 
 ## Sponsoren
 
-VoiceStudio ist kostenlos und setzt keine kostenpflichtige Cloud voraus. Sponsoren ermöglichen die Weiterentwicklung und Veröffentlichung: Sie finanzieren die Arbeit der Maintainer, Testhardware, Codesignierung und die Infrastruktur für Releases.
+smartoai.voicestudio ist kostenlos und setzt keine kostenpflichtige Cloud voraus. Sponsoren ermöglichen die Weiterentwicklung und Veröffentlichung: Sie finanzieren die Arbeit der Maintainer, Testhardware, Codesignierung und die Infrastruktur für Releases.
 
 <p>
     <a href="https://github.com/debpalash/OpenGTM?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/sponsors/opengtm-dark.svg" /><img src="../../docs/sponsors/opengtm.svg" alt="OpenGTM" height="48" align="middle" /></picture></a>
@@ -528,7 +528,7 @@ Für Sponsoring-Anfragen wenden Sie sich bitte an [sponsor@voicestudio.sh](mailt
 
 ## Andere Projekte
 
-Weitere Open-Source-Tools von den Entwicklern von VoiceStudio.
+Weitere Open-Source-Tools von den Entwicklern von smartoai.voicestudio.
 
 - **[OpenGTM](https://opengtm.palash.dev/?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** – Finden und bereichern Sie Unternehmen und Menschen in einem selbst gehosteten Go-to-Market-Workspace. [Quelle](https://github.com/debpalash/OpenGTM).
 - **[Opal](https://opal.palash.dev/?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** – Sehen, streamen und durchsuchen Sie Ihre Medien in einem nativen Open-Source-Player. [Quelle](https://github.com/debpalash/Opal).
@@ -570,9 +570,9 @@ Vielen Dank an alle, die Code, Berichte, Übersetzungen und Ideen senden. [Alle 
 ## Community-Tutorials
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=I-u-A-oisIU&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/I-u-A-oisIU/hqdefault.jpg" alt="VoiceStudio tutorial by Nafay 3D on YouTube" width="30%" /></a>
-  <a href="https://www.youtube.com/watch?v=hsLRbXLBP4U&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/hsLRbXLBP4U/hqdefault.jpg" alt="VoiceStudio tutorial by Samuel Gregory on YouTube" width="30%" /></a>
-  <a href="https://www.youtube.com/watch?v=2KemGhEI0Ck&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/2KemGhEI0Ck/hqdefault.jpg" alt="VoiceStudio tutorial by kilObit on YouTube" width="30%" /></a><br />
+  <a href="https://www.youtube.com/watch?v=I-u-A-oisIU&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/I-u-A-oisIU/hqdefault.jpg" alt="smartoai.voicestudio tutorial by Nafay 3D on YouTube" width="30%" /></a>
+  <a href="https://www.youtube.com/watch?v=hsLRbXLBP4U&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/hsLRbXLBP4U/hqdefault.jpg" alt="smartoai.voicestudio tutorial by Samuel Gregory on YouTube" width="30%" /></a>
+  <a href="https://www.youtube.com/watch?v=2KemGhEI0Ck&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/2KemGhEI0Ck/hqdefault.jpg" alt="smartoai.voicestudio tutorial by kilObit on YouTube" width="30%" /></a><br />
   <sub>Nafay 3D · Samuel Gregory · kilObit</sub>
 </p>
 

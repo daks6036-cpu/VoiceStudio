@@ -6,7 +6,7 @@
 > now lives in `electron/src/shared/`. Existing Tauri installs: see the
 > [migration guide](electron-migration.md).
 
-Open VoiceStudio Gallery from the cloning sidebar or command search. Archetypes,
+Open smartoai.voicestudio Gallery from the cloning sidebar or command search. Archetypes,
 Community and My Imports switch in the page header, so each section's own filters
 sit directly beneath it. Browse the
 existing local archetype catalogue by category, search it, and load more results.

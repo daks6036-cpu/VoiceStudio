@@ -99,12 +99,12 @@ Facts the cases rely on (checked in code):
 - `test-results/` is already gitignored.
 
 The temp profile path contains a space and non-ASCII Latin characters
-(e.g. `VoiceStudio Tëst <random>`), so Windows and macOS path-encoding bugs in
+(e.g. `smartoai.voicestudio Tëst <random>`), so Windows and macOS path-encoding bugs in
 user-data handling show up. CJK text stays out of tests (localization rule).
 
 Test cases, identical expectations on every OS:
 
-1. **Launch and bridge**: first window opens; title is VoiceStudio; the preload
+1. **Launch and bridge**: first window opens; title is smartoai.voicestudio; the preload
    bridge `window.voicestudio` exposes its namespaces; `window.voicestudio.app.platform`
    equals the real `process.platform` (no fake).
 2. **First run**: with a fresh profile and nothing seeded, the setup gate shows.

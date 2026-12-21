@@ -20,7 +20,7 @@ const CORPUS: [string, FailureEvidence, InstallFailureCode][] = [
       stage: 'setup_required',
       message: 'Runtime setup exited with code 1; the import check stopped while importing "faster_whisper"',
       logLines: [
-        'OSError: [WinError 1114] A dynamic link library (DLL) initialization routine failed. Error loading "~\\AppData\\Roaming\\VoiceStudio\\runtime\\project\\.venv\\Lib\\site-packages\\torch\\lib\\c10.dll" or one of its dependencies.',
+        'OSError: [WinError 1114] A dynamic link library (DLL) initialization routine failed. Error loading "~\\AppData\\Roaming\\smartoai.voicestudio\\runtime\\project\\.venv\\Lib\\site-packages\\torch\\lib\\c10.dll" or one of its dependencies.',
       ],
     },
     'SYSTEM_LIBRARY_PROBLEM',
@@ -95,7 +95,7 @@ const CORPUS: [string, FailureEvidence, InstallFailureCode][] = [
     {
       stage: 'failed',
       message:
-        'The Python environment in D:\\VoiceStudio-main\\VoiceStudio-main is missing (no .venv\\Scripts\\python.exe). Open a terminal in D:\\VoiceStudio-main\\VoiceStudio-main, run `bun run setup:api`, wait for it to finish, then press Retry.',
+        'The Python environment in D:\\smartoai.voicestudio-main\\smartoai.voicestudio-main is missing (no .venv\\Scripts\\python.exe). Open a terminal in D:\\smartoai.voicestudio-main\\smartoai.voicestudio-main, run `bun run setup:api`, wait for it to finish, then press Retry.',
     },
     'SOURCE_ENV_INCOMPLETE',
   ],
@@ -103,7 +103,7 @@ const CORPUS: [string, FailureEvidence, InstallFailureCode][] = [
     '#3704 port conflict',
     {
       stage: 'port_in_use',
-      message: 'Port 3900 is already in use by another application, and VoiceStudio could not free it.',
+      message: 'Port 3900 is already in use by another application, and smartoai.voicestudio could not free it.',
     },
     'PORT_IN_USE',
   ],

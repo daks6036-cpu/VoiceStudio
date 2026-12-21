@@ -237,7 +237,7 @@ it.each([false, true])(
             ram_free_gb: 8,
           }),
       );
-      const prefix = String.raw`C:\Users\private-user\VoiceStudio\runtime\project`;
+      const prefix = String.raw`C:\Users\private-user\smartoai.voicestudio\runtime\project`;
       const dump = [
         'Windows fatal exception: access violation',
         'Thread 0x111 (most recent call first):',
@@ -298,7 +298,7 @@ it.each([false, true])(
       expect(body).toContain('NATIVE_ACCESS_VIOLATION');
       expect(body).toContain('Version: 0.5.8');
       expect(body).toContain('Device: cpu');
-      expect(body).toContain('**App:** VoiceStudio');
+      expect(body).toContain('**App:** smartoai.voicestudio');
       expect(body.indexOf('_materialize_copy')).toBeLessThan(
         body.indexOf('## Current backend failure'),
       );
@@ -349,7 +349,7 @@ it('names the exact build, not just the version', async () => {
   await submitReport();
   await waitFor(() => expect(mock.open).toHaveBeenCalledTimes(1));
   const body = new URL(mock.open.mock.calls[0]![0]).searchParams.get('body')!;
-  expect(body).toMatch(/\*\*App:\*\* VoiceStudio \S+ \(build [0-9a-f]{9}\)/);
+  expect(body).toMatch(/\*\*App:\*\* smartoai.voicestudio \S+ \(build [0-9a-f]{9}\)/);
 });
 it('describes the machine and runtime from the app when the backend never started (#3156)', async () => {
   mock.api.mockRejectedValue(new Error('offline'));

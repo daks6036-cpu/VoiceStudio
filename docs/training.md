@@ -56,7 +56,7 @@ Set `resume_from_checkpoint` in your training config to resume from an existing 
 
 ## Initializing from a Pretrained Model
 
-To start training from a pretrained VoiceStudio checkpoint (for fine-tuning):
+To start training from a pretrained smartoai.voicestudio checkpoint (for fine-tuning):
 
 ```json
 {

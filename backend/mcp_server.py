@@ -1,5 +1,5 @@
 """
-VoiceStudio MCP Server — expose voice synthesis as AI-agent tools.
+smartoai.voicestudio MCP Server — expose voice synthesis as AI-agent tools.
 
 Run standalone:
     python -m backend.mcp_server          # stdio transport (Claude Desktop)
@@ -199,13 +199,13 @@ def _raise_for_backend_status(response) -> None:
                 phrase = ""
             raise httpx.HTTPStatusError(
                 _public_error_text(
-                    f"VoiceStudio returned HTTP {response.status_code} {phrase} for "
+                    f"smartoai.voicestudio returned HTTP {response.status_code} {phrase} for "
                     f"{response.request.method} {response.request.url.path}"
                 ), request=error.request, response=error.response,
             ) from None
 
     raise httpx.HTTPStatusError(
-        f"VoiceStudio returned HTTP {response.status_code} for "
+        f"smartoai.voicestudio returned HTTP {response.status_code} for "
         f"{response.request.method} {response.request.url.path}: {detail}",
         request=response.request,
         response=response,
@@ -795,9 +795,9 @@ def create_mcp_server(app=None):
     """
     FastMCP = _ensure_mcp()
     mcp = FastMCP(
-        "VoiceStudio",
+        "smartoai.voicestudio",
         instructions=(
-            "AI-agent interface for VoiceStudio — voice cloning, "
+            "AI-agent interface for smartoai.voicestudio — voice cloning, "
             "voice design, and video dubbing in 646 languages."
         ),
     )
@@ -907,7 +907,7 @@ def create_mcp_server(app=None):
         return decoded
 
     def _request_failure(exc: Exception) -> str:
-        return json.dumps({"error": f"VoiceStudio backend request failed: {exc}"})
+        return json.dumps({"error": f"smartoai.voicestudio backend request failed: {exc}"})
 
     # ── Tools ───────────────────────────────────────────────────────────
 
@@ -1049,7 +1049,7 @@ def create_mcp_server(app=None):
     async def list_languages() -> str:
         """List a sample of supported TTS languages.
 
-        VoiceStudio supports 646 languages. This returns the most popular ones
+        smartoai.voicestudio supports 646 languages. This returns the most popular ones
         plus a note about the full count.
         """
         return (
@@ -1104,7 +1104,7 @@ def create_mcp_server(app=None):
 
     @mcp.tool()
     async def check_health() -> str:
-        """Check if the VoiceStudio backend is running and what GPU device is active."""
+        """Check if the smartoai.voicestudio backend is running and what GPU device is active."""
         info = await _api_get("/health")
         return json.dumps(info)
 
@@ -1341,7 +1341,7 @@ def mount_mcp(app) -> bool:
 # ── CLI entrypoint ──────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description="VoiceStudio MCP Server")
+    parser = argparse.ArgumentParser(description="smartoai.voicestudio MCP Server")
     parser.add_argument(
         "--sse", action="store_true",
         help="Use SSE transport instead of stdio (for remote agents)",

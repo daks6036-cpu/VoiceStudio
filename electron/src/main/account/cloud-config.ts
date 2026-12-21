@@ -1,5 +1,5 @@
 /**
- * VoiceStudio Cloud endpoints, one block per environment in `config/account.json`.
+ * smartoai.voicestudio Cloud endpoints, one block per environment in `config/account.json`.
  * Interactive sign-in starts on the dashboard, which owns session freshness and approval.
  * Zitadel remains the issuer for app token refresh and revocation.
  */
@@ -68,7 +68,7 @@ export function dashboardLinks(env: CloudEnvironment): {
 /**
  * Sign-in is offered wherever the environment has a client to sign in with: production and
  * dev always do; a local stack needs VOICESTUDIO_CLOUD_CLIENT_ID. Each user still turns
- * accounts on themselves (off by default), and nothing contacts VoiceStudio Cloud until then.
+ * accounts on themselves (off by default), and nothing contacts smartoai.voicestudio Cloud until then.
  */
 export function cloudAccountsAvailable(env: CloudEnvironment): boolean {
   return env.clientId !== '';

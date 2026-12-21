@@ -1,6 +1,6 @@
 # Local speech platform
 
-VoiceStudio is both a desktop dictation app and a headless local speech
+smartoai.voicestudio is both a desktop dictation app and a headless local speech
 service. The desktop app owns microphone capture, the dictation shortcut and
 native insertion; the Python backend keeps ASR models warm and exposes the
 audio data plane to any other interface.

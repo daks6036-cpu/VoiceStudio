@@ -146,7 +146,7 @@ const MANAGED_CHILDREN = new Set([
 ]);
 
 // Folders the OS (or the installer) keeps per-app directories in. A bare app-named
-// directory anywhere else, such as ~/Documents/VoiceStudio, is the user's own unless it
+// directory anywhere else, such as ~/Documents/smartoai.voicestudio, is the user's own unless it
 // carries the app's signature.
 const APP_PARENTS = new Set([
   'application support',
@@ -220,7 +220,7 @@ export function strictlyWithin(path: string, root: string): boolean {
 }
 
 /**
- * The model cache is VoiceStudio's own only when it is a dedicated folder strictly inside
+ * The model cache is smartoai.voicestudio's own only when it is a dedicated folder strictly inside
  * a valid app data root. The same folder reached under two roles (data and models pointed
  * at one cache, through a symlink, junction, case or trailing-slash alias) or a cache that
  * contains the data folder stays shared, so deleting it is always an explicit opt-in (#3512).

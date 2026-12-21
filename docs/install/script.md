@@ -1,7 +1,7 @@
 # Shell installer (Electron)
 
 The shell installer supports macOS (Apple Silicon and Intel) and Linux x64.
-On Windows, download the `VoiceStudio-…-win-x64.exe` installer (or
+On Windows, download the `smartoai.voicestudio-…-win-x64.exe` installer (or
 `…-win-arm64.exe` on a Snapdragon/ARM PC) from
 [Releases](https://github.com/debpalash/VoiceStudio/releases).
 
@@ -31,8 +31,8 @@ curl -fsSL https://voicestudio.sh/install | sh -s -- --main
 ```
 
 `--source` is an alias for `--main`. It cannot be combined with `--version`.
-Release packages are named `VoiceStudio-<version>-<os>-<arch>`; the installers
-still find the `VoiceStudio-Electron-*` names that releases up to v0.5.7-beta.3 used.
+Release packages are named `smartoai.voicestudio-<version>-<os>-<arch>`; the installers
+still find the `smartoai.voicestudio-Electron-*` names that releases up to v0.5.7-beta.3 used.
 After downloading the script for inspection, the equivalent local commands are
 `sh scripts/install.sh`, `sh scripts/install.sh --version X.Y.Z`, and
 `sh scripts/install.sh --main`.
@@ -53,25 +53,25 @@ Missing packages, missing checksums, and checksum mismatches stop installation.
 The frozen `latest.json` Tauri updater feed is not used. Releases without an
 Electron package cannot be installed through this script.
 
-Quit VoiceStudio completely before replacing it (Command-Q on macOS). The shell
+Quit smartoai.voicestudio completely before replacing it (Command-Q on macOS). The shell
 installer refuses to replace or uninstall a running app when `pgrep` is available,
 and checks again before replacing files. macOS refreshes the installed app's
 Launch Services registration so Launchpad can find the new version.
-macOS installs `VoiceStudio.app` in
+macOS installs `smartoai.voicestudio.app` in
 `/Applications`, or `~/Applications` if `/Applications` is not writable.
 On macOS the installer also clears the `com.apple.quarantine` flag and, when
 `codesign --verify --deep --strict` fails (releases shipped before the build
 signed ad hoc, #2763), re-signs the bundle ad hoc so Gatekeeper does not report
 "damaged". A valid or notarized signature is never touched. On an Intel Mac it
 prints that the local backend needs Apple Silicon.
-Linux installs the AppImage as `~/.local/bin/VoiceStudio`. Current builds expose
+Linux installs the AppImage as `~/.local/bin/smartoai.voicestudio`. Current builds expose
 the package's unified `voicestudio` command through `~/.local/bin` on macOS and
 Linux and configure PATH for Bash, Zsh, POSIX and Fish shells.
 No separate Python installation is required. An existing custom launcher is
 preserved: conflicting ownership stops installation before replacing the app;
 see [Terminal command](#terminal-command). A command already
 owned by the Python CLI package is retained. On a case-insensitive filesystem,
-where `voicestudio` and `VoiceStudio` are the same file, the AppImage itself is the
+where `voicestudio` and `smartoai.voicestudio` are the same file, the AppImage itself is the
 command; a Python CLI command there stops installation instead of being
 overwritten (choose another `VOICESTUDIO_INSTALL_DIR`).
 Current Electron source builds also read archived setup configuration for custom
@@ -96,7 +96,7 @@ aligned fields and indented sections. Piped to another program, tables become
 complete tab-separated rows without a header (`voicestudio voices list | cut -f2`).
 Add `--json` for the raw result as machine-readable output on stdout
 (errors then go to stderr as JSON with a stable `code`). Exit codes: `0` success,
-`1` failure, `2` invalid usage, `3` from `status` when VoiceStudio is not running.
+`1` failure, `2` invalid usage, `3` from `status` when smartoai.voicestudio is not running.
 `settings get` with no name shows every setting.
 
 Tab completion covers commands, options and fixed values. Enable it once in your
@@ -123,19 +123,19 @@ no longer listed: `voices inspect` → `voices show-file`, `voices reference get
 
 Commands print readable text. Add `--json` for scripts: results go to stdout as
 JSON and errors to stderr as `{"error": {"code": …, "message": …}}`, with stable
-codes. `voicestudio status` exits 0 when VoiceStudio is running and 3 when it is
+codes. `voicestudio status` exits 0 when smartoai.voicestudio is running and 3 when it is
 not (with `{"running": false}` under `--json`); usage errors exit 2 and other
 failures 1. `voicestudio settings get` with no name shows every setting.
 
-Every other command talks to the app's backend over HTTP. If VoiceStudio is not
+Every other command talks to the app's backend over HTTP. If smartoai.voicestudio is not
 running, a command that creates or changes something (`speak`, `voices list`,
 `dub`, `settings set`, …) starts the app **in the background, without a window**,
 waits for its backend and then runs; the first such command prints
-`Starting VoiceStudio in the background…` on stderr. The app starts its backend
+`Starting smartoai.voicestudio in the background…` on stderr. The app starts its backend
 exactly as it does when you open it, so engines, settings and the port are the
 same. While it runs in the background it shows its tray (menu bar) icon.
 
-- Opening VoiceStudio from the menu, dock, tray or `voicestudio` shows a window in
+- Opening smartoai.voicestudio from the menu, dock, tray or `voicestudio` shows a window in
   that same app; nothing restarts. Closing the window returns it to the background.
 - After 10 minutes with no window, no requests and no running work (dubs, batches,
   downloads, installs, calls), the background app quits. Set
@@ -143,10 +143,10 @@ same. While it runs in the background it shows its tray (menu bar) icon.
 - `voicestudio stop` quits it now. It never closes a window you have open, and it
   does not stop a backend started some other way (a source checkout or Docker).
 - `status`, connectivity tests and questions about live state (loaded models,
-  running jobs, sharing, calls) report that VoiceStudio is stopped instead of
+  running jobs, sharing, calls) report that smartoai.voicestudio is stopped instead of
   starting it.
 - If setup is not finished or the backend cannot start, the command says so and
-  asks you to open VoiceStudio, instead of waiting.
+  asks you to open smartoai.voicestudio, instead of waiting.
 - Background work (`dub upload`, `dub ingest`, `dub generate`) runs to the end:
   progress goes to stderr, a failed or cancelled task exits 1, and Ctrl+C also
   stops the task. `dub generate --output FILE` saves the dubbed audio track.
@@ -169,7 +169,7 @@ server, run a backend yourself and pass `--url`.
 
 On macOS and Linux direct downloads, the app links `~/.local/bin/voicestudio` when
 it starts. On the first launch, if new terminals would not find `~/.local/bin`,
-it also adds a marked block (`# VoiceStudio terminal command`) to your shell
+it also adds a marked block (`# smartoai.voicestudio terminal command`) to your shell
 profiles, as Windows installers and Linux packages put the command on PATH
 themselves. It does this once: if you remove the block, it stays removed, and
 **Settings → General → Terminal command → Add to terminal** adds it back.
@@ -198,7 +198,7 @@ installation failure restores the previous command. Native executables are not
 replaced. `--no-modify-path` disables shell configuration changes.
 
 `version --verbose` reports how the app is installed and how it updates, offline.
-`update` opens VoiceStudio at **Settings → Updates**, where the app's own updater
+`update` opens smartoai.voicestudio at **Settings → Updates**, where the app's own updater
 checks GitHub Releases on its saved channel and downloads, verifies and installs
 an update, the same as from the app. The terminal command makes no update
 request of its own, and otherwise contacts only the backend it is connected to;
@@ -210,14 +210,14 @@ or pip does not make either tool responsible for updating the application.
 
 ## Uninstall
 
-Quit VoiceStudio, then run:
+Quit smartoai.voicestudio, then run:
 
 ```sh
 curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall
 ```
 
 On macOS this removes the Electron app from `/Applications` and `~/Applications`;
-on Linux it removes the script-installed `~/.local/bin/VoiceStudio` AppImage.
+on Linux it removes the script-installed `~/.local/bin/smartoai.voicestudio` AppImage.
 It also removes its own command symlink, leaving independently installed CLI
 packages and custom launchers alone. Shared PATH entries remain available to
 other tools.
@@ -237,7 +237,7 @@ $env:VOICESTUDIO_INSTALL_MODE='uninstall'; irm https://voicestudio.sh/install.ps
 Windows skips archived Tauri registry entries and opens one verified Electron uninstall wizard.
 Use `-Silent` for unattended Windows install/uninstall (for example, CI); interactive setup remains the default. All platforms preserve
 settings, projects, backend environments and models. To delete app data, use
-VoiceStudio's in-app data-removal confirmation **before** uninstalling; the CLI
+smartoai.voicestudio's in-app data-removal confirmation **before** uninstalling; the CLI
 does not guess custom storage locations or delete shared model caches.
 
 ## Building main

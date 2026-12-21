@@ -1,6 +1,6 @@
 # Desktop updates
 
-VoiceStudio's desktop app follows **Stable** releases unless you opt in to
+smartoai.voicestudio's desktop app follows **Stable** releases unless you opt in to
 **Beta**. It checks for an
 update about 10 seconds after launch and every six hours while it stays open.
 A check that fails is retried after one hour, then two, then four, and back to
@@ -53,14 +53,14 @@ release.
 Downloads continue while synthesis, transcription or dubbing work runs. A
 download that receives no data for 45 seconds is cancelled and retried once;
 if it still fails, **Retry** starts it again and **Download manually** opens
-the version's GitHub release page. VoiceStudio only offers **Restart** after
+the version's GitHub release page. smartoai.voicestudio only offers **Restart** after
 the package has downloaded and passed the updater's checksum verification.
 Restarting while work runs asks first ("Restarting will stop running
 tasks"); drafts are flushed before the restart.
 Update status stays available until the window closes, including while the
 local engine is shutting down for the restart.
 
-A verified update also installs when you quit VoiceStudio on macOS, Windows
+A verified update also installs when you quit smartoai.voicestudio on macOS, Windows
 and the Linux AppImage, so **Later** just hides the prompt for that version.
 A `.deb` install does not install on quit, because installing needs an
 administrator prompt: use **Restart**, or install the newer `.deb`. If an
@@ -106,7 +106,7 @@ immutable URLs; they never offer Electron installers. Move to Electron with the
 Your voices, projects, history, and settings live in a SQLite database
 (`omnivoice.db`) outside the app bundle, so replacing the app never touches
 them. On the **first launch of an updated build**, if the new version needs a
-database schema upgrade, VoiceStudio:
+database schema upgrade, smartoai.voicestudio:
 
 1. **Backs up the database first** — a consistent snapshot is written next to
    it as `omnivoice.db.backup-<version>-<n>` before any migration runs. The

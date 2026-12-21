@@ -16,7 +16,7 @@ import { useAccount } from '@/features/account/use-account';
 import { runRendererTask } from '@/lib/global-error-recovery';
 import { cn } from '@/lib/utils';
 
-/** The profile photo from VoiceStudio Cloud, else initials, else a person icon. */
+/** The profile photo from smartoai.voicestudio Cloud, else initials, else a person icon. */
 function Avatar({ name, url, large }: { name: string; url: string | null; large?: boolean }) {
   const box = large ? 'size-10 text-sm' : 'size-6 text-[11px]';
   if (url)

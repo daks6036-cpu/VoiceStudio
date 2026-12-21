@@ -22,7 +22,7 @@ export function SupportShortcut({
   const { t } = useTranslation();
   const { state } = useAccount();
   // Two states: a Pro account sees "Get Pro app" (dashboard download page, the
-  // open-source app and VoiceStudio Pro being different builds, #4284); everyone
+  // open-source app and smartoai.voicestudio Pro being different builds, #4284); everyone
   // else, signed in or not, sees "Get Pro" (plans page).
   const signedIn = !!(state?.available && state.accountEnabled && state.signedIn);
   const proDownload = signedIn && isProPlan(state?.plan) ? state?.links?.proDownload : undefined;

@@ -195,7 +195,7 @@ class AppDiagnosticTransport:
             from core.version import APP_VERSION
             connection.request('POST', '/api/public/v1/app-events', _body(self.destination, events), {
                 'Content-Type': 'application/json', 'X-Supermetry-Key': self.destination['ingest_key'],
-                'User-Agent': f'VoiceStudio/{APP_VERSION} ({normalized_platform(platform.system())}; {normalized_arch(platform.machine())})',
+                'User-Agent': f'smartoai.voicestudio/{APP_VERSION} ({normalized_platform(platform.system())}; {normalized_arch(platform.machine())})',
             })
             response = connection.getresponse()
             raw = response.read(_MAX_BODY + 1)

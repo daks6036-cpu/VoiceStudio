@@ -68,12 +68,12 @@ function rootUntouched() {
 
 describe('installed update download cleanup', () => {
   test('reads the version from every platform artifact name', () => {
-    expect(pendingUpdateVersion('VoiceStudio-0.5.8-beta.3-mac-arm64.zip')).toBe('0.5.8-beta.3');
-    expect(pendingUpdateVersion('VoiceStudio-0.5.8-win-x64.exe')).toBe('0.5.8');
-    expect(pendingUpdateVersion('VoiceStudio-0.5.8-linux-x64.AppImage')).toBe('0.5.8');
-    expect(pendingUpdateVersion('VoiceStudio-Electron-0.5.6-mac-x64.zip')).toBe('0.5.6');
+    expect(pendingUpdateVersion('smartoai.voicestudio-0.5.8-beta.3-mac-arm64.zip')).toBe('0.5.8-beta.3');
+    expect(pendingUpdateVersion('smartoai.voicestudio-0.5.8-win-x64.exe')).toBe('0.5.8');
+    expect(pendingUpdateVersion('smartoai.voicestudio-0.5.8-linux-x64.AppImage')).toBe('0.5.8');
+    expect(pendingUpdateVersion('smartoai.voicestudio-Electron-0.5.6-mac-x64.zip')).toBe('0.5.6');
     expect(pendingUpdateVersion('latest.exe')).toBeNull();
-    expect(pendingUpdateVersion('VoiceStudio-0.5.8-rc.1-mac-arm64.zip')).toBeNull();
+    expect(pendingUpdateVersion('smartoai.voicestudio-0.5.8-rc.1-mac-arm64.zip')).toBeNull();
   });
 
   test.each([
@@ -82,7 +82,7 @@ describe('installed update download cleanup', () => {
     ['a beta of the running stable', '0.5.8-beta.3-win-x64.exe', '0.5.8'],
     ['an older stable', '0.5.7-linux-x64.AppImage', '0.5.8-beta.1'],
   ])('removes a download of %s', async (_label, artifact, running) => {
-    await download(`VoiceStudio-${artifact}`);
+    await download(`smartoai.voicestudio-${artifact}`);
     expect(await removeStalePendingUpdate(pending, running, compareAppVersions)).toBe(true);
     expect(existsSync(pending)).toBe(false);
     rootUntouched();
@@ -93,7 +93,7 @@ describe('installed update download cleanup', () => {
     ['the stable after a beta', '0.5.8-win-x64.exe', '0.5.8-beta.3'],
     ['a newer patch', '0.5.9-linux-x64.AppImage', '0.5.8'],
   ])('keeps a ready download of %s', async (_label, artifact, running) => {
-    const file = await download(`VoiceStudio-${artifact}`);
+    const file = await download(`smartoai.voicestudio-${artifact}`);
     expect(await removeStalePendingUpdate(pending, running, compareAppVersions)).toBe(false);
     expect(existsSync(file)).toBe(true);
     expect(existsSync(join(pending, 'update-info.json'))).toBe(true);
@@ -104,15 +104,15 @@ describe('installed update download cleanup', () => {
     ['missing', null],
     ['garbled', '{not json'],
     ['without a file name', '{"sha512":"abc"}'],
-    ['with a path for a file name', '{"fileName":"../VoiceStudio-0.5.1-mac-arm64.zip"}'],
+    ['with a path for a file name', '{"fileName":"../smartoai.voicestudio-0.5.1-mac-arm64.zip"}'],
     ['with an unknown file name', '{"fileName":"update.zip"}'],
     ['null', 'null'],
   ])('tolerates update info that is %s', async (_label, info) => {
     mkdirSync(pending, { recursive: true });
-    writeFileSync(join(pending, 'VoiceStudio-0.5.1-mac-arm64.zip'), 'payload');
+    writeFileSync(join(pending, 'smartoai.voicestudio-0.5.1-mac-arm64.zip'), 'payload');
     if (info !== null) writeFileSync(join(pending, 'update-info.json'), info);
     expect(await removeStalePendingUpdate(pending, '0.5.8', compareAppVersions)).toBe(false);
-    expect(existsSync(join(pending, 'VoiceStudio-0.5.1-mac-arm64.zip'))).toBe(true);
+    expect(existsSync(join(pending, 'smartoai.voicestudio-0.5.1-mac-arm64.zip'))).toBe(true);
     rootUntouched();
   });
 
@@ -129,7 +129,7 @@ describe('installed update download cleanup', () => {
       configOnDisk: {
         value: Promise.resolve({ updaterCacheDirName: 'voicestudio-electron-updater' }),
       },
-      app: { baseCachePath: getAppCacheDir(), name: 'VoiceStudio' },
+      app: { baseCachePath: getAppCacheDir(), name: 'smartoai.voicestudio' },
       getOrCreateDownloadHelper: AppUpdater.prototype.getOrCreateDownloadHelper,
     };
     expect(await pendingUpdateDir(updater)).toBe(
@@ -139,7 +139,7 @@ describe('installed update download cleanup', () => {
   });
 
   test('startup cleanup removes the installed download and never rejects', async () => {
-    await download('VoiceStudio-0.5.8-mac-arm64.zip');
+    await download('smartoai.voicestudio-0.5.8-mac-arm64.zip');
     const updater = {
       getOrCreateDownloadHelper: async () => ({ cacheDirForPendingUpdate: pending }),
     };

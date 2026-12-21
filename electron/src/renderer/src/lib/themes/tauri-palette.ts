@@ -1,6 +1,6 @@
 import { GROVE_THEME, type ThemeColors, type ThemeDefinition } from './t3-palettes';
 
-// VoiceStudio Classic: a warm near-black canvas with a low dark-purple tint,
+// smartoai.voicestudio Classic: a warm near-black canvas with a low dark-purple tint,
 // warm off-white text and muted lavender actions.
 // The light variant is a complementary adaptation; the original default is dark.
 function colors(light: boolean): ThemeColors {
@@ -75,7 +75,7 @@ function colors(light: boolean): ThemeColors {
 }
 export const TAURI_THEME: ThemeDefinition = {
   id: 'heritage',
-  label: 'VoiceStudio Classic',
+  label: 'smartoai.voicestudio Classic',
   appearance: 'dark',
   colors: colors(false),
   variants: { light: colors(true) },

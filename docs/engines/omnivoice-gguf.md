@@ -1,4 +1,4 @@
-# VoiceStudio — OmniVoice GGUF Engine
+# smartoai.voicestudio — OmniVoice GGUF Engine
 
 OmniVoice GGUF runs the same OmniVoice model as the [default
 engine](omnivoice.md), but through a native binary
@@ -89,7 +89,7 @@ default (Q4_K_M) pair once by hand:
 hf download Serveurperso/OmniVoice-GGUF \
   omnivoice-base-Q4_K_M.gguf omnivoice-tokenizer-Q4_K_M.gguf \
   --revision 361609388ae572a820d085185bbbe2a2aac4b30e \
-  --cache-dir "<the cache directory VoiceStudio uses>"
+  --cache-dir "<the cache directory smartoai.voicestudio uses>"
 ```
 
 The revision is the pin recorded in
@@ -100,12 +100,12 @@ The other tiers use the same command with their own filenames: Q8_0 is
 
 ### `--cache-dir` must be the app's cache
 
-A standalone `hf` command does not inherit the cache VoiceStudio reads, so a
+A standalone `hf` command does not inherit the cache smartoai.voicestudio reads, so a
 download that lands in the CLI's own default leaves the app without the
 weights. Point `--cache-dir` at the directory the app actually uses — do not
 move the app's cache to match the CLI.
 
-**Windows, no cache overrides.** VoiceStudio redirects the cache to a short
+**Windows, no cache overrides.** smartoai.voicestudio redirects the cache to a short
 path so deep model paths stay under the Windows path limit. PowerShell:
 
 ```powershell
@@ -170,7 +170,7 @@ including any wait for a previous test to finish, and stops the one-shot
 runtime when it runs out.
 
 **GPU offer.** When Compute device is Auto, PyTorch has no GPU, and the bundled
-runtime with its Vulkan module finds a GPU, VoiceStudio asks once: *Use your
+runtime with its Vulkan module finds a GPU, smartoai.voicestudio asks once: *Use your
 GPU for faster speech?* The prompt names the GPU, the quant it would run and
 the download size, and says that the GGUF model is licensed for noncommercial
 use only. **Use GPU** asks you to accept that licence if you have not yet,
@@ -222,7 +222,7 @@ module (`ggml-vulkan`), built in CI with the Vulkan SDK. Any GPU with a working
 Vulkan driver is used: AMD Radeon and Ryzen AI, Intel Arc and Core Ultra, and
 NVIDIA.
 
-To size the quant and report the device, VoiceStudio finds the adapter GGML
+To size the quant and report the device, smartoai.voicestudio finds the adapter GGML
 will open without PyTorch:
 
 1. `vulkaninfo` (installed with the GPU driver on Windows, `vulkan-tools` on
@@ -238,7 +238,7 @@ will open without PyTorch:
    does not prove the driver can open the GPU, so without `vulkaninfo` the
    engine keeps the CPU time budget and the GPU offer is not shown.
 
-A hidden Windows full report can stall while checking display surfaces. VoiceStudio
+A hidden Windows full report can stall while checking display surfaces. smartoai.voicestudio
 retries with the surface-free `vulkaninfo --summary` after a bounded timeout.
 A successful native summary proves driver access; only an exact, unique vendor/name
 match in the OS inventory supplies missing VRAM. Unknown BF16 support stays unknown,
@@ -247,7 +247,7 @@ so the automatic choice stays at Q8_0 or below. A failed command is never GPU pr
 GGML numbers every discrete and integrated GPU in Vulkan order and opens the
 first discrete one, else the first integrated one. With an Intel UHD iGPU at
 GPU0 and an Arc card at GPU1 it opens the Arc card (`Vulkan1`), and that is
-the card the quant is sized on. In automatic mode VoiceStudio does not set
+the card the quant is sized on. In automatic mode smartoai.voicestudio does not set
 `GGML_BACKEND`, so GGML makes this choice itself. Settings › GPU acceleration then lists
 the engine as using the GPU (Vulkan) with the adapter's name.
 
@@ -266,7 +266,7 @@ addresses CPU-only builds and packaging.
 
 The pinned runtime selects its own GPU independently of PyTorch. When no
 Vulkan GPU can be verified as above (no driver, no Vulkan module, or a CUDA or
-Metal route), VoiceStudio reports an unverified native device and uses the
+Metal route), smartoai.voicestudio reports an unverified native device and uses the
 longer CPU generation budget. This does not disable native GPU acceleration. A
 Vulkan loader alone does not prove GPU support.
 
@@ -288,7 +288,7 @@ runtime natively (for example an access violation, exit `3221225477` /
 `0xC0000005`, on a GeForce GTX 1080, a Pascal card without fp16 shaders).
 When a run that could use a GPU (an explicit GPU pin, Metal on Apple Silicon, or
 Vulkan where the runtime ships that module) exits with such a crash code,
-VoiceStudio retries that request on the CPU (`GGML_BACKEND=CPU`) within the time
+smartoai.voicestudio retries that request on the CPU (`GGML_BACKEND=CPU`) within the time
 left of the original timeout, keeps every later request of the session on the
 CPU (Compute device and the generate timeout then report the CPU), and logs the
 reason once. The CPU quant is not
@@ -347,7 +347,7 @@ Before reporting ready, the engine:
   against the SHA-256 manifest (`bin/checksums.sha256`), and runs the binary
   with `bin/` as its working directory so no other library can be loaded;
 - detects macOS Gatekeeper quarantine and prints the exact
-  `xattr -cr '/Applications/VoiceStudio.app'` fix;
+  `xattr -cr '/Applications/smartoai.voicestudio.app'` fix;
 - restores a missing execute bit (a git clone or zip extract on POSIX can
   drop `+x`, which used to surface as a permission error mislabeled as
   out-of-memory — [#437](https://github.com/debpalash/VoiceStudio/issues/437)).

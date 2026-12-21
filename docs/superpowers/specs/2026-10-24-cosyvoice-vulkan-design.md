@@ -2,7 +2,7 @@
 
 ## Goal
 
-Add CosyVoice 3 inference through the community `Lourdle/cosyvoice.cpp` GGML runtime as a separate opt-in VoiceStudio TTS engine. The verified target is Windows x64 with an AMD Radeon RX 6700 XT using Vulkan. Existing Python CosyVoice (`cosyvoice`) remains untouched and keeps its current behavior.
+Add CosyVoice 3 inference through the community `Lourdle/cosyvoice.cpp` GGML runtime as a separate opt-in smartoai.voicestudio TTS engine. The verified target is Windows x64 with an AMD Radeon RX 6700 XT using Vulkan. Existing Python CosyVoice (`cosyvoice`) remains untouched and keeps its current behavior.
 
 ## Evidence and scope
 
@@ -21,7 +21,7 @@ Add CosyVoice 3 inference through the community `Lourdle/cosyvoice.cpp` GGML run
 
 ## Safety and compatibility
 
-- No default-engine change, automatic runtime/model download, remote inference, or new access to the local network. The native service binds to loopback and is owned/terminated by VoiceStudio. The manual runtime build is version-pinned and must retain upstream runtime, GGML, ONNX Runtime, and model/component notices; VoiceStudio does not redistribute those binaries in this phase.
+- No default-engine change, automatic runtime/model download, remote inference, or new access to the local network. The native service binds to loopback and is owned/terminated by smartoai.voicestudio. The manual runtime build is version-pinned and must retain upstream runtime, GGML, ONNX Runtime, and model/component notices; smartoai.voicestudio does not redistribute those binaries in this phase.
 - No edits to the current Python CosyVoice implementation or AMD ROCm path.
 - The engine is unavailable until both runtime and model files exist; diagnostics explain the missing prerequisite.
 - Model and runtime provenance are pinned. The model package identifies Apache-2.0, while commercial use and full component closure remain unreviewed; documentation must not claim broader clearance. The community runtime is MIT-licensed and unofficial, with third-party dependency notices retained in the built runtime.

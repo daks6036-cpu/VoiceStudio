@@ -1,6 +1,6 @@
 # Using an existing Python runtime
 
-VoiceStudio can use an existing local Python interpreter instead of installing its managed runtime. This is intended for development and for hosts that already have the required model dependencies.
+smartoai.voicestudio can use an existing local Python interpreter instead of installing its managed runtime. This is intended for development and for hosts that already have the required model dependencies.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ VoiceStudio can use an existing local Python interpreter instead of installing i
 
 ## Selecting an interpreter
 
-On the first-run backend screen, open **Options** and choose **Choose interpreter**, or use **Settings → Performance → Python runtime**. Select the interpreter itself (for example, `.venv/bin/python` or `.venv\\Scripts\\python.exe`). VoiceStudio validates it before saving:
+On the first-run backend screen, open **Options** and choose **Choose interpreter**, or use **Settings → Performance → Python runtime**. Select the interpreter itself (for example, `.venv/bin/python` or `.venv\\Scripts\\python.exe`). smartoai.voicestudio validates it before saving:
 
 1. It checks the path and Python version.
 2. It runs the import probe with offline model/download settings.
@@ -35,4 +35,4 @@ Separate virtual environments are kept separate even when their Python executabl
 
 An `OMNIVOICE_BACKEND_CMD` override remains authoritative and is shown in Settings. It is not replaced by a selected interpreter. Clear the override if the selected interpreter is not being used.
 
-A Python 3.10 environment is rejected before backend imports. Install the missing dependencies into a separate Python 3.11+ environment rather than modifying a user environment that VoiceStudio did not create. If validation succeeds but startup fails, check the backend log for the import marker and restart after correcting the environment.
+A Python 3.10 environment is rejected before backend imports. Install the missing dependencies into a separate Python 3.11+ environment rather than modifying a user environment that smartoai.voicestudio did not create. If validation succeeds but startup fails, check the backend log for the import marker and restart after correcting the environment.

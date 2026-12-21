@@ -40,8 +40,8 @@ describe('bun dev replaces an earlier dev instance', () => {
 
   it('matches only processes running from the dev Electron location', () => {
     const listing = [
-      '  101 /repo/electron/node_modules/.cache/voicestudio-electron-dev/x/VoiceStudio.app/Contents/MacOS/Electron .',
-      '  102 /Applications/VoiceStudio.app/Contents/MacOS/VoiceStudio',
+      '  101 /repo/electron/node_modules/.cache/voicestudio-electron-dev/x/smartoai.voicestudio.app/Contents/MacOS/Electron .',
+      '  102 /Applications/smartoai.voicestudio.app/Contents/MacOS/smartoai.voicestudio',
       '  103 /repo/electron/node_modules/.cache/voicestudio-electron-dev-old/Electron',
       '  104 /usr/bin/node /repo/electron/node_modules/.cache/voicestudio-electron-dev/x',
     ].join('\n');

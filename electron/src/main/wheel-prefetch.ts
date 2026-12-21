@@ -253,7 +253,7 @@ export function httpsRangeTransport(
             agent,
             signal,
             // Some mirrors (mirrors.aliyun.com) refuse requests without a User-Agent.
-            headers: { Range: `bytes=${start}-${end}`, 'User-Agent': 'VoiceStudio-setup' },
+            headers: { Range: `bytes=${start}-${end}`, 'User-Agent': 'smartoai.voicestudio-setup' },
           },
           (response) => {
             // A size probe and the handoff to an async iterator both leave a

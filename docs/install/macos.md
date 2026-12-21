@@ -1,19 +1,19 @@
-# VoiceStudio — Install on macOS
+# smartoai.voicestudio — Install on macOS
 
-VoiceStudio's macOS desktop app is built with Electron. The archived Tauri app
+smartoai.voicestudio's macOS desktop app is built with Electron. The archived Tauri app
 is no longer maintained; if you still run it, follow the
 [migration guide](../electron-migration.md).
 
 > [!IMPORTANT]
 > **Intel Macs are not supported** for the local backend (app UI only).
 > PyTorch stopped shipping Intel-Mac (macOS
-> x86_64) wheels after 2.2.x and VoiceStudio's dependencies need a newer torch,
+> x86_64) wheels after 2.2.x and smartoai.voicestudio's dependencies need a newer torch,
 > so a local Python backend cannot install on an Intel Mac — from the DMG *or*
 > from source ([#889](https://github.com/debpalash/VoiceStudio/issues/889)).
 > On Intel, packaged setup stops before creating a Python environment or
 > downloading dependencies and shows remote-backend guidance instead: use the
 > remote connection controls on the setup screen to point the app at a backend
-> on another machine, or run VoiceStudio on an Apple Silicon Mac, Windows, or
+> on another machine, or run smartoai.voicestudio on an Apple Silicon Mac, Windows, or
 > Linux. A source checkout behaves the same way: `bun run setup:api` stops
 > before syncing anything, and the app opens the same remote-backend screen
 > instead of reporting an incomplete Python environment
@@ -59,7 +59,7 @@ launch, follow the [Gatekeeper instructions](#gatekeeper-quarantine).
 Download the DMG that matches your Mac (check **Apple menu → About This Mac →
 Chip/Processor**) from the
 [Releases page](https://github.com/debpalash/VoiceStudio/releases/latest),
-double-click to mount it, and drag **VoiceStudio.app** into `/Applications`.
+double-click to mount it, and drag **smartoai.voicestudio.app** into `/Applications`.
 
 Current builds link the bundled `voicestudio` command into `~/.local/bin` on
 the first launch of the installed app (or during shell-script installation), and
@@ -71,12 +71,12 @@ are preserved; see the [CLI migration instructions](script.md#terminal-command).
 
 | Mac | DMG to download |
 |-----|-----------------|
-| Apple Silicon (any M-series chip) | `VoiceStudio-<version>-mac-arm64.dmg` |
-| Intel | `VoiceStudio-<version>-mac-x64.dmg` — **UI only**: the local backend cannot run on Intel ([#889](https://github.com/debpalash/VoiceStudio/issues/889)) |
+| Apple Silicon (any M-series chip) | `smartoai.voicestudio-<version>-mac-arm64.dmg` |
+| Intel | `smartoai.voicestudio-<version>-mac-x64.dmg` — **UI only**: the local backend cannot run on Intel ([#889](https://github.com/debpalash/VoiceStudio/issues/889)) |
 
 Every Apple Silicon Mac takes the `arm64` DMG, including chips newer than this
-page: VoiceStudio checks the CPU architecture, never the chip's name. If macOS
-says VoiceStudio "is not supported on this Mac" or asks you to install Rosetta,
+page: smartoai.voicestudio checks the CPU architecture, never the chip's name. If macOS
+says smartoai.voicestudio "is not supported on this Mac" or asks you to install Rosetta,
 you opened the `x64` DMG; install the `arm64` one instead (#3074).
 
 The architectures are **not** interchangeable: an Intel Mac cannot run the
@@ -89,7 +89,7 @@ your voices and projects are kept. Compare the download with the release's
 
 Or install the latest release from Terminal with the
 [shell installer](script.md), which picks the right DMG, verifies its
-checksum, and installs `VoiceStudio.app` into `/Applications` (or
+checksum, and installs `smartoai.voicestudio.app` into `/Applications` (or
 `~/Applications` when `/Applications` is not writable):
 
 ```bash
@@ -103,14 +103,14 @@ verified" or "damaged" dialog), see the next section for the fix.
 
 <a id="gatekeeper-quarantine"></a>
 
-macOS may refuse to open VoiceStudio with one of two dialogs. Both come from
+macOS may refuse to open smartoai.voicestudio with one of two dialogs. Both come from
 Gatekeeper, and neither means the download is broken:
 
-- **"VoiceStudio is damaged and can't be opened. Move to Trash"**: Gatekeeper
+- **"smartoai.voicestudio is damaged and can't be opened. Move to Trash"**: Gatekeeper
   is rejecting an app that carries the browser's `com.apple.quarantine`
   attribute but has no Apple Developer ID signature and no notarization. The
   wording is misleading; nothing is corrupt.
-- **"VoiceStudio cannot be opened because the developer cannot be verified"**:
+- **"smartoai.voicestudio cannot be opened because the developer cannot be verified"**:
   the milder form of the same check, which offers an Open path.
 
 The release workflow requires Developer ID signing and notarization unless an
@@ -124,7 +124,7 @@ Gatekeeper is not a substitute.
 `SHA256SUMS.txt` from the same GitHub Release:
 
 ```bash
-shasum -a 256 ~/Downloads/VoiceStudio*.dmg
+shasum -a 256 ~/Downloads/smartoai.voicestudio*.dmg
 ```
 
 If the values match, the file is intact and downloading it again will give the
@@ -134,7 +134,7 @@ same dialog. Only re-download when the checksum does **not** match.
 clear the quarantine attribute:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/VoiceStudio.app"
+xattr -dr com.apple.quarantine "/Applications/smartoai.voicestudio.app"
 ```
 
 (Change the path if the app lives elsewhere.) This is a one-time step per
@@ -145,14 +145,14 @@ signature of older releases.
 verify the result:
 
 ```bash
-codesign --force --deep --sign - "/Applications/VoiceStudio.app"
-codesign --verify --deep --strict "/Applications/VoiceStudio.app"
+codesign --force --deep --sign - "/Applications/smartoai.voicestudio.app"
+codesign --verify --deep --strict "/Applications/smartoai.voicestudio.app"
 ```
 
 The verify command prints nothing when the signature is valid.
 
 **Fix for "developer cannot be verified" (no Terminal).** In Finder,
-**right-click** (or Control-click) **VoiceStudio.app** → **Open** → click
+**right-click** (or Control-click) **smartoai.voicestudio.app** → **Open** → click
 **Open** again in the dialog. On macOS 15 Sequoia, double-click once, then go to
 **System Settings → Privacy & Security**, scroll down and click **"Open
 Anyway"**. You confirm once per install; later launches work by double-click.
@@ -187,7 +187,7 @@ Prerequisites (use a native arm64 terminal on Apple Silicon):
 
 ```bash
 git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+cd smartoai.voicestudio
 node electron/scripts/node-version.mjs
 ```
 
@@ -208,7 +208,7 @@ publishing. Local packages are unsigned. See
 
 ## Apple Silicon vs Intel
 
-- **Apple Silicon (M-series):** VoiceStudio automatically picks the `mlx-whisper`
+- **Apple Silicon (M-series):** smartoai.voicestudio automatically picks the `mlx-whisper`
   and `mlx-audio` backends where available — these use the Apple Neural Engine
   and Metal Performance Shaders for ~2× the throughput of the CPU path.
   Installing the **Parakeet TDT v3 (MLX)** model from **Model Catalogue** (ASR tab → the engine's **Weights**)
@@ -253,13 +253,13 @@ deeplinks back into this docs tree at the right section for the error class.
 
 ### The app closes right after launch (no window)
 
-VoiceStudio appends one line per launch and per early exit to
-`~/Library/Logs/VoiceStudio/VoiceStudio-startup.log` (on Windows
-`%LOCALAPPDATA%\VoiceStudio\Logs`, on Linux `~/.local/state/VoiceStudio`). It is written before the app data folder exists, so it is the
+smartoai.voicestudio appends one line per launch and per early exit to
+`~/Library/Logs/smartoai.voicestudio/smartoai.voicestudio-startup.log` (on Windows
+`%LOCALAPPDATA%\smartoai.voicestudio\Logs`, on Linux `~/.local/state/smartoai.voicestudio`). It is written before the app data folder exists, so it is the
 first place to look. To capture more, run the app from Terminal and attach the output:
 
 ```bash
-/Applications/VoiceStudio.app/Contents/MacOS/VoiceStudio --enable-logging
+/Applications/smartoai.voicestudio.app/Contents/MacOS/smartoai.voicestudio --enable-logging
 ```
 
 A `task_name_for_pid: (os/kern) failure (5)` line in that output is harmless macOS noise.
@@ -276,7 +276,7 @@ local backend is unsupported; connect to a remote backend instead.
 ### Fast process shutdown
 
 A process that exits while shutdown is signalling it can report a macOS
-permission error. VoiceStudio accepts this only after confirming the original
+permission error. smartoai.voicestudio accepts this only after confirming the original
 process exited without being reaped (macOS can take a moment to report that
 exit, so it waits up to a quarter of a second), then still waits for nested
 operations to drain. Live-process permission errors and lost process ownership remain failures.

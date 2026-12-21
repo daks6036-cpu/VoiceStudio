@@ -23,7 +23,7 @@ any processing.
 A URL project displays the video title after download. Turn on **Download
 available captions** under the link options to try the published subtitles.
 During longer imports the progress indicator switches from the video transfer to
-**Downloading captions…** while subtitle files arrive. VoiceStudio uses the
+**Downloading captions…** while subtitle files arrive. smartoai.voicestudio uses the
 selected or reported spoken language, or an identifiable
 original track. When several languages are available and the original is
 ambiguous, it transcribes the audio locally.
@@ -114,7 +114,7 @@ The route requires administrator access. Send the bare filenames in `vocals`
 and `no_vocals`. Both WAVs must resolve inside the job directory and match the
 source duration to within one second. A rejected attachment leaves the current
 audio available. With vocals only, rendering uses the existing speech-only
-export behavior. VoiceStudio keeps the attached files with the job and leaves
+export behavior. smartoai.voicestudio keeps the attached files with the job and leaves
 them out of the shared preparation cache.
 
 ### Forking a prepared job for API clients
@@ -167,7 +167,7 @@ timestamps. Within each file, keep cues in time order without overlaps. Cue numb
 Review both filenames before preparing the project. If you reload after media
 preparation, reselect both SRTs to continue with the existing recording.
 
-VoiceStudio uses the original timestamps and transcript to cut a voice
+smartoai.voicestudio uses the original timestamps and transcript to cut a voice
 reference for each eligible line (3–15 seconds). For other lines, choose a
 saved voice in the editor. You can edit a line, audition it and regenerate it
 individually. Open the line’s **More** menu and choose **Choose take for clip export** to
@@ -717,7 +717,7 @@ require a separate system FFmpeg installation.
 
 ### Unreadable source file
 
-If preparation says the media file is damaged or incomplete, VoiceStudio could
+If preparation says the media file is damaged or incomplete, smartoai.voicestudio could
 not read its container header or FFmpeg rejected the input data. Check that the
 original file plays with sound in a media player. A file can have its expected
 size while its beginning is filled with zeros after an interrupted download or
@@ -730,7 +730,7 @@ damaged file is shown as a note on the file row (for example "No audio track —
 choose a video or audio file with sound") instead of a failure banner: choose
 another file with Change file. Real failures keep the banner with Open docs and
 Copy diagnostic.
-Uploads also check that the data drive has room for the source copy. If the drive fills during a copy, VoiceStudio removes the partial job
+Uploads also check that the data drive has room for the source copy. If the drive fills during a copy, smartoai.voicestudio removes the partial job
 file and asks you to free space in Settings → Storage before retrying.
 
 A dub that has segments offers **Create Story**, which carries its speakers and

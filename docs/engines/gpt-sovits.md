@@ -1,12 +1,12 @@
-# VoiceStudio — GPT-SoVITS Engine
+# smartoai.voicestudio — GPT-SoVITS Engine
 
 GPT-SoVITS (RVC-Boss) is one of the most popular open-source voice-cloning
 systems (57k+ GitHub stars, MIT-licensed). It does zero-shot and few-shot
 cloning with excellent naturalness in Chinese, English, Japanese, Cantonese,
 and Korean, and it is very fast (RTF ~0.014 on suitable hardware).
 
-Unlike VoiceStudio's other engines, GPT-SoVITS does not run inside the app.
-It ships as a standalone API server, and VoiceStudio connects to it over
+Unlike smartoai.voicestudio's other engines, GPT-SoVITS does not run inside the app.
+It ships as a standalone API server, and smartoai.voicestudio connects to it over
 HTTP.
 
 ## When to pick it
@@ -24,14 +24,14 @@ HTTP.
    python api_v2.py -a 127.0.0.1 -p 9880 -c GPT_SoVITS/configs/tts_infer.yaml
    ```
 
-   VoiceStudio talks to the `api_v2` protocol (`POST /tts`). The older v1
+   smartoai.voicestudio talks to the `api_v2` protocol (`POST /tts`). The older v1
    `api.py` server is not compatible. To use fine-tuned voices, edit the
    `custom` section of `tts_infer.yaml` so it points at your own
    `GPT_weights*` and `SoVITS_weights*` files before starting the server.
 
 2. In **Settings → Models → TTS**, expand **GPT-SoVITS** and choose **Select** once the server is running. The download button beside the engine name shows the size of its pretrained weights. You can also select the engine with `OMNIVOICE_TTS_BACKEND=gpt-sovits`.
 
-VoiceStudio marks the engine available only when the server responds
+smartoai.voicestudio marks the engine available only when the server responds
 (2-second reachability probe).
 
 ## Configuration
@@ -44,7 +44,7 @@ VoiceStudio marks the engine available only when the server responds
 | `OMNIVOICE_GPTSOVITS_REF_AUDIO` | (unset) | Default reference clip, 3-10 s, as a path the server can read; used when a request has no voice profile |
 | `OMNIVOICE_GPTSOVITS_REF_TEXT` | (empty) | Exact transcript of that default clip |
 
-**Remote servers:** by default VoiceStudio only talks to loopback addresses
+**Remote servers:** by default smartoai.voicestudio only talks to loopback addresses
 — part of the local-first guarantee. To point at a server on another
 machine (e.g. a GPU box on your LAN), add its network to
 `OMNIVOICE_TRUSTED_NETWORKS`; otherwise the connection is refused as an
@@ -52,26 +52,26 @@ untrusted endpoint.
 
 Prefer `https://` (or a private tunnel such as Tailscale/WireGuard) for any
 non-loopback server: with plain `http://` the text you synthesize and the
-audio that comes back cross the network unencrypted. VoiceStudio does not
+audio that comes back cross the network unencrypted. smartoai.voicestudio does not
 disable certificate verification, so a TLS endpoint needs a certificate the
 system trusts.
 
 ## Behaviour notes
 
 - Output is 32 kHz mono (server output is resampled if needed).
-- Requests go out unsplit (`cut0`); VoiceStudio chunks long text itself.
+- Requests go out unsplit (`cut0`); smartoai.voicestudio chunks long text itself.
   Letting the server split on punctuation produces short fragments that can
   end early.
 - Every request needs a reference clip. A voice profile supplies one; plain
   TTS uses the two default-clip variables above and fails with an error
   naming them when they are missing.
 - The reference path is opened by the GPT-SoVITS server process, not by
-  VoiceStudio, so a remote server needs the clip on its own disk. A clip that
+  smartoai.voicestudio, so a remote server needs the clip on its own disk. A clip that
   ends in silence, or a transcript that does not match it, gives
   near-silent output.
 - Speed control is forwarded as the server's `speed_factor`.
 - The GPU is whatever the GPT-SoVITS server itself uses (CUDA preferred);
-  VoiceStudio's side is just an HTTP client.
+  smartoai.voicestudio's side is just an HTTP client.
 
 ## Known limits
 

@@ -1,6 +1,6 @@
 # Opt-in Windows ROCm
 
-VoiceStudio can install AMD's matched native Windows stack when you explicitly
+smartoai.voicestudio can install AMD's matched native Windows stack when you explicitly
 set `OMNIVOICE_TORCH_VARIANT=rocm`. Source setup and Electron use the same
 checked-in [recipe](../../scripts/windows-rocm-recipe.json) and installer.
 The default Windows setup remains CUDA on NVIDIA, otherwise CPU, so a Radeon
@@ -119,13 +119,13 @@ use `bun run setup:api` to select the interpreter automatically.
 
 ## Installed Electron app
 
-Fully quit VoiceStudio, including its tray process. Open PowerShell, set the
+Fully quit smartoai.voicestudio, including its tray process. Open PowerShell, set the
 variable, then launch your installed executable; replace the example path with
-the executable location shown by your VoiceStudio shortcut:
+the executable location shown by your smartoai.voicestudio shortcut:
 
 ```powershell
 $env:OMNIVOICE_TORCH_VARIANT = 'rocm'
-& 'C:\path\to\VoiceStudio.exe'
+& 'C:\path\to\smartoai.voicestudio.exe'
 ```
 
 Start or resume runtime setup in the app. Keep using this launch method while
@@ -257,7 +257,7 @@ $env:OMNIVOICE_TORCH_VARIANT = 'cpu'
 # Source checkout:
 bun run setup:api
 # Or launch the installed Electron executable and resume runtime setup:
-& 'C:\path\to\VoiceStudio.exe'
+& 'C:\path\to\smartoai.voicestudio.exe'
 ```
 
 Use the command for your installation type, not both. `OMNIVOICE_DEVICE=cpu`
@@ -306,7 +306,7 @@ Related upstream reports describe [hybrid-device enumeration/crashes](https://gi
 and [a HIP availability crash](https://github.com/ROCm/TheRock/issues/9181);
 the same exit status does not establish the same cause on another host.
 
-When the installed `_rocm_sdk_core` wheel bundles an `amdhip64_*.dll`, VoiceStudio
+When the installed `_rocm_sdk_core` wheel bundles an `amdhip64_*.dll`, smartoai.voicestudio
 compares it with the same-named DLL in `%SystemRoot%\System32` (shipped with the
 Adrenalin driver). Only when the driver copy has a strictly newer file version does
 the Windows ROCm runtime load it by full path before Torch, so it takes the place of
@@ -319,7 +319,7 @@ changes for CUDA, CPU, macOS or Linux. Fallbacks, each logged with its reason:
   retried once with the bundled runtime.
 - Set `OMNIVOICE_ROCM_DRIVER_HIP=0` to always use the bundled runtime.
 
-VoiceStudio does not hide an integrated GPU; the iGPU may drive your display.
+smartoai.voicestudio does not hide an integrated GPU; the iGPU may drive your display.
 Keep explicit device selection (for example `HIP_VISIBLE_DEVICES`) unchanged and
 retain the probe code plus Windows Error Reporting's faulting-module/version
 details when reporting a failure; redact personal paths. If the probe still

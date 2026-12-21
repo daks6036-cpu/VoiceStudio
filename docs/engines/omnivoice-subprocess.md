@@ -1,6 +1,6 @@
 # OmniVoice (subprocess-isolated) Engine
 
-The `omnivoice-subprocess` engine runs the **same resident VoiceStudio model** as
+The `omnivoice-subprocess` engine runs the **same resident smartoai.voicestudio model** as
 the default `omnivoice` engine, but in a **crash-isolated child process** so a
 wedged generation can be hard-killed and its VRAM/device reclaimed.
 
@@ -44,9 +44,9 @@ remain valid and accepted.
 ## Platform support
 
 - **CUDA, AMD ROCm on Linux, MPS, and CPU** (same as the in-process
-  VoiceStudio engine).
+  smartoai.voicestudio engine).
 - **No extra install.** Unlike IndexTTS / dots.tts / Supertonic-3, this sidecar
-  runs under VoiceStudio's own interpreter, because the goal here is crash
+  runs under smartoai.voicestudio's own interpreter, because the goal here is crash
   isolation, not dependency isolation. If the default `omnivoice` engine works
   for you, this one is ready too.
 

@@ -152,7 +152,7 @@ def resolve_ming_tts_venv() -> Path:
             "Ming-3.0-tts is not installed. Set the "
             f"{_CLONE_DIR_ENV} environment variable to your Ming-3.0-tts clone "
             "(the directory that contains requirements.txt), then restart "
-            "VoiceStudio. See docs/engines/ming-tts.md."
+            "smartoai.voicestudio. See docs/engines/ming-tts.md."
         )
 
     cand = _bootstrap_engines_venv(Path(clone_dir))
@@ -210,7 +210,7 @@ def _bootstrap_engines_venv(clone_dir: Path) -> Path:
         raise RuntimeError(
             "uv is required to bootstrap the Ming-3.0-tts venv but was not "
             "found on PATH (and OMNIVOICE_BUNDLED_UV was not set). Install uv "
-            "from https://docs.astral.sh/uv/ and re-launch VoiceStudio."
+            "from https://docs.astral.sh/uv/ and re-launch smartoai.voicestudio."
         )
 
     logger.info(

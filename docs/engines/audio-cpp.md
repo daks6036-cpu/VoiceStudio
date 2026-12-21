@@ -1,9 +1,9 @@
-# VoiceStudio — audio.cpp Engines (Breeze-TTS-2, dots.tts, Fish Audio Drama 3)
+# smartoai.voicestudio — audio.cpp Engines (Breeze-TTS-2, dots.tts, Fish Audio Drama 3)
 
 [audio.cpp](https://github.com/0xShug0/audio.cpp) is a pure-C++ ggml audio
 inference framework with prebuilt binaries for Windows, macOS, and Linux and
-no Python dependency. VoiceStudio discovers the compute providers compiled
-into the installed binary and selects the best available device. VoiceStudio drives its
+no Python dependency. smartoai.voicestudio discovers the compute providers compiled
+into the installed binary and selects the best available device. smartoai.voicestudio drives its
 `audiocpp_server` over loopback HTTP. Three engines share one runtime:
 
 - **`audiocpp`** — the **`breeze_tts`** family: **Breeze-TTS-2** (BreezeBlue,
@@ -34,9 +34,9 @@ into the installed binary and selects the best available device. VoiceStudio dri
   annual revenue is under USD 500,000; never as a hosted API, model-hosting or
   text-to-speech service. You may not imitate an identifiable person's voice
   without their consent, impersonate anyone, remove its watermark, or use its
-  output to train other speech models. VoiceStudio asks you to accept these
+  output to train other speech models. smartoai.voicestudio asks you to accept these
   terms before the first Drama 3 generation. **Built with Fish Audio.** It is
-  available in the free app only, not in VoiceStudio Pro.
+  available in the free app only, not in smartoai.voicestudio Pro.
 
 ## Platform support
 
@@ -48,7 +48,7 @@ into the installed binary and selects the best available device. VoiceStudio dri
 | macOS x64 | upstream `metal` archive (Metal disabled by upstream) | CPU |
 | Linux aarch64 | none upstream | unavailable in v1 |
 
-VoiceStudio runs `audiocpp_server --list-devices` once per installed binary,
+smartoai.voicestudio runs `audiocpp_server --list-devices` once per installed binary,
 prefers CUDA, ROCm, Metal, then a discrete Vulkan GPU, and keeps CPU as a safe
 fallback. Device numbers are local to each backend registry. The Q8_0 GGUF is
 approximately 4.73 GiB, plus runtime memory.
@@ -61,19 +61,19 @@ instead of that dedicated-VRAM floor.
 
 On a supported desktop, install the model from **Settings → Models**, then use
 **Install** on the audio.cpp engine row (the TTS rows and the Sortformer
-diarisation row install the same shared runtime). VoiceStudio fetches
+diarisation row install the same shared runtime). smartoai.voicestudio fetches
 the pinned archive, verifies its published size and SHA-256, rejects unsafe
 archive paths, probes its device list, and installs it under the update-surviving
 app-data engine directory. The action is explicit; generation never downloads
 or updates executable code.
 
 **Linux system libraries.** The upstream v0.9.4 Linux prebuilts need GLIBC 2.43.
-On an older system, including the Ubuntu 24.04 base of the VoiceStudio Docker
+On an older system, including the Ubuntu 24.04 base of the smartoai.voicestudio Docker
 image (GLIBC 2.39), the install stops at its self-check and names the missing
 version. Use pyannote for diarisation there, or point `OMNIVOICE_AUDIOCPP_BIN`
 at a runtime built on that system.
 
-**Updating from v0.7.4.** VoiceStudio now pins audio.cpp v0.9.4. An
+**Updating from v0.7.4.** smartoai.voicestudio now pins audio.cpp v0.9.4. An
 app-managed v0.7.4 runtime keeps running Breeze-TTS-2, dots.tts and Sortformer
 until you click **Install** again to fetch v0.9.4; installed models are reused
 as they are, with no re-download. If the new runtime fails its device
@@ -119,7 +119,7 @@ For a user-managed runtime:
    ```
 
    Alternatively set `OMNIVOICE_AUDIOCPP_DIR` to the directory containing it.
-3. Restart VoiceStudio, open **Model Catalogue (TTS tab → the engine's Weights)**, find
+3. Restart smartoai.voicestudio, open **Model Catalogue (TTS tab → the engine's Weights)**, find
    **Breeze-TTS-2 Q8_0 for audio.cpp**, review its research/non-commercial
    license note, and click **Install**. Generation never starts this ~4.73 GiB
    download automatically.
@@ -214,7 +214,7 @@ exact release URL and SHA for your platform.
 
 The managed loopback port may be taken. Check `server.log` next to
 `server.json` in the app data `audiocpp/` directory, or set a different
-`OMNIVOICE_AUDIOCPP_PORT` and restart VoiceStudio.
+`OMNIVOICE_AUDIOCPP_PORT` and restart smartoai.voicestudio.
 
 ### `Breeze-TTS-2 ... not installed`, `dots.tts ... not installed` or `package ... not completely installed`
 

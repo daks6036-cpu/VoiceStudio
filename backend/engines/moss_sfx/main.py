@@ -1,7 +1,7 @@
 """MOSS-SoundEffect v2.0 sidecar entry point (issue #3577).
 
 Runs inside the installer-made venv (``numpy==1.26.4``, ``transformers==4.57.1``,
-torch 2.9 CUDA), isolated from the VoiceStudio parent. Stdlib-only at import
+torch 2.9 CUDA), isolated from the smartoai.voicestudio parent. Stdlib-only at import
 time; torch and ``moss_soundeffect_v2`` load lazily on the first synthesize so
 the ``ready`` frame fits the parent's spawn handshake.
 
@@ -19,7 +19,7 @@ Wire protocol: length-prefixed JSON over stdin/stdout, identical to
                            "n_samples": N}
     parent  -> sidecar {"op": "shutdown"}                -> exit 0
 
-No imports from VoiceStudio parent code (different venv); no logging of
+No imports from smartoai.voicestudio parent code (different venv); no logging of
 ``os.environ``.
 """
 from __future__ import annotations

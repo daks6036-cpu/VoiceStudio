@@ -1,6 +1,6 @@
 # Remote GPU backend
 
-Run the VoiceStudio backend on one machine (a GPU box, a home server) and drive
+Run the smartoai.voicestudio backend on one machine (a GPU box, a home server) and drive
 it from the desktop app or a browser on another — over your tailnet, with the
 inference staying on the powerful machine.
 
@@ -21,7 +21,7 @@ loopback-only exactly as before.
 ```
 ┌──────────────┐     tailnet (WireGuard)      ┌─────────────────────┐
 │ laptop        │  ws/https to MagicDNS URL   │ gpu-box              │
-│ VoiceStudio UI  │ ──────────────────────────▶ │ VoiceStudio backend    │
+│ smartoai.voicestudio UI  │ ──────────────────────────▶ │ smartoai.voicestudio backend    │
 │ (thin client) │  short-lived session/ticket │ OMNIVOICE_API_KEY set │
 └──────────────┘                              └─────────────────────┘
 ```
@@ -76,7 +76,7 @@ tailscale serve 3900
 
 Serve terminates TLS on the host and proxies to the local backend. Keep the
 **API key configured**; tailnet access is not administrator authentication.
-Uvicorn accepts proxy-header rewrites from loopback by default. VoiceStudio also
+Uvicorn accepts proxy-header rewrites from loopback by default. smartoai.voicestudio also
 recognizes a one-way HTTPS upgrade from `X-Forwarded-Proto` for deployments such
 as Docker, where the proxy can appear as a bridge gateway. That scheme hint
 supports exact-Origin checks and `Secure` cookies; it does not verify the
@@ -143,7 +143,7 @@ remote key — is what's gating access.
   the access control for those too (the short share PIN is consumption-only and
   does not gate admin) — see the credential rule below.
 - **Trust a LAN or reverse proxy with `OMNIVOICE_TRUSTED_NETWORKS`.** If you run
-  VoiceStudio behind a reverse proxy (nginx, Caddy, NPM) or only expose it on a
+  smartoai.voicestudio behind a reverse proxy (nginx, Caddy, NPM) or only expose it on a
   trusted LAN/Tailnet, set `OMNIVOICE_TRUSTED_NETWORKS` to a comma-separated list
   of CIDRs (e.g. `192.168.1.0/24,10.0.0.0/8`); clients from those networks are
   then treated as trusted by the **consumption** gates (share PIN, API key,

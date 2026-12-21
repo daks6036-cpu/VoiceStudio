@@ -7,20 +7,20 @@ const FEED = 'https://github.com/debpalash/VoiceStudio/releases/download/v0.5.9'
 const MANIFEST = [
   'version: 0.5.9',
   'files:',
-  '  - url: VoiceStudio-0.5.9-mac-arm64.dmg',
+  '  - url: smartoai.voicestudio-0.5.9-mac-arm64.dmg',
   '    sha512: dmg-hash',
   '    size: 281',
-  '  - url: VoiceStudio-0.5.9-mac-arm64.zip',
+  '  - url: smartoai.voicestudio-0.5.9-mac-arm64.zip',
   '    sha512: zip-hash',
   '    size: 280',
-  'path: VoiceStudio-0.5.9-mac-arm64.dmg',
+  'path: smartoai.voicestudio-0.5.9-mac-arm64.dmg',
   'sha512: dmg-hash',
   "releaseDate: '2026-11-08T00:00:00.000Z'",
 ].join('\n');
 const ASSETS = {
   'electron-stable-darwin-arm64-mac.yml': 11,
-  'VoiceStudio-0.5.9-mac-arm64.zip': 12,
-  'VoiceStudio-0.5.9-mac-arm64.dmg': 13,
+  'smartoai.voicestudio-0.5.9-mac-arm64.zip': 12,
+  'smartoai.voicestudio-0.5.9-mac-arm64.dmg': 13,
 };
 
 function provider(manifest = MANIFEST, assets: Record<string, number> = ASSETS) {
@@ -60,7 +60,7 @@ describe('GitHub API asset-route update provider', () => {
       `${RELEASE_ASSET_API}/13`,
     ]);
     expect(files[0].info).toMatchObject({
-      url: 'VoiceStudio-0.5.9-mac-arm64.zip',
+      url: 'smartoai.voicestudio-0.5.9-mac-arm64.zip',
       sha512: 'zip-hash',
     });
     expect(instance.fileExtraDownloadHeaders).toEqual({ accept: 'application/octet-stream' });
@@ -72,16 +72,16 @@ describe('GitHub API asset-route update provider', () => {
     const { instance } = provider(MANIFEST, { 'electron-stable-darwin-arm64-mac.yml': 11 });
     const info = await instance.getLatestVersion();
     expect(() => instance.resolveFiles(info)).toThrow(
-      'does not publish VoiceStudio-0.5.9-mac-arm64',
+      'does not publish smartoai.voicestudio-0.5.9-mac-arm64',
     );
     expect(() =>
       instance.resolveFiles({
         ...info,
-        files: [{ url: 'VoiceStudio-0.5.9-mac-arm64.zip' }],
+        files: [{ url: 'smartoai.voicestudio-0.5.9-mac-arm64.zip' }],
       } as any),
     ).toThrow(/checksum/);
     expect(() =>
-      instance.assetUrl(new URL('https://example.com/VoiceStudio-0.5.9-mac-arm64.zip')),
+      instance.assetUrl(new URL('https://example.com/smartoai.voicestudio-0.5.9-mac-arm64.zip')),
     ).toThrow('does not publish');
     const missingManifest = await provider(MANIFEST, {})
       .instance.getLatestVersion()

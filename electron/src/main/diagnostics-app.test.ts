@@ -120,7 +120,7 @@ it('selects app intake when an explicit valid app configuration exists', async (
   expect(init.headers).toEqual({
     'Content-Type': 'application/json',
     'X-Supermetry-Key': env.SUPERMETRY_INGEST_KEY,
-    'User-Agent': 'VoiceStudio/0.5.9-beta.3 (linux; x64)',
+    'User-Agent': 'smartoai.voicestudio/0.5.9-beta.3 (linux; x64)',
   });
   const body = JSON.parse(String(init.body));
   expect(body.site).toBe('fixture12');
@@ -440,7 +440,7 @@ it('retains the exact legacy envelope and headers when app credentials are absen
     'Content-Type': 'application/json',
     Origin: 'https://app.invalid',
     'User-Agent':
-      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) VoiceStudio/1.0 Chrome/130.0.0.0 Safari/537.36',
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) smartoai.voicestudio/1.0 Chrome/130.0.0.0 Safari/537.36',
   });
   expect(String(init.body)).toBe(
     JSON.stringify({
@@ -676,7 +676,7 @@ it.each([
     await reports.flush();
     expect(send.mock.calls[0][1]?.headers).toHaveProperty(
       'User-Agent',
-      `VoiceStudio/0.5.9-beta.3 (${normalizedPlatform}; ${normalizedArch})`,
+      `smartoai.voicestudio/0.5.9-beta.3 (${normalizedPlatform}; ${normalizedArch})`,
     );
   },
 );
@@ -760,7 +760,7 @@ it.each(['malformed', 'oversized', 'directory', 'invalid-utf8'] as const)(
       'Content-Type': 'application/json',
       Origin: legacy.appUrl,
       'User-Agent':
-        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) VoiceStudio/1.0 Chrome/130.0.0.0 Safari/537.36',
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) smartoai.voicestudio/1.0 Chrome/130.0.0.0 Safari/537.36',
     });
     expect(JSON.parse(String(request.body)).name).toBe('diagnostic_report');
   },

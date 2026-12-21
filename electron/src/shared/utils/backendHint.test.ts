@@ -13,7 +13,7 @@ describe('backendFailureHints', () => {
   it('explains a launch the OS refused (#2440)', () => {
     expect(
       backendFailureHints(
-        'Could not start C:\\runtime\\python.exe: spawn UNKNOWN. Install or repair the local runtime, then restart VoiceStudio.',
+        'Could not start C:\\runtime\\python.exe: spawn UNKNOWN. Install or repair the local runtime, then restart smartoai.voicestudio.',
       ),
     ).toEqual(['backend.hint_spawn_blocked']);
     expect(backendFailureHints('Could not start /x/python: spawn EACCES')).toEqual([
@@ -48,7 +48,7 @@ describe('backendFailureHints', () => {
   it('flags a path inside a cloud-synced folder (#2465)', () => {
     expect(
       backendFailureHints(
-        'The Python environment in C:\\Users\\a\\OneDrive\\Desktop\\VoiceStudio is missing or incomplete.',
+        'The Python environment in C:\\Users\\a\\OneDrive\\Desktop\\smartoai.voicestudio is missing or incomplete.',
       ),
     ).toEqual(['backend.hint_synced_folder']);
   });
@@ -78,17 +78,17 @@ describe('backendFailureCause', () => {
     ['Backend exited unexpectedly (exit code 3221225477).', 'native_crash'],
     ['Backend exited unexpectedly (exit code -1073741819).', 'native_crash'],
     ['Backend exited unexpectedly (signal SIGSEGV).', 'native_crash'],
-    ['The Python environment in C:\\VoiceStudio is missing or incomplete.', 'missing_env'],
+    ['The Python environment in C:\\smartoai.voicestudio is missing or incomplete.', 'missing_env'],
     [
       'The Python environment in C:\\Users\\a\\OneDrive\\VS is missing or incomplete.',
       'synced_folder',
     ],
     [
-      'The Python environment in C:\\VoiceStudio is missing (no .venv\\Scripts\\python.exe). Install it.',
+      'The Python environment in C:\\smartoai.voicestudio is missing (no .venv\\Scripts\\python.exe). Install it.',
       'missing_env',
     ],
     [
-      'The Python environment in C:\\VoiceStudio is incomplete: ImportError: torch. Install it.',
+      'The Python environment in C:\\smartoai.voicestudio is incomplete: ImportError: torch. Install it.',
       'missing_env',
     ],
     ['EPERM: operation not permitted, mkdir', 'permission'],
@@ -106,7 +106,7 @@ describe('a silent startup timeout that quotes the backend log (#3724)', () => {
     'Backend did not answer on port 3900 within 300 s (OMNIVOICE_STARTUP_BUDGET_S). ' +
     `It printed no output. The backend's own log (${path}) ends with:\n${lines.join('\n')}\n` +
     'Slow disks and antivirus scanning of the runtime folder are the usual cause: click Retry, ' +
-    'exclude the VoiceStudio runtime folder from real-time scanning, or raise ' +
+    'exclude the smartoai.voicestudio runtime folder from real-time scanning, or raise ' +
     'OMNIVOICE_STARTUP_BUDGET_S (for example 900).';
 
   it.each([
@@ -122,14 +122,14 @@ describe('a silent startup timeout that quotes the backend log (#3724)', () => {
 
 describe('inSyncedFolder', () => {
   it.each([
-    'C:\\Users\\a\\OneDrive\\Desktop\\VoiceStudio',
-    'C:\\Users\\a\\OneDrive - Contoso\\VoiceStudio',
-    '/Users/a/Dropbox/VoiceStudio',
-    '/Users/a/Library/Mobile Documents/iCloud Drive/VoiceStudio',
-    'G:\\Google Drive\\VoiceStudio',
+    'C:\\Users\\a\\OneDrive\\Desktop\\smartoai.voicestudio',
+    'C:\\Users\\a\\OneDrive - Contoso\\smartoai.voicestudio',
+    '/Users/a/Dropbox/smartoai.voicestudio',
+    '/Users/a/Library/Mobile Documents/iCloud Drive/smartoai.voicestudio',
+    'G:\\Google Drive\\smartoai.voicestudio',
   ])('detects %s', (path) => expect(inSyncedFolder(path)).toBe(true));
 
-  it.each(['C:\\VoiceStudio', '/home/a/voicestudio', '/home/a/Documents/onedrive-notes-app'])(
+  it.each(['C:\\smartoai.voicestudio', '/home/a/voicestudio', '/home/a/Documents/onedrive-notes-app'])(
     'ignores %s',
     (path) => expect(inSyncedFolder(path)).toBe(false),
   );

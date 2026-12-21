@@ -1,6 +1,6 @@
 # Integration directory
 
-Directory entries are not paid sponsors or endorsements. The app lists only entries with a completed built-in setup block or setup panel. Each carries the **Works with VoiceStudio** badge and capability chips (MCP server, Speech API, Transcription API, Workflow template, Self-hosted, Local language model, Phone calls). Catalog metadata alone never creates a card or a routable detail page. Setup blocks and panels live in one registry keyed by the catalog slug (`electron/src/renderer/src/features/integrations/setup-registry.ts`), so a connector becomes visible only when its wiring is added there. The provider's website opens from the detail page's **Website** card. Icons are bundled locally so viewing the directory sends no logo requests to providers. Brand marks belong to their respective owners. Every visible entry must ship a real brand mark; a test fails if one falls back to the generic placeholder.
+Directory entries are not paid sponsors or endorsements. The app lists only entries with a completed built-in setup block or setup panel. Each carries the **Works with smartoai.voicestudio** badge and capability chips (MCP server, Speech API, Transcription API, Workflow template, Self-hosted, Local language model, Phone calls). Catalog metadata alone never creates a card or a routable detail page. Setup blocks and panels live in one registry keyed by the catalog slug (`electron/src/renderer/src/features/integrations/setup-registry.ts`), so a connector becomes visible only when its wiring is added there. The provider's website opens from the detail page's **Website** card. Icons are bundled locally so viewing the directory sends no logo requests to providers. Brand marks belong to their respective owners. Every visible entry must ship a real brand mark; a test fails if one falls back to the generic placeholder.
 
 The sidebar's Integrations entry opens the directory. Each visible detail page offers the provider's website as a separate action. Featured sponsors without completed integration wiring do not receive placeholder detail pages.
 
@@ -15,15 +15,15 @@ The sidebar's Integrations entry opens the directory. Each visible detail page o
 | Claude Code | [Guide](https://docs.anthropic.com/en/docs/claude-code) | Simple Icons 15.0.0 Claude mark (CC0), Claude orange |
 | Cursor | [Website](https://cursor.com) | Official site icon (`cursor.com/marketing-static/favicon.svg`) |
 | Codex CLI | [Repository](https://github.com/openai/codex) | Simple Icons 15.0.0 OpenAI mark (CC0) on a black tile |
-| VoiceStudio API | [Repository](https://github.com/debpalash/VoiceStudio) | VoiceStudio app icon (`voicestudio.svg`, a copy of `electron/public/favicon.svg`) |
+| smartoai.voicestudio API | [Repository](https://github.com/debpalash/VoiceStudio) | smartoai.voicestudio app icon (`voicestudio.svg`, a copy of `electron/public/favicon.svg`) |
 
 ## Connect coding agents
 
 The Claude Code, Cursor and Codex CLI detail pages include a copyable MCP
-configuration for VoiceStudio's current backend address and port. Merge the
+configuration for smartoai.voicestudio's current backend address and port. Merge the
 entry into `.mcp.json` (Claude Code), `.cursor/mcp.json` (Cursor) or the
 `[mcp_servers.voicestudio]` table into `~/.codex/config.toml` (Codex CLI),
-preserving your other servers. Keep VoiceStudio running, then enable the
+preserving your other servers. Keep smartoai.voicestudio running, then enable the
 server in your client. Use Settings → Sharing → MCP voice bindings to bind
 `claude-code`, `cursor` or `codex-cli` to a saved voice.
 
@@ -56,7 +56,7 @@ narrow windows the panel's status comes first and its details follow the setup.
 
 ## Call the API or run the container
 
-The **VoiceStudio API** page shows the current backend's OpenAI-compatible base
+The **smartoai.voicestudio API** page shows the current backend's OpenAI-compatible base
 URL with copyable `curl` and OpenAI Python SDK snippets for
 `/v1/audio/speech` and `/v1/audio/transcriptions`, plus an ElevenLabs Python SDK snippet. Loopback requests need no
 key; remote ones need the backend's API key (see [API authentication](api-auth.md)).
@@ -94,7 +94,7 @@ local OpenAI-compatible server); the snippet never falls back to a hosted model.
 
 The Twilio detail page is a guided setup (account, tunnel, phone number, voice)
 with a live readiness checklist; it answers calls to your Twilio number with a
-saved voice: VoiceStudio speaks a greeting over a Twilio Media Stream, then
+saved voice: smartoai.voicestudio speaks a greeting over a Twilio Media Stream, then
 hangs up. It is off by default. When enabled, a separate loopback listener that your own HTTPS
 tunnel (cloudflared, ngrok) forwards to serves only Twilio's endpoints: the
 voice and status webhooks, which must carry a valid Twilio signature, and the

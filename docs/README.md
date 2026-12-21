@@ -1,4 +1,4 @@
-# VoiceStudio documentation
+# smartoai.voicestudio documentation
 
 ## Use the app
 

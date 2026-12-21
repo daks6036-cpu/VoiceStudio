@@ -256,7 +256,7 @@ This has one deliberate difference from Go. Integers outside ±(2^53−1) are `m
 
 ### 1.4 Python (`cryptography`)
 
-Save this as `license_certificate.py`. `cryptography` is already a direct VoiceStudio dependency. Outside the project venv, run it with `uv run --no-project --with cryptography python license_certificate.py …`.
+Save this as `license_certificate.py`. `cryptography` is already a direct smartoai.voicestudio dependency. Outside the project venv, run it with `uv run --no-project --with cryptography python license_certificate.py …`.
 
 ```python
 """Verifies vssaas License Certificates offline."""

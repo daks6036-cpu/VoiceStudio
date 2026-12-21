@@ -213,13 +213,13 @@ describe('weight-loader fallback', () => {
     'Windows fatal exception: access violation',
     '',
     'Current thread 0x00007780 (most recent call first):',
-    '  File "E:\\VoiceStudio\\project\\.venv\\Lib\\site-packages\\torch\\storage.py", line 470 in __getitem__',
-    '  File "E:\\VoiceStudio\\project\\.venv\\Lib\\site-packages\\transformers\\core_model_loading.py", line 1219 in _materialize_copy',
-    '  File "E:\\VoiceStudio\\project\\.venv\\Lib\\site-packages\\transformers\\core_model_loading.py", line 1243 in _job',
-    '  File "E:\\VoiceStudio\\.python\\cpython-3.11-windows-x86_64-none\\Lib\\concurrent\\futures\\thread.py", line 58 in run',
+    '  File "E:\\smartoai.voicestudio\\project\\.venv\\Lib\\site-packages\\torch\\storage.py", line 470 in __getitem__',
+    '  File "E:\\smartoai.voicestudio\\project\\.venv\\Lib\\site-packages\\transformers\\core_model_loading.py", line 1219 in _materialize_copy',
+    '  File "E:\\smartoai.voicestudio\\project\\.venv\\Lib\\site-packages\\transformers\\core_model_loading.py", line 1243 in _job',
+    '  File "E:\\smartoai.voicestudio\\.python\\cpython-3.11-windows-x86_64-none\\Lib\\concurrent\\futures\\thread.py", line 58 in run',
     '',
     'Thread 0x000017cc (most recent call first):',
-    '  File "E:\\VoiceStudio\\project\\omnivoice\\models\\omnivoice.py", line 570 in from_pretrained',
+    '  File "E:\\smartoai.voicestudio\\project\\omnivoice\\models\\omnivoice.py", line 570 in from_pretrained',
   ];
   const crashed = (
     lines: string[],

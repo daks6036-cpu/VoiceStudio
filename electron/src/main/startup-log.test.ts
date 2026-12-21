@@ -27,11 +27,11 @@ describe('main entry wiring', () => {
 
 describe('startup log', () => {
   it('uses a per-user log folder on every platform, never the shared temp folder', () => {
-    expect(startupLogDirs('darwin', '/Users/a', {})).toEqual(['/Users/a/Library/Logs/VoiceStudio']);
-    expect(startupLogDirs('linux', '/home/a', {})).toEqual(['/home/a/.local/state/VoiceStudio']);
-    expect(startupLogDirs('linux', '/home/a', { XDG_STATE_HOME: '/s' })).toEqual(['/s/VoiceStudio']);
+    expect(startupLogDirs('darwin', '/Users/a', {})).toEqual(['/Users/a/Library/Logs/smartoai.voicestudio']);
+    expect(startupLogDirs('linux', '/home/a', {})).toEqual(['/home/a/.local/state/smartoai.voicestudio']);
+    expect(startupLogDirs('linux', '/home/a', { XDG_STATE_HOME: '/s' })).toEqual(['/s/smartoai.voicestudio']);
     expect(startupLogDirs('win32', 'C:\\Users\\a', { LOCALAPPDATA: 'C:\\L' })).toEqual([
-      'C:\\L\\VoiceStudio\\Logs',
+      'C:\\L\\smartoai.voicestudio\\Logs',
     ]);
     expect(startupLogDirs('linux', '', {})).toEqual([]);
   });
@@ -40,7 +40,7 @@ describe('startup log', () => {
     const dir = tmp();
     const blocker = join(dir, 'file');
     writeFileSync(blocker, 'x');
-    expect(startupLogPath([join(blocker, 'sub'), dir])).toBe(join(dir, 'VoiceStudio-startup.log'));
+    expect(startupLogPath([join(blocker, 'sub'), dir])).toBe(join(dir, 'smartoai.voicestudio-startup.log'));
     expect(startupLogPath([join(blocker, 'sub')])).toBeNull();
   });
 

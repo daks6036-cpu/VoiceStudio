@@ -1,4 +1,4 @@
-"""Immutable Hugging Face revisions for VoiceStudio's curated repositories.
+"""Immutable Hugging Face revisions for smartoai.voicestudio's curated repositories.
 
 Branch names are mutable supply-chain inputs. Every repo the product offers is
 resolved here to a reviewed commit SHA; download, preflight, and repair paths
@@ -339,14 +339,14 @@ def install_pending_revision(repo_dir: str) -> "str | None":
 
 
 def installed_revision(repo_id: str, cache_dir: str) -> str:
-    """Return VoiceStudio's recorded revision, falling back to the curated pin."""
+    """Return smartoai.voicestudio's recorded revision, falling back to the curated pin."""
     # Authenticate the repository before consulting attacker-writable cache
     # metadata.  A syntactically valid marker must never authorize repair of a
-    # repository outside VoiceStudio's reviewed catalog.
+    # repository outside smartoai.voicestudio's reviewed catalog.
     curated_revision = revision_for(repo_id)
     repo_dir = _repo_dir(repo_id, cache_dir)
     # New installs write the first marker. ``refs/main`` preserves the commit
-    # resolved by older VoiceStudio/huggingface_hub installs, so upgrades repair
+    # resolved by older smartoai.voicestudio/huggingface_hub installs, so upgrades repair
     # the bytes the user actually installed rather than silently changing them.
     for marker in (repo_dir / "voicestudio-revision", repo_dir / "refs" / "main"):
         try:

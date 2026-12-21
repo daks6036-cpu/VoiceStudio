@@ -1,4 +1,4 @@
-# VoiceStudio: CosyVoice Engine
+# smartoai.voicestudio: CosyVoice Engine
 
 CosyVoice is an optional multilingual TTS backend for zero-shot voice cloning
 and instructed speech. A one-click install runs it in its own
@@ -10,7 +10,7 @@ running in-process.
 The Model Catalogue tracks model weights separately from engine runtime
 availability. A downloaded
 `FunAudioLLM/Fun-CosyVoice3-0.5B-2512` cache means the model files reached the
-machine. It does not prove that the VoiceStudio backend can import and run
+machine. It does not prove that the smartoai.voicestudio backend can import and run
 CosyVoice. The catalogue download and managed engine install select the same
 reviewed CosyVoice 3 revision and runtime files (about 5.4 GB), including the
 BlankEN model and tokenizer. Preflight totals and the transfer omit the unused
@@ -20,7 +20,7 @@ cached files and user-managed model directories are not removed or rewritten.
 This download reduction does not diagnose or fix speech-quality problems.
 
 For an existing source installation, the same Python interpreter that runs
-the VoiceStudio backend must import:
+the smartoai.voicestudio backend must import:
 
 ```python
 from cosyvoice.cli.cosyvoice import AutoModel
@@ -32,7 +32,7 @@ model directory, not only the parent Hugging Face cache directory.
 
 ## One-click install
 
-Click **Install** in **Model Catalogue → Engines → CosyVoice**. VoiceStudio
+Click **Install** in **Model Catalogue → Engines → CosyVoice**. smartoai.voicestudio
 gives CosyVoice its own folder under the data directory and its own Python
 3.10 environment, and runs it there in a separate process. The install:
 
@@ -67,7 +67,7 @@ It differs from upstream's own setup:
 - **Only the weights CosyVoice 3 loads.** Not the RL and TensorRT variants
   that share its repository.
 
-Nothing it installs touches VoiceStudio itself or any other engine, and
+Nothing it installs touches smartoai.voicestudio itself or any other engine, and
 **Delete** in the same row removes only that folder. An existing source
 installation keeps working as it is. The button is not offered on Intel
 Macs, where PyTorch 2.7.0 has no build.
@@ -79,12 +79,12 @@ voice of upstream's own sample prompt.
 
 The upstream CosyVoice project recommends its own Python 3.10 Conda environment
 and SoX. The one-click install above gives CosyVoice that separate
-environment. Installing upstream dependency pins into VoiceStudio's
+environment. Installing upstream dependency pins into smartoai.voicestudio's
 shared backend environment can also conflict with other engines.
 
-Existing source installations remain usable when the VoiceStudio backend's
+Existing source installations remain usable when the smartoai.voicestudio backend's
 interpreter can already import `cosyvoice.cli.cosyvoice.AutoModel`. Keep a
-working installation in place. Before starting VoiceStudio, set
+working installation in place. Before starting smartoai.voicestudio, set
 `OMNIVOICE_COSYVOICE_MODEL` to its usable model directory through the source
 checkout's environment or project `.env` file.
 
@@ -97,7 +97,7 @@ one-click installer above for the Electron app.
 
 Include these facts in a support question or bug report:
 
-1. The exact VoiceStudio version.
+1. The exact smartoai.voicestudio version.
 2. The full reason under **Model Catalogue > Engines > CosyVoice** after
    selecting **Re-check**.
 3. The CosyVoice lines from **Settings > Logs > Backend** immediately after

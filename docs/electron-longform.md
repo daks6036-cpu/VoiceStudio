@@ -27,7 +27,7 @@ Draft writes reuse the coalesced persistence helper and flush on lifecycle event
 
 ### Saved audio and connections
 
-Completed Stories and Audiobook results stay with the VoiceStudio connection
+Completed Stories and Audiobook results stay with the smartoai.voicestudio connection
 that rendered them. Switching to another local data directory or remote computer
 keeps the editable text and each connection's latest result; its player appears
 only when that connection is selected and ready. A verified, app-managed local

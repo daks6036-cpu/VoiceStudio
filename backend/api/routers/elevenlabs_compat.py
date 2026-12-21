@@ -1,6 +1,6 @@
 """ElevenLabs-compatible API under ``/elevenlabs``.
 
-Apps, SDKs and automations written for ElevenLabs can use VoiceStudio by
+Apps, SDKs and automations written for ElevenLabs can use smartoai.voicestudio by
 changing their base URL to ``http://<host>:<port>/elevenlabs``. The routes
 translate ElevenLabs requests onto the OpenAI-compatible handlers in
 :mod:`api.routers.openai_compat`, so engine routing, licence gates, GPU
@@ -14,9 +14,9 @@ voice changer (``/v1/speech-to-speech/{voice_id}``), sound effects
 multi-voice dialogue (``/v1/text-to-dialogue``), dubbing (``/v1/dubbing``),
 history (``/v1/history``), the voice list (``/v1/voices``, ``/v2/voices``, ``/v1/voices/{voice_id}``), default
 voice settings and the model list. ElevenLabs model ids (``eleven_*``) use the
-active VoiceStudio engine; a VoiceStudio engine id picks that engine.
+active smartoai.voicestudio engine; a smartoai.voicestudio engine id picks that engine.
 
-Credentials: loopback callers need none. Remote callers send VoiceStudio's API
+Credentials: loopback callers need none. Remote callers send smartoai.voicestudio's API
 key as ``xi-api-key`` (what ElevenLabs SDKs send) or as a Bearer token.
 """
 from __future__ import annotations
@@ -69,7 +69,7 @@ _DEFAULT_VOICE_SETTINGS = {
     "use_speaker_boost": True,
     "speed": 1.0,
 }
-#: ElevenLabs voice ids are 20 alphanumerics. One that is not a VoiceStudio
+#: ElevenLabs voice ids are 20 alphanumerics. One that is not a smartoai.voicestudio
 #: profile is a 404, not an engine preset that would fail less clearly.
 _ELEVENLABS_VOICE_ID_RE = re.compile(r"^[A-Za-z0-9]{20}$")
 
@@ -104,7 +104,7 @@ def _message(detail: Any) -> str:
 def _error_response(exc: StarletteHTTPException) -> JSONResponse:
     detail = {"status": _status_slug(exc), "message": _message(exc.detail)}
     if isinstance(exc.detail, dict):
-        # Keep VoiceStudio's machine fields (e.g. the missing ASR model).
+        # Keep smartoai.voicestudio's machine fields (e.g. the missing ASR model).
         detail.update({k: v for k, v in exc.detail.items() if k not in detail})
     return JSONResponse(status_code=exc.status_code, content={"detail": detail},
                         headers=getattr(exc, "headers", None))
@@ -331,12 +331,12 @@ class VoiceSettings(BaseModel):
 class TextToSpeechRequest(BaseModel):
     """ElevenLabs' text-to-speech body. ``stability``, ``similarity_boost``,
     ``style``, ``use_speaker_boost``, ``previous_text``/``next_text`` and
-    pronunciation-dictionary locators have no VoiceStudio equivalent and are
-    accepted without effect; VoiceStudio's own pronunciation dictionary still
+    pronunciation-dictionary locators have no smartoai.voicestudio equivalent and are
+    accepted without effect; smartoai.voicestudio's own pronunciation dictionary still
     applies."""
 
     text: str = Field(..., min_length=1)
-    model_id: Optional[str] = Field(default=None, description="'eleven_*' ids use the active engine; a VoiceStudio engine id picks that engine.")
+    model_id: Optional[str] = Field(default=None, description="'eleven_*' ids use the active engine; a smartoai.voicestudio engine id picks that engine.")
     language_code: Optional[str] = None
     voice_settings: Optional[VoiceSettings] = None
     seed: Optional[int] = Field(default=None, ge=0, le=4294967295)
@@ -363,13 +363,13 @@ async def _speech(voice_id: str, body: TextToSpeechRequest, output_format: str, 
     if _ELEVENLABS_VOICE_ID_RE.match(voice_id) and not _profile_exists(voice_id):
         raise _error(
             404, "voice_not_found",
-            f"Voice '{voice_id}' is not a VoiceStudio voice. List the voices with "
+            f"Voice '{voice_id}' is not a smartoai.voicestudio voice. List the voices with "
             f"GET {ELEVENLABS_PREFIX}/v1/voices and use a voice_id from it.",
         )
     if len(body.text) > 4096:
         raise _error(
             400, "text_too_long",
-            "VoiceStudio's text-to-speech API takes up to 4,096 characters per request. "
+            "smartoai.voicestudio's text-to-speech API takes up to 4,096 characters per request. "
             "Split the text, or use the app's Long-form page for longer scripts.",
         )
     speed = body.voice_settings.speed if body.voice_settings and body.voice_settings.speed else 1.0
@@ -421,7 +421,7 @@ async def _speech(voice_id: str, body: TextToSpeechRequest, output_format: str, 
 
 
 def _passthrough_headers(resp) -> dict:
-    """VoiceStudio's routing notices from the speech handler."""
+    """smartoai.voicestudio's routing notices from the speech handler."""
     return {k: v for k, v in resp.headers.items() if k.lower().startswith("x-omnivoice-")}
 
 
@@ -435,7 +435,7 @@ async def text_to_speech(
     voice_id: str,
     body: TextToSpeechRequest,
     output_format: str = Query(default="mp3_44100_128"),
-    enable_logging: Optional[bool] = Query(default=None, description="Accepted; VoiceStudio never sends requests anywhere."),
+    enable_logging: Optional[bool] = Query(default=None, description="Accepted; smartoai.voicestudio never sends requests anywhere."),
     optimize_streaming_latency: Optional[int] = Query(default=None, description="Accepted without effect."),
 ):
     """Speech from text, compatible with ElevenLabs' create-speech call."""
@@ -550,7 +550,7 @@ def _voices() -> list[dict]:
 
 @_http.get("/v1/voices")
 def list_voices():
-    """Every VoiceStudio voice profile, plus ``default``."""
+    """Every smartoai.voicestudio voice profile, plus ``default``."""
     return {"voices": _voices()}
 
 
@@ -629,9 +629,9 @@ ELEVENLABS_MODEL_ALIASES = (
 @_http.get("/v1/models")
 def list_models():
     """ElevenLabs model aliases (served by the active engine) plus every
-    installed VoiceStudio engine."""
+    installed smartoai.voicestudio engine."""
     models = [
-        _model_entry(m, m, "Served by the active VoiceStudio engine.")
+        _model_entry(m, m, "Served by the active smartoai.voicestudio engine.")
         for m in ELEVENLABS_MODEL_ALIASES
     ]
     try:
@@ -640,7 +640,7 @@ def list_models():
         for b in list_backends():
             if b.get("available") and b.get("id"):
                 models.append(_model_entry(b["id"], b.get("display_name") or b["id"],
-                                           "VoiceStudio engine."))
+                                           "smartoai.voicestudio engine."))
     except Exception:
         logger.warning("Could not list TTS engines for the ElevenLabs model list")
     return models
@@ -719,7 +719,7 @@ async def _diarize_words(path: str, words: list[dict], num_speakers: Optional[in
 @_http.post("/v1/speech-to-text")
 async def speech_to_text(
     file: UploadFile = File(...),
-    model_id: str = Form(default="scribe_v1", description="Any value; the active VoiceStudio speech-recognition engine transcribes."),
+    model_id: str = Form(default="scribe_v1", description="Any value; the active smartoai.voicestudio speech-recognition engine transcribes."),
     language_code: Optional[str] = Form(default=None),
     timestamps_granularity: str = Form(default="word"),
     diarize: bool = Form(default=False),
@@ -919,7 +919,7 @@ async def speech_to_speech(
     if profile is None:
         raise _error(
             404, "voice_not_found",
-            f"Voice '{voice_id}' is not a VoiceStudio voice profile. List them with "
+            f"Voice '{voice_id}' is not a smartoai.voicestudio voice profile. List them with "
             f"GET {ELEVENLABS_PREFIX}/v1/voices.",
         )
     profile_id = profile["id"]
@@ -1106,7 +1106,7 @@ async def _dialogue_pcm(body: TextToDialogueRequest) -> bytes:
         if _ELEVENLABS_VOICE_ID_RE.match(item.voice_id) and not _profile_exists(item.voice_id):
             raise _error(
                 404, "voice_not_found",
-                f"Voice '{item.voice_id}' is not a VoiceStudio voice. List the voices with "
+                f"Voice '{item.voice_id}' is not a smartoai.voicestudio voice. List the voices with "
                 f"GET {ELEVENLABS_PREFIX}/v1/voices and use a voice_id from it.",
             )
     gap = np.zeros(int(_SOURCE_RATE * _TURN_GAP_S), dtype=np.float32)
@@ -1273,7 +1273,7 @@ async def add_voice(
     remove_background_noise: bool = Form(default=False, description="Accepted without effect."),
 ) -> dict:
     """Instant voice cloning: save a recording as a new voice profile, the
-    same as adding a cloned voice in the app. VoiceStudio clones from one
+    same as adding a cloned voice in the app. smartoai.voicestudio clones from one
     reference recording, the first file sent."""
     from api.routers.profiles import create_profile
 
@@ -1334,7 +1334,7 @@ async def create_dubbing(
     source_lang: str = Form(default="auto", description="Accepted; the source language is detected."),
     name: Optional[str] = Form(default=None, description="Accepted; the file name is used."),
     num_speakers: int = Form(default=0, description="Accepted without effect."),
-    watermark: bool = Form(default=False, description="Accepted; VoiceStudio always adds its AI watermark."),
+    watermark: bool = Form(default=False, description="Accepted; smartoai.voicestudio always adds its AI watermark."),
     drop_background_audio: bool = Form(default=False),
 ) -> dict:
     """Dub a video into ``target_lang`` on the app's batch queue (Batch page).
@@ -1345,7 +1345,7 @@ async def create_dubbing(
     if file is None:
         raise _error(
             422, "file_required",
-            "Upload the video as `file`. VoiceStudio does not download source_url "
+            "Upload the video as `file`. smartoai.voicestudio does not download source_url "
             "links itself; download the video first, or use the app's Dubbing page, "
             "which can fetch links." if source_url else "Upload the video as `file`.",
         )

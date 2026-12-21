@@ -224,7 +224,7 @@ function diagnosticUserAgent(platform: string): string {
       : platform === 'windows'
         ? 'Windows NT 10.0; Win64; x64'
         : 'X11; Linux x86_64';
-  return `Mozilla/5.0 (${device}) AppleWebKit/537.36 (KHTML, like Gecko) VoiceStudio/1.0 Chrome/130.0.0.0 Safari/537.36`;
+  return `Mozilla/5.0 (${device}) AppleWebKit/537.36 (KHTML, like Gecko) smartoai.voicestudio/1.0 Chrome/130.0.0.0 Safari/537.36`;
 }
 
 /** One desktop consent authority and bounded durable outbox, independent of Python. */
@@ -1254,7 +1254,7 @@ export class DiagnosticReports {
             headers: {
               'Content-Type': 'application/json',
               'X-Supermetry-Key': destination.ingestKey,
-              'User-Agent': `VoiceStudio/${this.options.identity.app_version} (${appPlatform(this.options.identity.platform)}; ${appArch(this.options.identity.arch)})`,
+              'User-Agent': `smartoai.voicestudio/${this.options.identity.app_version} (${appPlatform(this.options.identity.platform)}; ${appArch(this.options.identity.arch)})`,
             },
             signal: controller.signal,
           });

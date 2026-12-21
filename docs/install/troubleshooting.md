@@ -1,4 +1,4 @@
-# VoiceStudio — Install Troubleshooting
+# smartoai.voicestudio — Install Troubleshooting
 
 The top 10 errors users have actually hit on `v0.2.x`, with their causes and
 fixes. Most have a deeplink anchor that the in-app error UI's "Open docs for
@@ -58,11 +58,11 @@ Before digging through the entries below, let the app diagnose itself:
 
 On Windows, the setup screen warns before the download if Smart App Control is on, and setup runs the pinned Python once before downloading packages, so a blocked machine finds out early. If you opt in to anonymous stats, which is off unless you say yes, setup sends the code and setup stage with the app version, platform and install channel. File names, antivirus names and logs are never part of it.
 
-Install and startup failures show a code on the failure screen and in the in-app report. Reports include the facts behind the code, and you review them on GitHub before submitting. Nothing is sent otherwise. A failure with no code means VoiceStudio has no evidence for a specific cause yet; the report still has the raw message.
+Install and startup failures show a code on the failure screen and in the in-app report. Reports include the facts behind the code, and you review them on GitHub before submitting. Nothing is sent otherwise. A failure with no code means smartoai.voicestudio has no evidence for a specific cause yet; the report still has the raw message.
 
 ### `WINDOWS_APP_CONTROL_BLOCKED`
 
-Windows Smart App Control, WDAC or AppLocker refused to run the engine or load one of its files. Antivirus exclusions cannot help. With Smart App Control, either turn it off (Windows Security → App & browser control → Smart App Control settings), connect VoiceStudio to an engine on another computer, or run the engine in WSL or [Docker](docker.md). On a work PC, ask IT to allow the runtime folder.
+Windows Smart App Control, WDAC or AppLocker refused to run the engine or load one of its files. Antivirus exclusions cannot help. With Smart App Control, either turn it off (Windows Security → App & browser control → Smart App Control settings), connect smartoai.voicestudio to an engine on another computer, or run the engine in WSL or [Docker](docker.md). On a work PC, ask IT to allow the runtime folder.
 
 ### `ANTIVIRUS_BLOCKED`
 
@@ -106,11 +106,11 @@ The drive holding the runtime is full. The setup screen shows the free and neede
 
 ### `RUNTIME_FOLDER_DENIED`
 
-VoiceStudio cannot write to the runtime folder. Choose another folder, or fix the folder's permissions.
+smartoai.voicestudio cannot write to the runtime folder. Choose another folder, or fix the folder's permissions.
 
 ### `RUNTIME_FILES_LOCKED`
 
-Another program has runtime files open, usually a second VoiceStudio or a security scan. Close it, wait for the scan to finish, then retry.
+Another program has runtime files open, usually a second smartoai.voicestudio or a security scan. Close it, wait for the scan to finish, then retry.
 
 ### `RUNTIME_IN_SYNCED_FOLDER`
 
@@ -120,7 +120,7 @@ The runtime is inside OneDrive, Dropbox, iCloud Drive, Google Drive or Nextcloud
 
 A system library the engine needs is missing or too old. The setup screen names it; see the [Linux guide](linux.md).
 
-On Windows the usual one is the Microsoft Visual C++ Redistributable. `OSError: [WinError 1114] A dynamic link library (DLL) initialization routine failed ... torch\lib\c10.dll` while importing `faster_whisper`, `ctranslate2` or `torch` means the installed copy is too old or damaged (VoiceStudio reports its `msvcp140.dll` version when it can read it). Reinstalling the Python packages cannot fix it. Install the latest [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe), restart Windows, then press Retry.
+On Windows the usual one is the Microsoft Visual C++ Redistributable. `OSError: [WinError 1114] A dynamic link library (DLL) initialization routine failed ... torch\lib\c10.dll` while importing `faster_whisper`, `ctranslate2` or `torch` means the installed copy is too old or damaged (smartoai.voicestudio reports its `msvcp140.dll` version when it can read it). Reinstalling the Python packages cannot fix it. Install the latest [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe), restart Windows, then press Retry.
 
 ### `UNSUPPORTED_PLATFORM`
 
@@ -132,7 +132,7 @@ This source checkout's `.venv` is missing or incomplete. Run `bun run setup:api`
 
 ### `BROKEN_VENV`
 
-The managed Python environment is damaged and the automatic repair this launch ran did not fix it. The engine log (and the log under **More fixes**) has a line `The Python environment in <folder> is not usable: <reason>` naming what failed: a missing or unreadable interpreter, an unfinished earlier install, a build for another version, or the import that failed. Press **Retry** to run the repair again; if it keeps failing, use **Clean & Retry** under **More fixes**. Cancelling setup is not a failure: the screen offers **Resume** and VoiceStudio does not restart the download by itself.
+The managed Python environment is damaged and the automatic repair this launch ran did not fix it. The engine log (and the log under **More fixes**) has a line `The Python environment in <folder> is not usable: <reason>` naming what failed: a missing or unreadable interpreter, an unfinished earlier install, a build for another version, or the import that failed. Press **Retry** to run the repair again; if it keeps failing, use **Clean & Retry** under **More fixes**. Cancelling setup is not a failure: the screen offers **Resume** and smartoai.voicestudio does not restart the download by itself.
 
 ### `NATIVE_ACCESS_VIOLATION`
 
@@ -148,7 +148,7 @@ The engine hit an instruction this computer could not run (`0xC000001D` or `SIGI
 
 ### `NATIVE_IN_PAGE_ERROR`
 
-Windows could not read part of a file the engine had mapped into memory (`0xC0000006 STATUS_IN_PAGE_ERROR`), usually a model file. The most common cause is a disk or paging-file read error; a failed write to a mapped file or memory pressure can also raise it, so the code alone does not rule out a defect. Keep VoiceStudio and its models on an internal drive (not a USB, network or sleeping external drive), check that drive for errors (`chkdsk`), and let Windows manage the paging file size. Then retry, and send the in-app report if it keeps happening on a healthy drive.
+Windows could not read part of a file the engine had mapped into memory (`0xC0000006 STATUS_IN_PAGE_ERROR`), usually a model file. The most common cause is a disk or paging-file read error; a failed write to a mapped file or memory pressure can also raise it, so the code alone does not rule out a defect. Keep smartoai.voicestudio and its models on an internal drive (not a USB, network or sleeping external drive), check that drive for errors (`chkdsk`), and let Windows manage the paging file size. Then retry, and send the in-app report if it keeps happening on a healthy drive.
 
 ### `NATIVE_CRASH`
 
@@ -182,7 +182,7 @@ loopback port before launching; its API proxy and health checks follow that port
 automatically. Candidates advance by 1000, up to 16 alternatives, so additional
 app windows discover and attach to the same backend. A fresh launch retries the
 default after a fallback backend stops. This recovery is available on all desktop platforms.
-Occupied fallback ports must carry VoiceStudio's backend response marker before
+Occupied fallback ports must carry smartoai.voicestudio's backend response marker before
 attachment; unrelated listeners are skipped. This marker distinguishes services,
 not malicious processes running as the same local user.
 If an identified backend is still starting, Electron waits within its startup
@@ -190,11 +190,11 @@ budget instead of launching another process on that occupied port.
 It does not override an explicit `OMNIVOICE_PORT`, a custom backend command, or an
 externally managed backend. For those configurations, choose an allowed port in
 your launch environment. An ordinary “address already in use” conflict still uses
-the existing backend-attachment/conflict flow; VoiceStudio does not stop unrelated
+the existing backend-attachment/conflict flow; smartoai.voicestudio does not stop unrelated
 processes or change firewall rules.
 
 If the backend log ends with `FATAL: the operating system refused to let
-VoiceStudio listen on port …` (`[Errno 13]` / WinError 10013), the OS denied the
+smartoai.voicestudio listen on port …` (`[Errno 13]` / WinError 10013), the OS denied the
 bind rather than reporting a taken port. On Windows a possible cause is a
 reserved range (Hyper-V, WSL, Docker and WinNAT reserve them); another process
 holding the port exclusively gives the same error. List the reserved ranges with
@@ -240,18 +240,18 @@ next to it, and the backend's English text stays under **Details**.
 | Topic | Recovery |
 | --- | --- |
 | `GPU_ARCH_UNSUPPORTED` | The installed PyTorch build cannot run kernels on this GPU. Select CPU in Settings → Performance & Device, or use a PyTorch build compatible with the GPU. |
-| `HOST_MEMORY_EXHAUSTED` | The machine ran out of system memory, so the engine could not finish. Close other memory-heavy apps, unload unused models with **Flush models**, render a shorter passage, or select a lighter TTS engine. On Windows, enlarging the page file also helps. A CPU-only machine has no GPU memory to free — this is RAM, not VRAM. Preparing a voice-clone reference on the CPU takes about 0.75 GB plus 0.07 GB per second of clip, so VoiceStudio refuses up front when free RAM plus swap cannot hold it: use a 3-10 second reference. Set `OMNIVOICE_SKIP_REF_MEMORY_CHECK=1` to skip that check. |
-| `DISK_FULL` | The drive holding VoiceStudio's data, model cache or temp folder is full (`[Errno 28] No space left on device`, `Disk quota exceeded`, or Windows `WinError 112`). Free space on that drive — Settings → Storage shows disk usage, clears temporary files and lists the largest models — then try again. Transcription, generation and dubbing all report this class instead of a generic internal error. |
-| `WINDOWS_APP_CONTROL_BLOCKED` | Windows application control blocked a required file. Ask the administrator to allow the trusted VoiceStudio runtime, then restart the app. |
+| `HOST_MEMORY_EXHAUSTED` | The machine ran out of system memory, so the engine could not finish. Close other memory-heavy apps, unload unused models with **Flush models**, render a shorter passage, or select a lighter TTS engine. On Windows, enlarging the page file also helps. A CPU-only machine has no GPU memory to free — this is RAM, not VRAM. Preparing a voice-clone reference on the CPU takes about 0.75 GB plus 0.07 GB per second of clip, so smartoai.voicestudio refuses up front when free RAM plus swap cannot hold it: use a 3-10 second reference. Set `OMNIVOICE_SKIP_REF_MEMORY_CHECK=1` to skip that check. |
+| `DISK_FULL` | The drive holding smartoai.voicestudio's data, model cache or temp folder is full (`[Errno 28] No space left on device`, `Disk quota exceeded`, or Windows `WinError 112`). Free space on that drive — Settings → Storage shows disk usage, clears temporary files and lists the largest models — then try again. Transcription, generation and dubbing all report this class instead of a generic internal error. |
+| `WINDOWS_APP_CONTROL_BLOCKED` | Windows application control blocked a required file. Ask the administrator to allow the trusted smartoai.voicestudio runtime, then restart the app. |
 | `AUDIO_IO_FAILED` | Check the audio format, free disk space, and file permissions; review the folder in Settings → Storage. |
-| `ENGINE_DEPENDENCY_MISSING` | A Python package the engine imports is not installed. Open Model Catalogue, select the engine and use **Install / Repair**, then restart VoiceStudio. Terminal: retrying the same request fails the same way. |
+| `ENGINE_DEPENDENCY_MISSING` | A Python package the engine imports is not installed. Open Model Catalogue, select the engine and use **Install / Repair**, then restart smartoai.voicestudio. Terminal: retrying the same request fails the same way. |
 | `REFERENCE_STT_MISSING` | The voice has no transcript and no speech-to-text model is installed to write one. Type the reference clip's words into the transcript box (clips up to 20 seconds), or install and select a speech-to-text model in Model Catalogue. |
 | `HF_MIRROR_UNREACHABLE` | The configured Hugging Face mirror could not be reached while fetching the engine's weights. Restore the official endpoint in Settings → Models → Hugging Face mirror, then retry. |
 
 Every unclassified 500 also carries `error_type` (the Python exception class, never
 its message), and bug reports record it as "Backend error class" together with the
 "Backend failure topic". A reverse proxy that times out (`502`/`504` with its own HTML
-page) is reported as a proxy problem, not a VoiceStudio one: raise its read timeout
+page) is reported as a proxy problem, not a smartoai.voicestudio one: raise its read timeout
 (for nginx, `proxy_read_timeout`) for long generations. Streamed generations
 (`/generate` with `stream=true`) and long-form renders (Audiobook, Stories, resume)
 send a keepalive every 15 seconds of silence (a blank NDJSON line or an SSE comment)
@@ -426,7 +426,7 @@ before the token works for downloads.
    the "App" row with a green check next to your username.
 
 If the token and license are already valid but an older build still reports
-401 during installation, update VoiceStudio and retry. Settings tokens now
+401 during installation, update smartoai.voicestudio and retry. Settings tokens now
 reach both the fast download path and engine-weight installers; no token
 rotation is needed for that fixed client bug.
 
@@ -449,11 +449,11 @@ itself does not grant access.
    and accept the conditions.
 2. Open **Settings → Credentials** and save a read token from that same account.
 3. Open **Model Catalogue**, review and accept the PocketTTS terms locally,
-   then retry. VoiceStudio stores this acknowledgement only on your machine.
+   then retry. smartoai.voicestudio stores this acknowledgement only on your machine.
 
 ## 3. Gatekeeper quarantine on macOS
 
-**Symptom:** "VoiceStudio.app is damaged and can't be opened."
+**Symptom:** "smartoai.voicestudio.app is damaged and can't be opened."
 
 **Cause:** Gatekeeper cannot verify the app's Apple Developer identity — the
 build is unsigned or ad-hoc signed (local `bun run dist` packages, or a release
@@ -491,7 +491,7 @@ peak memory footprint that exceeds free VRAM. Windows-only quirk.
 
 ## GPU self-test failed
 
-On startup, VoiceStudio runs a small task on your GPU in a separate process. If that
+On startup, smartoai.voicestudio runs a small task on your GPU in a separate process. If that
 task fails or crashes, models load on the CPU so the app keeps working, more slowly,
 and a notice shows the error.
 
@@ -507,7 +507,7 @@ Sidecar engines, which run in their own environments, don't use this result.
 
 **Symptom:** a Maxwell or Pascal card (GTX 900 and 1000 series, compute capability below 7.0, such as a GTX 1060 or 1080 Ti) is found, but the app runs on the CPU. The GPU report in **Settings** says the PyTorch build no longer supports that GPU generation.
 
-**Cause:** the PyTorch build VoiceStudio ships (the cu128 build) includes kernels only for compute capability 7.0 and newer. A driver update does not add them. PyTorch's CUDA 12.6 build still does (compute capability 5.0 and up), and PyTorch 2.15 drops that build.
+**Cause:** the PyTorch build smartoai.voicestudio ships (the cu128 build) includes kernels only for compute capability 7.0 and newer. A driver update does not add them. PyTorch's CUDA 12.6 build still does (compute capability 5.0 and up), and PyTorch 2.15 drops that build.
 
 **Fix (desktop app):** nothing to do. On Windows and Linux x64, runtime setup selects it when every NVIDIA card is compute capability 5.0 to 6.x (GTX 900/1000 series) and the driver is 525 or newer and installs `torch 2.10.0+cu126` from `download.pytorch.org/whl/cu126` instead of the cu128 build. An existing cu128 runtime is switched the next time setup runs, which re-downloads PyTorch (about 3 GB). Setup then checks that `torch.cuda.is_available()` is true and that the build has kernels for the card; if not, it keeps the CPU build, writes the reason to the setup log and `.runtime-torch-fallback` in the runtime folder, and the GPU report shows it as `torch_fallback`. Set `OMNIVOICE_TORCH_VARIANT=cuda` to keep the cu128 build or `cpu` to force the CPU build. Kepler (3.x) cards, hosts with any Volta or newer card next to an older one, older drivers, macOS and Linux ARM keep cu128 or CPU, and the repair advice then points to Vulkan engines or CPU instead. Docker images, source setups and sidecar engines are unchanged.
 
@@ -519,7 +519,7 @@ Sidecar engines, which run in their own environments, don't use this result.
 
 **Cause:** CUDA-graph capture in the graph-oriented compile mode can abort the process natively on pre-Ampere GPUs such as Turing sm_75 and Volta sm_70.
 
-**Fix:** update VoiceStudio. Compile mode is selected from the detected GPU, and devices below sm_80 keep compiled kernels without graph capture. If the crash remains, enable **Settings → Performance → Disable torch.compile**, or set `TORCH_COMPILE_DISABLE=1` before a CLI/source launch. Both in-process and sidecar engines honour this on every platform.
+**Fix:** update smartoai.voicestudio. Compile mode is selected from the detected GPU, and devices below sm_80 keep compiled kernels without graph capture. If the crash remains, enable **Settings → Performance → Disable torch.compile**, or set `TORCH_COMPILE_DISABLE=1` before a CLI/source launch. Both in-process and sidecar engines honour this on every platform.
 
 For diagnosis, the backend arms Python's fatal-signal handler early and writes the dying thread stack to `backend_err.log`; attach that file to a report. Set `OMNIVOICE_DISABLE_FAULTHANDLER=1` to turn this diagnostic off. For additional containment, select **OmniVoice (subprocess-isolated)** under **Settings → Engines**, or launch with `OMNIVOICE_TTS_BACKEND=omnivoice-subprocess`. A native engine failure then becomes an HTTP error and the parent respawns the sidecar. See [#2135](https://github.com/debpalash/VoiceStudio/issues/2135).
 
@@ -530,13 +530,13 @@ ready. The desktop app sits on "starting backend", `/health` returns 503, and
 `/startup/progress` shows `ml_imports` active. From source you see `import
 torch` die with a native access violation rather than a Python traceback.
 
-**Cause:** the `torch 2.8.0+cu128` build that VoiceStudio 0.5.7 and earlier
+**Cause:** the `torch 2.8.0+cu128` build that smartoai.voicestudio 0.5.7 and earlier
 pinned. It advertises `sm_120` in `torch.cuda.get_arch_list()` and runs CUDA
 fine on some Blackwell cards, but the Windows machines in #1931 fault inside
 `import torch` itself, natively, before Python can raise. Torch 2.9 and later
 do not.
 
-**Fix:** update VoiceStudio. 0.5.8 and later pin torch 2.10.0, torchaudio
+**Fix:** update smartoai.voicestudio. 0.5.8 and later pin torch 2.10.0, torchaudio
 2.10.0 and torchvision 0.25.0, which also closes CVE-2026-24747. The cu128 build
 covers the same GPUs as before (`sm_70` through `sm_120`), so no older card
 loses kernels. On a source checkout, `git pull`, then:
@@ -590,14 +590,14 @@ Russia, sometimes on corporate proxies.
 ## 7. `.deb` ffprobe path conflict on upgrade
 
 **Symptom:** after upgrading from a pre-v0.3 .deb, `ffprobe -version` reports
-"VoiceStudio bundled ffprobe" instead of the system ffmpeg, breaking other apps
+"smartoai.voicestudio bundled ffprobe" instead of the system ffmpeg, breaking other apps
 that rely on `/usr/bin/ffprobe`.
 
 **Fix:** see [linux.md#deb-ffprobe-conflict](linux.md#deb-ffprobe-conflict).
 
 ## 7b. "Media engine unavailable" / FFmpeg questions
 
-FFmpeg, FFprobe, and yt-dlp are **not** things you install for VoiceStudio.
+FFmpeg, FFprobe, and yt-dlp are **not** things you install for smartoai.voicestudio.
 The app resolves them itself, in order: a path provided by the desktop shell →
 the static build shipped with the Python environment → the app's own
 downloaded build → whatever is on your PATH. When nothing resolves at all
@@ -617,12 +617,12 @@ If a running install ever reports "Media engine unavailable":
    **Use system copy** afterwards.
 
 Transcription tells these apart from other failures. If a dub transcription
-reports that it needs ffmpeg, follow the steps above; VoiceStudio also exposes
+reports that it needs ffmpeg, follow the steps above; smartoai.voicestudio also exposes
 its resolved FFmpeg under the bare name `ffmpeg` to the engines it launches, so
 a library that runs plain `ffmpeg` no longer fails with `[Errno 2] No such file
 or directory: 'ffmpeg'`. A "lost its output pipe" (`[Errno 32] Broken pipe`)
 reply means the app that launched the backend closed or relaunched; restart
-VoiceStudio.
+smartoai.voicestudio.
 
 The same panel updates **yt-dlp** (video imports): site support changes
 faster than app releases, so when video-URL imports start failing, press
@@ -634,13 +634,13 @@ version** reverts to the build the app shipped with.
 First update yt-dlp under **Settings → Audio tools**. If YouTube still requires
 your signed-in session, export its cookies in Netscape `cookies.txt` format,
 then open **Advanced** on the dubbing import card and choose that file under
-**YouTube sign-in** before importing. VoiceStudio uses
+**YouTube sign-in** before importing. smartoai.voicestudio uses
 the export for that import only and makes two best-effort attempts to delete
 its temporary copy.
 
-Cookie exports are login credentials. VoiceStudio never reads a browser's
+Cookie exports are login credentials. smartoai.voicestudio never reads a browser's
 cookie database automatically, never saves the export in your project, and
-never uploads it anywhere except to your own VoiceStudio backend. Use an export
+never uploads it anywhere except to your own smartoai.voicestudio backend. Use an export
 limited to YouTube where your browser extension supports domain filtering.
 For a backend on another machine, the picker is enabled only over HTTPS; plain
 HTTP is accepted solely on the desktop app's loopback connection. Electron's
@@ -651,7 +651,7 @@ restricted to a private tailnet; see [API authentication](../api-auth.md).
 
 ## 8. Docker LAN access — media preview 404
 
-**Symptom:** VoiceStudio loads on `http://<lan-ip>:3900` but the audio preview
+**Symptom:** smartoai.voicestudio loads on `http://<lan-ip>:3900` but the audio preview
 pane shows 404s for `/media/...`.
 
 **Cause:** pre-v0.3, the frontend hardcoded `localhost:3900` for media-preview
@@ -666,7 +666,7 @@ prebuilt image via `docker run -e`) and list the UI's origin in
 
 ## 9. Apple Silicon `mlx-whisper` unavailable on Intel mac
 
-**Symptom:** on an Intel mac, VoiceStudio logs `mlx-whisper backend unavailable;
+**Symptom:** on an Intel mac, smartoai.voicestudio logs `mlx-whisper backend unavailable;
 falling back to faster-whisper`.
 
 **Cause:** `mlx-whisper` and `mlx-audio` only build for arm64 (Apple Silicon).
@@ -687,7 +687,7 @@ On builds before this was fixed, the failure looked much worse than a failed
 transcribe: CTranslate2 aborts the **process** rather than raising, so the whole
 backend died with `exit code -1073740791` (`0xC0000409`) and no error, the app
 restarted it, and the next attempt killed it again
-([#1371](https://github.com/debpalash/VoiceStudio/issues/1371)). VoiceStudio now
+([#1371](https://github.com/debpalash/VoiceStudio/issues/1371)). smartoai.voicestudio now
 checks whether cuDNN 8 will load *before* selecting a CTranslate2 engine and
 falls back to PyTorch Whisper instead, so a missing library costs you WhisperX's
 word-level alignment — not the backend. Direct or already-selected CTranslate2
@@ -696,7 +696,7 @@ when cuDNN is missing. Hosts with working CUDA libraries keep GPU acceleration.
 The repair below is still worth doing to get WhisperX back.
 
 **Cause:** WhisperX and faster-whisper run on **CTranslate2**, which needs
-**cuDNN 8**, but PyTorch 2.8 ships cuDNN 9. VoiceStudio side-loads a cuDNN-8 copy
+**cuDNN 8**, but PyTorch 2.8 ships cuDNN 9. smartoai.voicestudio side-loads a cuDNN-8 copy
 from `.venv\Lib\site-packages\cudnn8_compat\` — but the step that installs that
 folder only ever lived in the dev-loop setup script, which isn't bundled into
 the packaged app. **Packaged installs never had these libraries at all**, so
@@ -732,7 +732,7 @@ their own engine venvs. Pre-v0.3 they shared a single venv.
 
 **Fix:** Phase 2 ships subprocess isolation per engine (each engine runs in
 its own venv). For v0.3, workaround: install only one of the conflicting
-engines per VoiceStudio copy. See [docs/engines/cosyvoice.md](../engines/cosyvoice.md)
+engines per smartoai.voicestudio copy. See [docs/engines/cosyvoice.md](../engines/cosyvoice.md)
 for the dedicated CosyVoice path.
 
 **Linked issue:** [#55](https://github.com/debpalash/VoiceStudio/issues/55)
@@ -740,9 +740,9 @@ for the dedicated CosyVoice path.
 **Same class, ASR side:** the `nemo-parakeet` ASR engine has the identical
 problem and currently has **no safe install path** at all — `nemo_toolkit[asr]`
 hard-pins `transformers>=4.57,<4.58`, which is unsatisfiable alongside
-VoiceStudio's own `transformers>=5.3` requirement. Installing it into the
+smartoai.voicestudio's own `transformers>=5.3` requirement. Installing it into the
 shared venv breaks the backend outright. Do not `pip install nemo_toolkit`
-into VoiceStudio's environment; if you want to try it, use a separate Python
+into smartoai.voicestudio's environment; if you want to try it, use a separate Python
 environment. Isolated-venv support for this engine (matching CosyVoice/
 dots-tts) is tracked in [#974](https://github.com/debpalash/VoiceStudio/issues/974).
 
@@ -753,17 +753,17 @@ that mentions `torch` and a `download.pytorch.org` (or `download-r2.pytorch.org`
 URL — e.g. `Failed to download torch==2.10.0+cu128 …win_amd64.whl`. The app then
 won't launch.
 
-**Cause:** on Windows/Linux NVIDIA machines, VoiceStudio installs the CUDA PyTorch
+**Cause:** on Windows/Linux NVIDIA machines, smartoai.voicestudio installs the CUDA PyTorch
 build (`torch` + `torchaudio`) from PyTorch's own index. That CUDA wheel is
 large (~2.5 GB), so a flaky or restricted network drops it partway. This is a
-download/network problem, **not** a bug in VoiceStudio. The install fetches the
+download/network problem, **not** a bug in smartoai.voicestudio. The install fetches the
 exact URLs pinned in `uv.lock`, so neither a PyPI mirror (`UV_DEFAULT_INDEX`)
 nor the **China** download region redirects it: PyTorch's index has no mirror.
 
 **Fix, in order:**
 
 1. **Clean & Retry** (under **More fixes**). Large downloads frequently succeed on a second attempt —
-   VoiceStudio already retries each request 5× with long timeouts, and a fresh
+   smartoai.voicestudio already retries each request 5× with long timeouts, and a fresh
    attempt reuses every file that finished downloading. The CUDA `torch` wheel
    downloads over several connections and resumes from the parts it already
    has (see below).
@@ -804,7 +804,7 @@ PyTorch build and, for every engine, whether it uses the GPU.
 **Fix, by platform:**
 
 - **Windows:** supported Windows 11 Radeon cards, including the RX 9070 /
-  9070 XT (RDNA4), can opt into VoiceStudio's ROCm 7.2.1 setup — see the
+  9070 XT (RDNA4), can opt into smartoai.voicestudio's ROCm 7.2.1 setup — see the
   [Windows ROCm guide](windows-rocm.md). Otherwise PyTorch engines stay on the
   CPU; engines with their own GPU runtime — today audio.cpp (Vulkan) — still use
   a Radeon: install its runtime from **Settings → Models**.
@@ -831,7 +831,7 @@ generation fails the same way until the app restarts.
 model loading calls. Separately, the failed request's memory used to stay held
 after an out-of-memory error.
 
-**Fix:** update VoiceStudio. Free memory is now estimated from total minus
+**Fix:** update smartoai.voicestudio. Free memory is now estimated from total minus
 reserved, and the failed request's memory is released right after the error.
 If generations still run out of memory, use a smaller model or shorter text,
 or press **Flush** to unload models. Intel Arc support is experimental — see
@@ -846,7 +846,7 @@ reach the main app. Looking in the HF cache, a model folder
 
 A partial cache can also have its weights but be missing
 `audio_tokenizer/preprocessor_config.json`. In that case synthesis reports
-"Can't load feature extractor" and names that file. VoiceStudio now routes
+"Can't load feature extractor" and names that file. smartoai.voicestudio now routes
 this error through the existing cache repair and retries loading. With
 `HF_HUB_OFFLINE` or `TRANSFORMERS_OFFLINE` enabled, it leaves downloads disabled
 and reports that repair needs network access. If automatic repair fails, use
@@ -861,7 +861,7 @@ time.
 
 **Fix — force a clean re-download:**
 
-1. **Fully quit VoiceStudio.** Check Task Manager (Windows) / Activity Monitor
+1. **Fully quit smartoai.voicestudio.** Check Task Manager (Windows) / Activity Monitor
    (macOS) and end any leftover `omnivoice` / `python` process — a half-running
    one keeps the cache locked.
 2. **Delete the incomplete model folder(s) entirely** from the HF cache (the
@@ -878,7 +878,7 @@ order:
 - **Connection** — use a stable, direct connection; pause any VPN; avoid
   corporate/school networks.
 - **Region mirror** — if `huggingface.co` is slow/blocked where you are,
-  VoiceStudio normally handles this automatically: with no endpoint explicitly
+  smartoai.voicestudio normally handles this automatically: with no endpoint explicitly
   configured (including with the China region selected) it probes both the official endpoint and the `hf-mirror.com`
   community mirror and downloads from whichever works (downloads are
   checksum-verified either way; see
@@ -916,7 +916,7 @@ huggingface-cli download k2-fsa/OmniVoice
 huggingface-cli download Systran/faster-whisper-large-v3
 ```
 
-(If VoiceStudio uses a custom models directory, set `HF_HOME` to it first so the
+(If smartoai.voicestudio uses a custom models directory, set `HF_HOME` to it first so the
 files land where the app looks.)
 
 > Newer builds detect an incomplete cache and re-offer the download instead of
@@ -1067,7 +1067,7 @@ exits. The error message will then recommend switching the ASR engine to
 **Model Catalogue**: it runs transcription in a separate process that can be
 force-killed to reclaim a hung transcribe *and* its VRAM, at a small per-call
 overhead. It reuses your existing faster-whisper install (nothing extra to
-download). VoiceStudio never switches engines automatically — this stays your
+download). smartoai.voicestudio never switches engines automatically — this stays your
 call.
 
 > **Seeing "The backend crashed (exit code …)" instead?** That's the other
@@ -1088,11 +1088,11 @@ call.
 > Outside the desktop app (browser dev, Docker, LAN share) the same notice is
 > raised by the **backend itself** on its next start — see **section 14c**.
 
-## 14b. "Can't reach the local VoiceStudio backend" flashing during startup or an automatic restart
+## 14b. "Can't reach the local smartoai.voicestudio backend" flashing during startup or an automatic restart
 
 **Symptom (older builds):** while the backend was still starting — or while the
 desktop shell was auto-restarting a crashed backend — every click produced a
-**"Can't reach the local VoiceStudio backend"** toast, over and over, even though
+**"Can't reach the local smartoai.voicestudio backend"** toast, over and over, even though
 the backend came back on its own a few seconds later.
 
 **Cause:** a real backend start/restart takes **10–20+ seconds** (Python venv
@@ -1129,7 +1129,7 @@ or files (#1635).
 
 ## 14c. "Can't reach the backend" in a browser — `bun run dev`, Docker, or LAN share
 
-**Symptom:** you're using VoiceStudio **outside the desktop app** — the dev
+**Symptom:** you're using smartoai.voicestudio **outside the desktop app** — the dev
 stack (`bun run dev`), a Docker deployment, or a shared/remote backend — and
 requests fail with a "can't reach the backend" error.
 
@@ -1186,10 +1186,10 @@ by an older copy of the notebook: stop it (`!kill $(lsof -t -i:3900)`), then
 re-run cells 5 and 6 from the browser. Most API routes have no `/api` prefix
 (`/generate`, `/profiles`, …), so `curl …/api/generate` returning 404 is expected.
 
-## 14d. "Can't reach the local VoiceStudio backend" when the backend never started
+## 14d. "Can't reach the local smartoai.voicestudio backend" when the backend never started
 
 **Symptom (older builds):** the app opened, but every action failed with
-**"Can't reach the local VoiceStudio backend — it may still be starting up, or it
+**"Can't reach the local smartoai.voicestudio backend — it may still be starting up, or it
 stopped."** Waiting and retrying never helped, and the message gave you nothing
 to act on or to put in a bug report.
 
@@ -1218,7 +1218,7 @@ later attempt can't erase the diagnosis of the first one.
 
 **From source (`bun run dev`)?** Run `bun run setup:api` first so the
 backend's Python environment exists. If the window never comes up, read the
-terminal output plus `omnivoice.log` and `backend_err.log` in your VoiceStudio
+terminal output plus `omnivoice.log` and `backend_err.log` in your smartoai.voicestudio
 data folder. If a packaging build (`bun run dist`) stops while compiling the
 Rust native helper with a missing `pkg-config` library, install the package
 block in the [Linux source-build guide](linux.md#building-from-source).
@@ -1234,11 +1234,11 @@ instead`, issue #879). The Electron app does not use WebView2. Install Electron
 with the [migration guide](../electron-migration.md); if the Electron app hangs
 at startup, see [14d](#14d-cant-reach-the-local-voicestudio-backend-when-the-backend-never-started).
 
-## 16. macOS: microphone permission never prompts, VoiceStudio never appears in System Settings
+## 16. macOS: microphone permission never prompts, smartoai.voicestudio never appears in System Settings
 
 **Symptom:** clicking record shows "Microphone access denied. macOS: open
-System Settings → Privacy & Security → Microphone and enable VoiceStudio" —
-but VoiceStudio never appears in that list, so there's nothing to enable.
+System Settings → Privacy & Security → Microphone and enable smartoai.voicestudio" —
+but smartoai.voicestudio never appears in that list, so there's nothing to enable.
 `NSMicrophoneUsageDescription` is present in the app's `Info.plist`, and
 resetting the permission (`tccutil reset Microphone
 com.voicestudio.desktop`) followed by a relaunch changes nothing — no
@@ -1261,7 +1261,7 @@ first use.
 
 **Workaround on older builds (≤ v0.3.12):** record your voice sample in any
 other app (Voice Memos, QuickTime, etc.) and upload the resulting file in
-VoiceStudio instead of using live recording — upload-based cloning is
+smartoai.voicestudio instead of using live recording — upload-based cloning is
 unaffected and works normally.
 
 **Linked issue:** [#1013](https://github.com/debpalash/VoiceStudio/issues/1013)
@@ -1275,7 +1275,7 @@ unaffected and works normally.
 ## 17. Windows: backend won't start with a non-English (CJK) username — `UnicodeDecodeError` in `site`
 
 **Symptom:** the app never gets past first-run setup / "starting_backend", and
-the backend log shows the interpreter dying before any VoiceStudio code runs:
+the backend log shows the interpreter dying before any smartoai.voicestudio code runs:
 
 ```
 Fatal Python error: init_import_site: Failed to import the site module
@@ -1294,15 +1294,15 @@ a valid byte sequence in the active ANSI code page (`gbk`, `shift_jis`,
 checkout, `bun run dev` and `bun run setup:api` fail with
 ``Querying Python at `…\.venv\Scripts\python.exe` failed``.
 
-**Fix:** VoiceStudio now rewrites those `.pth` entries to ASCII-only paths after
+**Fix:** smartoai.voicestudio now rewrites those `.pth` entries to ASCII-only paths after
 each runtime install and before each launch, so existing environments recover
 on the next start. Source checkouts get the same repair: `bun run setup:api`
 heals `.venv` before every `uv` step, and `bun run dev` / `bun run dev:api`
 heal it before starting the backend, so a manual `uv sync` is covered too. If the backend still cannot start, keep the app
 environment on an ASCII-only path. On the first-run
 setup screen, press **Change…** beside **App environment** and pick a folder
-such as `C:\VoiceStudio` before setup starts. An environment that cannot start
-fails VoiceStudio's runtime check, so setup opens again: choose an ASCII-only
+such as `C:\smartoai.voicestudio` before setup starts. An environment that cannot start
+fails smartoai.voicestudio's runtime check, so setup opens again: choose an ASCII-only
 App environment location there. The broken environment is left in place for
 manual removal.
 
@@ -1421,7 +1421,7 @@ so repeated retries do not fill the disk.
 installs only what is missing, from the same `.uv-cache`; it never evicts wheels
 that already finished downloading. A runtime whose setup finished is never shown
 as interrupted, even if an old setup marker was left behind in
-`runtime\project`: VoiceStudio sees that setup completed after it and opens
+`runtime\project`: smartoai.voicestudio sees that setup completed after it and opens
 normally.
 
 **What to do:**
@@ -1432,7 +1432,7 @@ normally.
 3. **Use a VPN or a proxy.** Setup uses your system proxy; to force one, set
    `HTTPS_PROXY` (macOS/Linux: `export HTTPS_PROXY=http://host:port`; Windows
    PowerShell: `[Environment]::SetEnvironmentVariable("HTTPS_PROXY","http://host:port","User")`),
-   then restart VoiceStudio.
+   then restart smartoai.voicestudio.
 4. **No NVIDIA GPU, or you don't need it?** The CPU build skips the large CUDA
    downloads. Setup picks it when no NVIDIA driver is found; set
    `OMNIVOICE_TORCH_VARIANT=cpu` to choose it.
@@ -1467,7 +1467,7 @@ mirror and download from there in every region. PyPI mirror variables
 
 This was a `v0.5.0` workspace-lifecycle bug exposed by rapid Launchpad ↔ Dub
 navigation while media renderers were cleaning up. Current builds isolate each
-workspace under its own DOM owner. Update VoiceStudio; no model or project data
+workspace under its own DOM owner. Update smartoai.voicestudio; no model or project data
 repair is required.
 
 **Linked issue:** [#1590](https://github.com/debpalash/VoiceStudio/issues/1590)
@@ -1489,9 +1489,9 @@ Default locations of the retained log (portable/profile configurations may diffe
 
 | Platform | Location |
 |---|---|
-| macOS | `~/Library/Application Support/VoiceStudio/setup.log` |
-| Windows | `%APPDATA%\VoiceStudio\setup.log` |
-| Linux | `~/.config/VoiceStudio/setup.log` |
+| macOS | `~/Library/Application Support/smartoai.voicestudio/setup.log` |
+| Windows | `%APPDATA%\smartoai.voicestudio\setup.log` |
+| Linux | `~/.config/smartoai.voicestudio/setup.log` |
 
 The log includes attempt times, phases, download hosts, effective uv timeouts,
 proxy presence (not proxy credentials), progress, connection-check results, and
@@ -1540,7 +1540,7 @@ crash (exit code `0xffffffff` / `-1073741819`) rather than a Python traceback.
 
 **Cause.** Unknown so far. The pinned torch build does ship `sm_120` kernels,
 and some of these cards run CUDA on it. On the Windows machines in #1931,
-`import torch` crashes natively before VoiceStudio can inspect anything, so all
+`import torch` crashes natively before smartoai.voicestudio can inspect anything, so all
 the app can show is that the backend never started. Moving to torch 2.9.x fixed
 it for those users.
 
@@ -1561,11 +1561,11 @@ uv run python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_
 
 `True (12, 0)` means Blackwell is working.
 
-**Note.** torchaudio 2.9 removed `set_audio_backend()`. VoiceStudio's call is
+**Note.** torchaudio 2.9 removed `set_audio_backend()`. smartoai.voicestudio's call is
 guarded, so the upgrade above no longer trades one startup crash for another —
 but if you are on a build older than that guard you will see
 `AttributeError: module 'torchaudio' has no attribute 'set_audio_backend'`
-in the same phase. Update VoiceStudio, or delete that line in
+in the same phase. Update smartoai.voicestudio, or delete that line in
 `backend/main.py`.
 
 **Why the pin has not moved.** Raising it for everyone changes the CUDA build
@@ -1580,12 +1580,12 @@ let the engine's `python.exe` start and then block a DLL it loads, for example
 policy has blocked this file`. The engine runtime is made of thousands of DLLs
 built and published by other projects — the Python interpreter and packages
 such as PyTorch, NumPy and ONNX Runtime — and many of them are unsigned. Signing
-VoiceStudio's installer does not sign those files, so Smart App Control can
+smartoai.voicestudio's installer does not sign those files, so Smart App Control can
 block one even when the app itself is trusted (#3209, #1779). Smart App Control
 has no per-app exceptions. Your options:
 
 - **Turn Smart App Control off** in Windows Security → App & browser control →
-  Smart App Control settings, then restart VoiceStudio. Current Windows
+  Smart App Control settings, then restart smartoai.voicestudio. Current Windows
   updates can turn it back on from the same page; older Windows versions may
   need a reset to re-enable it.
 - **Keep it on and run the engine where it does not apply:** a WSL2 Linux distro
@@ -1594,14 +1594,14 @@ has no per-app exceptions. Your options:
   Settings → Sharing → **Remote backend** ([remote-gpu.md](../remote-gpu.md)).
   A source checkout on Windows itself does not help: it downloads the same
   Python packages.
-- **Work PC:** ask IT to allow VoiceStudio's runtime folder in the
+- **Work PC:** ask IT to allow smartoai.voicestudio's runtime folder in the
   application-control policy.
 
-## Uninstalling / removing all of VoiceStudio's data
+## Uninstalling / removing all of smartoai.voicestudio's data
 
-VoiceStudio is fully local — no accounts, no services, nothing to deactivate. To
+smartoai.voicestudio is fully local — no accounts, no services, nothing to deactivate. To
 reclaim disk space or fully remove it, run the uninstaller, which lists every
-VoiceStudio folder with its size (dry-run first) and deletes on `--yes`:
+smartoai.voicestudio folder with its size (dry-run first) and deletes on `--yes`:
 
 ```bash
 scripts/uninstall.sh            # macOS/Linux — dry-run
@@ -1623,17 +1623,17 @@ remove the app binary itself are in
 
 ### Pedalboard illegal-instruction crashes
 
-VoiceStudio pins pedalboard to `>=0.9.14,<0.9.21` while [upstream portable-wheel repair #466](https://github.com/spotify/pedalboard/pull/466) remains open. Re-sync the locked environment after updating from a build with newer affected wheels. This keeps the existing effects API floor while avoiding the reported Linux CPU import crash.
+smartoai.voicestudio pins pedalboard to `>=0.9.14,<0.9.21` while [upstream portable-wheel repair #466](https://github.com/spotify/pedalboard/pull/466) remains open. Re-sync the locked environment after updating from a build with newer affected wheels. This keeps the existing effects API floor while avoiding the reported Linux CPU import crash.
 
 ### TorchCodec unavailable
 
-When torchaudio requires an unavailable TorchCodec installation, VoiceStudio writes through soundfile and reads audio (reference clips, dub segments, cached-segment headers) through soundfile or its FFmpeg fallback, so dub assembly works on torchaudio 2.9 without TorchCodec. Reference amplitude is normalized using the decoded sample representation, including 8-, 24-, and 32-bit PCM.
+When torchaudio requires an unavailable TorchCodec installation, smartoai.voicestudio writes through soundfile and reads audio (reference clips, dub segments, cached-segment headers) through soundfile or its FFmpeg fallback, so dub assembly works on torchaudio 2.9 without TorchCodec. Reference amplitude is normalized using the decoded sample representation, including 8-, 24-, and 32-bit PCM.
 
 ### Isolated engine timeouts
 
 Generation has a separate deadline from health checks. Default sidecar deadlines scale with text length and the host execution budget; per-engine timeout overrides remain supported. The outer job guard includes time for sidecar termination and error reporting. A timeout identifies the deadline, while a closed pipe without a timeout indicates a crash.
 
-VoiceStudio 0.5.6 could report an installed one-click TTS engine such as
+smartoai.voicestudio 0.5.6 could report an installed one-click TTS engine such as
 VoxCPM2 or MOSS-TTS-Nano as unavailable when **Test engine** probed its
 in-process adapter instead of the installed isolated runtime. Update to a
 newer desktop build; reinstalling the engine or downloading its model again
@@ -1643,12 +1643,12 @@ Per-engine receive overrides include `OMNIVOICE_CONFUCIUS4_RECV_TIMEOUT_S`, `OMN
 
 ### FFprobe alongside FFmpeg
 
-When FFprobe is not on PATH, VoiceStudio also checks beside the selected FFmpeg binary. Parent folders named `ffmpeg` remain unchanged; only the executable name becomes `ffprobe` (or `ffprobe.exe` on Windows).
+When FFprobe is not on PATH, smartoai.voicestudio also checks beside the selected FFmpeg binary. Parent folders named `ffmpeg` remain unchanged; only the executable name becomes `ffprobe` (or `ffprobe.exe` on Windows).
 
 ### Environment file encoding
 
 Project `.env` files may use UTF-8 or BOM-marked UTF-16 or UTF-32. If a file
-cannot be decoded, VoiceStudio skips it for that launch and logs a warning;
+cannot be decoded, smartoai.voicestudio skips it for that launch and logs a warning;
 save it as UTF-8 to restore its settings. The saved per-user environment file
 uses UTF-8 and is left untouched if it cannot be read. Check the log and correct
 the file before relying on its settings.
@@ -1660,7 +1660,7 @@ Electron and web imports accept UTF-8, UTF-16 with a byte-order mark, and Window
 
 ### Compile fallback after startup
 
-An architecture accepted by the torch.compile preflight may still encounter independent Dynamo, Inductor, Triton, or CUDA-graph runtime errors. VoiceStudio distinguishes those from GPU memory exhaustion and retries with eager execution; architecture support alone does not guarantee compilation succeeds.
+An architecture accepted by the torch.compile preflight may still encounter independent Dynamo, Inductor, Triton, or CUDA-graph runtime errors. smartoai.voicestudio distinguishes those from GPU memory exhaustion and retries with eager execution; architecture support alone does not guarantee compilation succeeds.
 
 ### Native engine installation from a remote client
 
@@ -1693,7 +1693,7 @@ information when reporting them. The name identifies the failure category, not
 its cause: it does not by itself prove a driver, model, or memory problem.
 
 Python's fault dump names the Python line that was running, not the library that
-crashed. On Windows, VoiceStudio therefore reads the Windows Error Reporting
+crashed. On Windows, smartoai.voicestudio therefore reads the Windows Error Reporting
 event for the crashed backend (Event Viewer → Windows Logs → Application,
 "Application Error", event 1000) and adds the faulting module, its version and
 the offset to the report's install-failure facts. This happens only after a
@@ -1717,7 +1717,7 @@ CPU libraries such as Intel MKL (`mkl_*.dll`) or OpenMP (`libiomp5md.dll`) do no
 count as driver faults.
 
 On macOS, stopping a timed-out engine or installer operation can race with its
-supervisor exiting. VoiceStudio briefly rechecks that exact owned supervisor before
+supervisor exiting. smartoai.voicestudio briefly rechecks that exact owned supervisor before
 treating a process-group permission error as already-completed cleanup;
 permission failures for a live operation still surface as errors.
 
@@ -1731,7 +1731,7 @@ the message:
 If Windows refuses to launch the selected Python interpreter during the initial
 dependency check, the failure names that interpreter and uses the same launch
 guidance below, without automatically reinstalling it. With no custom runtime
-selected, VoiceStudio can still reuse another compatible runtime; a blocked,
+selected, smartoai.voicestudio can still reuse another compatible runtime; a blocked,
 unused legacy runtime does not prevent setup of a missing default runtime.
 An explicitly selected runtime remains authoritative. Missing interpreters and
 import errors still use the normal setup or repair flow.
@@ -1750,13 +1750,13 @@ reconnecting automatically; the workspace stays usable.
 
 - **`Could not start <program>: spawn UNKNOWN`** — Windows (or your security
   software) refused to run the Python runtime; `UNKNOWN` is how the OS reports a
-  blocked executable. Add VoiceStudio's runtime folder to your antivirus
+  blocked executable. Add smartoai.voicestudio's runtime folder to your antivirus
   exclusions (Windows Security → Virus & threat protection → Manage settings →
   Exclusions) and make sure it is not inside OneDrive, then retry.
 - **`Could not start <program>: spawn ETIMEDOUT`** — the operating system gave
   up starting the program; on macOS this happens when its security check of the
-  executable stalls. VoiceStudio retries twice on its own (after 2 s and 5 s).
-  If it still fails, restart the computer and open VoiceStudio again.
+  executable stalls. smartoai.voicestudio retries twice on its own (after 2 s and 5 s).
+  If it still fails, restart the computer and open smartoai.voicestudio again.
 - **`… spawn UNKNOWN. Windows Smart App Control blocked it.`** — Smart App
   Control (Windows 11) blocks programs without a known reputation, including the
   runtime's `python.exe`; Event Viewer → Applications and Services Logs →
@@ -1764,7 +1764,7 @@ reconnecting automatically; the workspace stays usable.
   Unlike antivirus it has **no per-app exceptions**, so an exclusion cannot help.
   Either turn it off (Windows Security → App & browser control → Smart App
   Control settings) or connect
-  VoiceStudio to an engine running on another computer. The app says this only
+  smartoai.voicestudio to an engine running on another computer. The app says this only
   when it reads Smart App Control as on or in evaluation
   (`VerifiedAndReputablePolicyState` 1 or 2 under
   `HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy`); otherwise it shows the
@@ -1779,7 +1779,7 @@ reconnecting automatically; the workspace stays usable.
   allow the runtime folder). On other Windows display languages only Smart App
   Control is recognized (from its registry setting); otherwise check those three
   in that order. The
-  files themselves are intact, so VoiceStudio does not download the runtime
+  files themselves are intact, so smartoai.voicestudio does not download the runtime
   again, which would be blocked the same way (#3209).
 - **`Backend did not answer on port 3900 within N s`** — the wait for the
   backend ran out. The budget (`OMNIVOICE_STARTUP_BUDGET_S`) now starts when the
@@ -1791,7 +1791,7 @@ reconnecting automatically; the workspace stays usable.
   ran out of time is treated as inconclusive instead of sending an intact
   runtime back to the setup screen. The first start after an install is the
   slowest because antivirus scans every new file; later starts are much faster.
-- **Installed app, Python environment deleted** (antivirus, disk cleanup, interrupted update): VoiceStudio rebuilds it by itself on the next launch with the normal setup progress screen, once per launch, and logs why the old environment could not be used. If you press Cancel on that screen, it stops and offers **Resume** instead of starting again by itself. If that repair fails the setup screen says so; check the engine log and press Retry. Your voices and projects are never touched.
+- **Installed app, Python environment deleted** (antivirus, disk cleanup, interrupted update): smartoai.voicestudio rebuilds it by itself on the next launch with the normal setup progress screen, once per launch, and logs why the old environment could not be used. If you press Cancel on that screen, it stops and offers **Resume** instead of starting again by itself. If that repair fails the setup screen says so; check the engine log and press Retry. Your voices and projects are never touched.
 - **`The Python environment in <folder> is missing`** or **`… is incomplete:
   <reason>`** (running from a source checkout, e.g. `bun run dev`; an installed app never shows this message and repairs its own runtime from the setup screen) — run `bun run setup:api` in the
   repository, let it finish, then press **Retry** (the message names the folder to open the terminal in; it is never taken from the terminal's working directory, so running from `C:\Windows\System32` does not matter). A folder without `pyproject.toml` is not a source checkout: install from the release installer instead. *Missing* means no `.venv` exists yet.
@@ -1801,7 +1801,7 @@ reconnecting automatically; the workspace stays usable.
   runtime). If the folder is inside OneDrive, Dropbox, iCloud Drive or Google
   Drive, move the checkout to a plain local folder first: online-only
   placeholders and file locking break the Python environment. The same applies to `error loading dynamically imported module: http://localhost:3902/@fs/…/node_modules/.vite/deps/…` from a dev server running inside OneDrive (installed builds never load from a dev server).
-- **`EPERM: operation not permitted, rename …\.previous-backend`** or **`… rename …\.incoming-backend -> …\backend`** — a scanner, OneDrive or a VoiceStudio backend still running held the runtime folder while VoiceStudio refreshed it. The app retries each rename, copy and cleanup step for about 10 s, then updates the files in place. If a file stays locked through all of that, setup says **Another program is using VoiceStudio's files**: pause OneDrive (or other sync apps), exclude the runtime folder from antivirus, quit any VoiceStudio left in Task Manager, then press Retry.
+- **`EPERM: operation not permitted, rename …\.previous-backend`** or **`… rename …\.incoming-backend -> …\backend`** — a scanner, OneDrive or a smartoai.voicestudio backend still running held the runtime folder while smartoai.voicestudio refreshed it. The app retries each rename, copy and cleanup step for about 10 s, then updates the files in place. If a file stays locked through all of that, setup says **Another program is using smartoai.voicestudio's files**: pause OneDrive (or other sync apps), exclude the runtime folder from antivirus, quit any smartoai.voicestudio left in Task Manager, then press Retry.
 
 A native crash (`3221225477`, `-1073741819`) right after pressing Generate
 shortly after launch was caused by the startup preload and the first generation
@@ -1811,7 +1811,7 @@ paths; if a load ever wedges past its deadline, retries fail immediately with a
 persists, attach the full faulthandler dump (the `Windows fatal exception` block
 including every `Thread` section) from Settings → Logs → Backend. Bug reports
 already carry a condensed copy: the crash message names the faulting frame, and
-the report keeps the faulting thread's VoiceStudio frames (which model or job
+the report keeps the faulting thread's smartoai.voicestudio frames (which model or job
 was loading) plus the frame each other thread was running.
 
 ### ASR initialization errors
@@ -1830,7 +1830,7 @@ Concurrent pre-migration database snapshots reserve distinct backup counters bef
 
 ## "This model can't be used until you accept its licence"
 
-VoiceStudio does not own or license the models it runs. Models whose licence is
+smartoai.voicestudio does not own or license the models it runs. Models whose licence is
 not plainly commercial (non-commercial, conditional or unidentified terms, such
 as the default OmniVoice model) are blocked until you accept their licence once.
 Accept it in the dialog that appears, or in **Model Manager → the model's
@@ -1869,7 +1869,7 @@ and press Retry; reinstalling the Python packages cannot update a system library
 ### "Backend exited unexpectedly (exit code 3221225477)" while loading a model
 
 A cut-off model download makes Windows kill the backend with an access violation
-(`0xC0000005`) when the weights are read. VoiceStudio now checks each
+(`0xC0000005`) when the weights are read. smartoai.voicestudio now checks each
 `.safetensors` file's header against its size before loading and re-downloads a
 truncated file automatically. If you point `OMNIVOICE_CHECKPOINT` at your own
 folder, it names the incomplete file instead; delete it and download it again.
@@ -1893,10 +1893,10 @@ Self-update needs the `app-update.yml` file that release installers ship in the 
 
 ## Backend exits with an illegal instruction on an older CPU
 
-The effects library `pedalboard` can crash on CPUs without AVX2. VoiceStudio now loads it once in a separate process first; if that fails, effects stages that depend on it (filters, compressor, reverb, gate, EQ) are skipped and the audio is left unmodified, while the leveler and limiter keep working.
+The effects library `pedalboard` can crash on CPUs without AVX2. smartoai.voicestudio now loads it once in a separate process first; if that fails, effects stages that depend on it (filters, compressor, reverb, gate, EQ) are skipped and the audio is left unmodified, while the leveler and limiter keep working.
 
 ## Browser crashes with "Cannot read properties of undefined (reading 'filter')"
 
-If the stack names `useModelInstallCompletionRefresh`, the model-install status response is incomplete. VoiceStudio now rejects malformed status responses while keeping the last valid download state, so the listener and other model-install screens remain mounted. A failed response does not mark a download complete.
+If the stack names `useModelInstallCompletionRefresh`, the model-install status response is incomplete. smartoai.voicestudio now rejects malformed status responses while keeping the last valid download state, so the listener and other model-install screens remain mounted. A failed response does not mark a download complete.
 
-For a custom browser deployment, check that its API points to the VoiceStudio Python backend from the same release. `/models/install/status` returns an object with a `jobs` array; a placeholder API or mismatched backend can return a different body. Include the endpoint's response shape (without private data) when reporting a persistent mismatch.
+For a custom browser deployment, check that its API points to the smartoai.voicestudio Python backend from the same release. `/models/install/status` returns an object with a `jobs` array; a placeholder API or mismatched backend can return a different body. Include the endpoint's response shape (without private data) when reporting a persistent mismatch.

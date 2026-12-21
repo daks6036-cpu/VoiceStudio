@@ -125,7 +125,7 @@ export function readyPollDelayMs(attempt: number): number {
   const index = Math.min(Math.max(0, attempt), READY_POLL_SCHEDULE_MS.length - 1);
   return READY_POLL_SCHEDULE_MS[index];
 }
-/** Allow another VoiceStudio shell to take ownership without showing a false crash. */
+/** Allow another smartoai.voicestudio shell to take ownership without showing a false crash. */
 const REPLACEMENT_ATTACH_GRACE_MS = 10_000;
 const PROBE_TIMEOUT_MS = 1500;
 const SHUTDOWN_INTENT_TIMEOUT_MS = 1000;
@@ -528,7 +528,7 @@ function selectedRuntimeRoot(parent: string): string {
   const selected = resolve(parent);
   return basename(selected).toLocaleLowerCase('en-US') === 'voicestudio'
     ? selected
-    : join(selected, 'VoiceStudio');
+    : join(selected, 'smartoai.voicestudio');
 }
 
 /** File-manager metadata a new folder can hold; it is not another installation's data. */
@@ -584,8 +584,8 @@ export async function resolveSpawnPlan(
     if (hostIssue === 'unsupported_platform' || hostIssue === 'wrong_architecture') {
       return {
         error:
-          'This Intel Mac cannot run the local VoiceStudio backend: PyTorch no longer publishes ' +
-          'Intel-Mac wheels. Connect the app to a VoiceStudio backend on another computer, or ' +
+          'This Intel Mac cannot run the local smartoai.voicestudio backend: PyTorch no longer publishes ' +
+          'Intel-Mac wheels. Connect the app to a smartoai.voicestudio backend on another computer, or ' +
           'use the Apple Silicon build on an Apple Silicon Mac.',
         setupIssue: 'unsupported_platform',
       };
@@ -634,9 +634,9 @@ export async function resolveSpawnPlan(
   if (hostIssue === 'unsupported_platform') {
     return {
       error:
-        'This Intel Mac cannot run the local VoiceStudio backend: PyTorch no longer publishes ' +
+        'This Intel Mac cannot run the local smartoai.voicestudio backend: PyTorch no longer publishes ' +
         'Intel-Mac wheels, so `bun run setup:api` cannot install it. Connect the app to a ' +
-        'VoiceStudio backend on another computer, or run the backend on an Apple Silicon Mac, ' +
+        'smartoai.voicestudio backend on another computer, or run the backend on an Apple Silicon Mac, ' +
         'Windows or Linux.',
       setupIssue: 'unsupported_platform',
     };
@@ -660,8 +660,8 @@ export async function resolveSpawnPlan(
     if (!existsSync(join(root, 'pyproject.toml'))) {
       return {
         error:
-          `The Python environment in ${root} is missing (no ${relative(root, python)}), and this is not a VoiceStudio source checkout. ` +
-          'Install VoiceStudio from the release installer, or clone the repository and run `bun run setup:api` inside it.',
+          `The Python environment in ${root} is missing (no ${relative(root, python)}), and this is not a smartoai.voicestudio source checkout. ` +
+          'Install smartoai.voicestudio from the release installer, or clone the repository and run `bun run setup:api` inside it.',
       };
     }
     return {
@@ -880,7 +880,7 @@ export function spawnFailureMessage(
   if (code === 'ETIMEDOUT') {
     // The OS gave up starting the program (on macOS, posix_spawn times out when its
     // security check of the executable stalls); Node throws a bare `spawn ETIMEDOUT` (#4035).
-    return `Could not start ${command}: ${detail}. The system did not start it in time, which usually clears after restarting the computer. Restart it, then open VoiceStudio again.`;
+    return `Could not start ${command}: ${detail}. The system did not start it in time, which usually clears after restarting the computer. Restart it, then open smartoai.voicestudio again.`;
   }
   const launchRejected = ['ENOENT', 'UNKNOWN', 'EACCES', 'EPERM'].includes(code ?? '');
   if (!launchRejected) return `Could not start ${command}: ${detail}`;
@@ -894,7 +894,7 @@ export function spawnFailureMessage(
   // adds its localized permission/security hint to this diagnostic.
   if (runtimeOwned && code !== 'ENOENT') return `Could not start ${command}: ${detail}`;
   return runtimeOwned
-    ? `Could not start ${command}: ${detail}. Install or repair the local runtime, then restart VoiceStudio.`
+    ? `Could not start ${command}: ${detail}. Install or repair the local runtime, then restart smartoai.voicestudio.`
     : `Could not start ${command}: ${detail}. Check that the program exists and can be launched, then try again.`;
 }
 
@@ -1379,7 +1379,7 @@ export class BackendSupervisor extends EventEmitter<{
   async getSetupDiagnostics(): Promise<string> {
     return scrubSetupText(
       [
-        `VoiceStudio ${__APP_VERSION__} (build ${__BUILD_COMMIT__}) setup diagnostics`,
+        `smartoai.voicestudio ${__APP_VERSION__} (build ${__BUILD_COMMIT__}) setup diagnostics`,
         `Exported: ${new Date().toISOString()}`,
         `OS: ${process.platform} ${release()} (${process.arch})`,
         `Stage: ${this.stage}; phase: ${this.setupPhase}; region: ${this.runtimeRegion}`,
@@ -1815,7 +1815,7 @@ export class BackendSupervisor extends EventEmitter<{
     this.setupProgress.reset();
     this.setupFailedDownloadSource = null;
     this.setupLog.append(
-      `Setup attempt: VoiceStudio ${__APP_VERSION__}; ${process.platform}/${process.arch}; region: ${this.runtimeRegion}`,
+      `Setup attempt: smartoai.voicestudio ${__APP_VERSION__}; ${process.platform}/${process.arch}; region: ${this.runtimeRegion}`,
     );
     this.setStage('installing', { message: undefined });
     const stopWatching = this.watchSetupDownloads(gen, controller.signal);
@@ -2112,7 +2112,7 @@ export class BackendSupervisor extends EventEmitter<{
     if (gen !== this.generation) return;
     if (!stopped) {
       // Two installs must not share one folder, so don't start the CPU one.
-      const message = 'Could not stop the running download. Restart VoiceStudio and try again.';
+      const message = 'Could not stop the running download. Restart smartoai.voicestudio and try again.';
       this.pushLog('err', message);
       this.setupIssue = 'install_stuck';
       this.setStage('setup_required', { message });
@@ -2197,7 +2197,7 @@ export class BackendSupervisor extends EventEmitter<{
    * Whether "Restart on CPU" can work: our own local backend crashed, and the
    * stored Settings choice decides its device. An `OMNIVOICE_DEVICE` the user
    * set in the environment wins over Settings, and a custom
-   * `OMNIVOICE_BACKEND_CMD` may not read VoiceStudio's settings at all, so
+   * `OMNIVOICE_BACKEND_CMD` may not read smartoai.voicestudio's settings at all, so
    * writing them would not help in either case.
    */
   private cpuRestartAvailable(): boolean {
@@ -2813,7 +2813,7 @@ export class BackendSupervisor extends EventEmitter<{
     signal: NodeJS.Signals | null,
   ): Promise<void> {
     const exitedAt = Date.now();
-    // A second VoiceStudio shell can deliberately replace this child between
+    // A second smartoai.voicestudio shell can deliberately replace this child between
     // process exit and its own listener becoming ready. Treat that handoff as
     // attachment, not a crash, and keep renderer requests paused meanwhile.
     this.setStage('attaching', { managed: false, message: undefined });
@@ -2824,7 +2824,7 @@ export class BackendSupervisor extends EventEmitter<{
         if (gen !== this.generation || this.shuttingDown) return;
         this.exitCode = undefined;
         this.exitSignal = undefined;
-        this.pushLog('out', 'Attached to the replacement VoiceStudio backend.');
+        this.pushLog('out', 'Attached to the replacement smartoai.voicestudio backend.');
         await this.markReady(gen, { managed: false, message: undefined }, true);
         return;
       }

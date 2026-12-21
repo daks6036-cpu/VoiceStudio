@@ -1,7 +1,7 @@
 # Install with a coding agent
 
 Instructions for a coding agent (Claude Code, Codex, Cursor, …) asked to install
-VoiceStudio. The short prompt in the [README](../../README.md#get-started)
+smartoai.voicestudio. The short prompt in the [README](../../README.md#get-started)
 points here. Complete the setup, not just a plan.
 
 ## Rules
@@ -20,10 +20,10 @@ points here. Complete the setup, not just a plan.
    [`skills/voicestudio/SKILL.md`](../../skills/voicestudio/SKILL.md). If your agent
    supports skills, install it with `npx skills add debpalash/VoiceStudio`.
 2. **Inspect the device.** OS, CPU architecture, GPU, RAM/VRAM, free disk, and any
-   existing VoiceStudio install, backend or downloaded models.
+   existing smartoai.voicestudio install, backend or downloaded models.
 3. **Install.**
-   - Default: the latest stable release asset named `VoiceStudio-<version>-*` for this
-     OS and architecture (`VoiceStudio-Electron-*` up to v0.5.7-beta.3) (macOS `.dmg`, Windows `.exe`, Linux `.AppImage` or `.deb`),
+   - Default: the latest stable release asset named `smartoai.voicestudio-<version>-*` for this
+     OS and architecture (`smartoai.voicestudio-Electron-*` up to v0.5.7-beta.3) (macOS `.dmg`, Windows `.exe`, Linux `.AppImage` or `.deb`),
      or the [install script](script.md).
    - From source: follow [`electron/README.md`](../../electron/README.md) —
      run `bun run dev` from the repository root. It installs the JavaScript and,

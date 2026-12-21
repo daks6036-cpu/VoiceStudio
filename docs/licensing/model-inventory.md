@@ -26,7 +26,7 @@ user models and environment overrides cannot inherit a family's clearance.
 
 The optional local whisper.cpp engine contributes the `ggerganov/whisper.cpp`
 weights repository. Its record is an external runtime pin with a null runtime
-revision: VoiceStudio never downloads or redistributes those weights, the
+revision: smartoai.voicestudio never downloads or redistributes those weights, the
 installed file is user-managed, and the record therefore carries the pinned
 model card's metadata (MIT licence, not gated) with no permission review. The
 engine reads the weights from the user's own cache or path, and the licence

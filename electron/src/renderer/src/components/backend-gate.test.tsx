@@ -15,7 +15,7 @@ const { backendStatus, platform, bridgeStub } = vi.hoisted(() => ({
     remote: false,
     elapsedMs: 0,
     logTail: [],
-    runtimePath: 'C:\\VoiceStudio\\runtime',
+    runtimePath: 'C:\\smartoai.voicestudio\\runtime',
     runtimeInterrupted: true,
     runtimeRegion: 'auto',
   } as BackendStatus,
@@ -359,7 +359,7 @@ it('explains unsupported Windows proxy bypass rules before retrying setup', () =
   );
   expect(screen.getByText(i18n.t('backend.proxy_bypass_help'))).toBeVisible();
   expect(i18n.t('backend.proxy_bypass_help')).toMatch(
-    /quit VoiceStudio.*launch VoiceStudio from that terminal/,
+    /quit smartoai.voicestudio.*launch smartoai.voicestudio from that terminal/,
   );
 });
 
@@ -471,7 +471,7 @@ it('shows the effective install path with free space before setup starts', () =>
   backendStatus.runtimeFreeGib = 120;
   renderGate('setup_required');
 
-  expect(screen.getByText('C:\\VoiceStudio\\runtime')).toBeInTheDocument();
+  expect(screen.getByText('C:\\smartoai.voicestudio\\runtime')).toBeInTheDocument();
   expect(screen.getByTestId('setup-free-space')).toHaveTextContent(
     i18n.t('firstrun.free_space', { free: 120, needed: 9 }),
   );
@@ -608,7 +608,7 @@ it('offers Choose another folder for a missing Python environment', async () => 
   const chooseRuntimeLocation = vi.fn().mockResolvedValue({ path: 'D:\\vs' });
   const restart = vi.fn().mockResolvedValue(undefined);
   bridgeStub.current = { backend: { chooseRuntimeLocation, restart } };
-  backendStatus.message = 'The Python environment in C:\\VoiceStudio is missing or incomplete.';
+  backendStatus.message = 'The Python environment in C:\\smartoai.voicestudio is missing or incomplete.';
 
   renderGate('failed');
 
@@ -625,7 +625,7 @@ it('gives a source checkout Retry, not a folder picker it cannot use (#3480)', (
   delete backendStatus.runtimePath;
   try {
     backendStatus.message =
-      "The Python environment in C:\\Users\\me\\VoiceStudio is incomplete: ModuleNotFoundError: No module named 'fastapi'.";
+      "The Python environment in C:\\Users\\me\\smartoai.voicestudio is incomplete: ModuleNotFoundError: No module named 'fastapi'.";
 
     renderGate('failed');
 
@@ -846,7 +846,7 @@ it('explains that the app is installed but runtime and chosen models are separat
 
 it('offers the existing server editor before installing a local runtime without starting setup', async () => {
   const setupRuntime = vi.fn();
-  const testRemote = vi.fn().mockResolvedValue({ ok: true, detail: 'VoiceStudio' });
+  const testRemote = vi.fn().mockResolvedValue({ ok: true, detail: 'smartoai.voicestudio' });
   bridgeStub.current = {
     backend: {
       getConnection: vi.fn().mockResolvedValue({ remote: false }),
@@ -1307,7 +1307,7 @@ it('offers each help destination once, swapping in the prefilled report after a 
 });
 
 it('makes moving the runtime the primary fix for a full drive (DISK_FULL)', async () => {
-  const chooseRuntimeLocation = vi.fn().mockResolvedValue({ path: 'D:\\VoiceStudio' });
+  const chooseRuntimeLocation = vi.fn().mockResolvedValue({ path: 'D:\\smartoai.voicestudio' });
   const restart = vi.fn();
   const setupRuntime = vi.fn().mockResolvedValue(undefined);
   bridgeStub.current = { backend: { chooseRuntimeLocation, restart, setupRuntime } };

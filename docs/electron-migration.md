@@ -41,7 +41,7 @@ downloads in its `.uv-cache` and never redirects to the system drive. Clean & Re
 and uninstall skip runtime folders (`project`, `.uv-cache`, `.python`, `.tmp`, `tmp`,
 `.wheel-prefetch`) that were already there when the folder was picked, so remove
 those by hand if you no longer need them. Clean & Retry repairs such a `project`
-in place, which can replace VoiceStudio's own files and its `.venv` inside it.
+in place, which can replace smartoai.voicestudio's own files and its `.venv` inside it.
 
 Dependency checks ignore inherited `PYTHONPATH` and `PYTHONHOME`, matching backend
 startup. If repair switches away from an unowned environment and a healthy

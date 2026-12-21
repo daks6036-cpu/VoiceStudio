@@ -1293,7 +1293,7 @@ async def _phase_b(app: FastAPI) -> None:
     app.state.mcp_task = mcp_task
     app.state.mcp_stop = mcp_stop
 
-    # VoiceStudio Cloud settings sync: idles (no Cloud call) unless main hands
+    # smartoai.voicestudio Cloud settings sync: idles (no Cloud call) unless main hands
     # out a token, i.e. the user is signed in with sync switched on.
     from services.cloud_sync.service import get_service as _cloud_sync
 
@@ -1892,7 +1892,7 @@ async def global_exception_handler(request: Request, exc: Exception):
                 # genuinely reportable bugs — suppressing the report button for
                 # every 503 would silence exactly the class users need to file.
                 "detail": (
-                    "[shutting_down] VoiceStudio is shutting down, so it didn't "
+                    "[shutting_down] smartoai.voicestudio is shutting down, so it didn't "
                     "start loading the model. Reopen the app and try again."
                 )
             },
@@ -1940,13 +1940,13 @@ async def global_exception_handler(request: Request, exc: Exception):
 
     content = public_exception_response(
         exc,
-        fallback="VoiceStudio hit an internal error; check the backend log for details.",
+        fallback="smartoai.voicestudio hit an internal error; check the backend log for details.",
     )
     content["error_class"] = _entry.get("error_class")
     # The Python exception TYPE rides along with the taxonomy class. The class
     # is "UNKNOWN" for most failures, which made every such 500 render the same
     # fixed sentence AND the same report (#2917/#2916/#2688); the type name is
-    # VoiceStudio-safe (a type, never user text) and is what tells a
+    # smartoai.voicestudio-safe (a type, never user text) and is what tells a
     # RuntimeError from a KeyError. No substring of the message is copied.
     content["error_type"] = type(exc).__name__
     return JSONResponse(
@@ -2024,7 +2024,7 @@ class StartupGateMiddleware:
             status_code=503,
             content={
                 "detail": (
-                    f"[starting] VoiceStudio is still starting "
+                    f"[starting] smartoai.voicestudio is still starting "
                     f"({_label or 'initializing'}). Retry shortly."
                 ),
                 "step": _step,
@@ -2128,7 +2128,7 @@ class NetworkAccessMiddleware:
 #: from whatever else might answer at the same URL (#1385). A rehosted UI
 #: whose API requests land on a static host or a proxy with no API route gets
 #: that host's 404 page; the frontend needs an authoritative "this really is
-#: a VoiceStudio backend" signal rather than guessing from the body shape,
+#: a smartoai.voicestudio backend" signal rather than guessing from the body shape,
 #: since a proxy can return JSON too. Value is the version, which is also
 #: useful when a desktop app talks to an older remote backend.
 BACKEND_MARKER_HEADER = "x-omnivoice-backend"
@@ -2368,7 +2368,7 @@ app.add_middleware(
 # Outside the response-producing middleware, so the marker lands on every
 # response. CORS is immediately inside it and outside both auth gates, so
 # preflights and gate-generated 401s retain the browser contract. The marker's
-# absence lets a client conclude that the responder is not VoiceStudio (#1385).
+# absence lets a client conclude that the responder is not smartoai.voicestudio (#1385).
 app.add_middleware(BackendMarkerMiddleware)
 # No responses or network work: snapshot before any request middleware awaits.
 # The private ASGI scope value also outlives this middleware's exception unwind.
@@ -2651,7 +2651,7 @@ if __name__ == "__main__":
     # Electron's backend supervisor must stay in sync.
     #
     # SECURITY: default to loopback (127.0.0.1) so the API isn't reachable
-    # from the LAN out of the box. VoiceStudio ships no authentication; binding
+    # from the LAN out of the box. smartoai.voicestudio ships no authentication; binding
     # to 0.0.0.0 by default would expose every router on this process to any
     # host on the user's network. The Docker image never reaches this block:
     # its uvicorn ENTRYPOINT binds 0.0.0.0 itself (deploy/Dockerfile), and the
@@ -2683,7 +2683,7 @@ if __name__ == "__main__":
 
     def _fail_port_in_use(exc: "OSError | None") -> None:
         print(
-            f"FATAL: port {_port} is already in use — another VoiceStudio "
+            f"FATAL: port {_port} is already in use — another smartoai.voicestudio "
             f"backend (or another app) is listening on it. Quit the other "
             f"instance and relaunch; if nothing is visibly running, an "
             f"orphaned backend from a previous session is still holding the "
@@ -2702,7 +2702,7 @@ if __name__ == "__main__":
         shell's "Last output" shows it instead of a bare exit code.
         """
         print(
-            f"FATAL: the operating system refused to let VoiceStudio listen on "
+            f"FATAL: the operating system refused to let smartoai.voicestudio listen on "
             f"port {_port} (permission denied). On Windows a possible cause is "
             f"a reserved port range (check "
             f"`netsh interface ipv4 show excludedportrange protocol=tcp`) or "

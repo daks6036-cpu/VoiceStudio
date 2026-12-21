@@ -1,4 +1,4 @@
-# VoiceStudio — Running and Developing with Nix / NixOS
+# smartoai.voicestudio — Running and Developing with Nix / NixOS
 
 The repository includes a community-maintained Nix flake (`flake.nix`) with development shells for Linux and Apple Silicon, an FHS environment for NixOS, and a Nix-built Linux x64 app. The non-blocking `Nix flake` CI workflow (`.github/workflows/nix.yml`) evaluates it and builds the Linux app on every change that can reach the build (docs-, test- and mobile-only changes are skipped); the release installers remain the supported install path.
 
@@ -16,7 +16,7 @@ PyTorch, WhisperX and the other wheels `uv` installs expect standard Linux paths
 
 ```bash
 git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+cd smartoai.voicestudio
 
 nix develop .#fhs   # or: nix run .#fhs
 bun run dev

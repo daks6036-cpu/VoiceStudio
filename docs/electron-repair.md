@@ -1,4 +1,4 @@
-# Ask VoiceStudio Agent
+# Ask smartoai.voicestudio Agent
 
 The Electron launcher opens a resizable chat workspace inside the app. Select an installed
 Codex, Claude Code, OpenCode or Pi harness, then describe a task. Feature chips supply focused
@@ -20,7 +20,7 @@ renderer/backend logs and diagnostics. The harness may use its configured provid
 No harness starts merely by opening the panel or selecting a preset.
 
 Each run also receives a temporary connection file for an app-owned loopback API bridge. The bridge
-targets the backend currently attached to VoiceStudio, injects remote authentication inside the
+targets the backend currently attached to smartoai.voicestudio, injects remote authentication inside the
 Electron main process, and gives the agent only a random per-run capability. Diagnose bridges reject
 mutating methods. Authentication routes are blocked in both modes, and the bridge, capability and
 connection file are removed when the run stops. This lets an authorized Fix select engines, install
@@ -60,13 +60,13 @@ agent starts in an isolated temporary directory, can reach only the session brid
 authentication routes, and is instructed to inspect, perform and verify the requested app operation
 without editing user files. Codex keeps its workspace sandbox for these sessions and enables network
 access so it can reach the loopback bridge. Its automatic-review mode owns that workspace-write
-sandbox; VoiceStudio does not also pass Codex's mutually exclusive explicit sandbox flag. Claude
+sandbox; smartoai.voicestudio does not also pass Codex's mutually exclusive explicit sandbox flag. Claude
 Code and OpenCode receive a generated per-run MCP configuration whose default permission is deny;
-their checkout-free sessions can call only VoiceStudio's scoped API tool and cannot invoke shell or
+their checkout-free sessions can call only smartoai.voicestudio's scoped API tool and cannot invoke shell or
 filesystem tools. The MCP process reads the capability from the protected connection file, so the
 token never appears in agent arguments, configuration or output.
 
-Explicit source diagnosis and code repair require a writable VoiceStudio source checkout and must follow its
+Explicit source diagnosis and code repair require a writable smartoai.voicestudio source checkout and must follow its
 `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md`, and installed skills. Source builds select the current
 checkout automatically. Packaged builds ask the user to choose a checkout only when source work is
 actually required and remember that location (see [Source checkout](#source-checkout)).
@@ -117,9 +117,9 @@ identical generic engine failures; absent or non-text class values are omitted.
 
 ## Source checkout
 
-Code repair edits VoiceStudio's source, so the agent needs your own copy of the repository: a
-*source checkout*. The installed app (for example `/Applications/VoiceStudio.app`,
-`C:\Program Files\VoiceStudio` or the AppImage) holds packaged files, not source, and cannot be
+Code repair edits smartoai.voicestudio's source, so the agent needs your own copy of the repository: a
+*source checkout*. The installed app (for example `/Applications/smartoai.voicestudio.app`,
+`C:\Program Files\smartoai.voicestudio` or the AppImage) holds packaged files, not source, and cannot be
 edited. A ZIP download from GitHub is not a checkout either, because it has no git history to diff
 against. Make one with:
 
@@ -127,8 +127,8 @@ against. Make one with:
 git clone https://github.com/debpalash/VoiceStudio.git
 ```
 
-Then turn on **Allow source-code repair**, click **Choose folder…** and pick the new `VoiceStudio` folder.
-Choosing the folder you ran `git clone` in, or any folder inside the clone, also works: VoiceStudio
+Then turn on **Allow source-code repair**, click **Choose folder…** and pick the new `smartoai.voicestudio` folder.
+Choosing the folder you ran `git clone` in, or any folder inside the clone, also works: smartoai.voicestudio
 finds the clone root. Picking does not need a build, a Python environment or `bun install`.
 
 A rejected folder shows the reason under the picker:
@@ -137,11 +137,11 @@ A rejected folder shows the reason under the picker:
 | --- | --- |
 | That's the installed app | Pick your `git clone` folder instead. |
 | That folder isn't a git clone | Run the `git clone` command above; a ZIP download does not work. |
-| No VoiceStudio clone found | Pick the clone itself, or the folder holding exactly one clone. |
-| VoiceStudio can't write to that folder | Clone into a folder you own, such as your home or Documents folder. |
+| No smartoai.voicestudio clone found | Pick the clone itself, or the folder holding exactly one clone. |
+| smartoai.voicestudio can't write to that folder | Clone into a folder you own, such as your home or Documents folder. |
 
 The check is the same on macOS, Windows and Linux: the folder must be inside a git repository whose
-root contains `backend/main.py`, `electron/package.json` and `package.json`, and VoiceStudio must be
+root contains `backend/main.py`, `electron/package.json` and `package.json`, and smartoai.voicestudio must be
 able to create (and immediately remove) a file there. Verification:
 `electron/src/main/source-checkout.test.ts` and `voice-studio-agent.test.tsx`.
 

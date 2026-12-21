@@ -1,6 +1,6 @@
-# VoiceStudio — Install on Linux
+# smartoai.voicestudio — Install on Linux
 
-VoiceStudio's Linux desktop app is built with Electron. The archived Tauri app
+smartoai.voicestudio's Linux desktop app is built with Electron. The archived Tauri app
 is no longer maintained; if you still run it, follow the
 [migration guide](../electron-migration.md).
 
@@ -34,7 +34,7 @@ sudo snap install voicestudio
 ```
 
 The snap updates itself through snapd. Recording and dictation need the
-microphone interface; if VoiceStudio cannot hear you, connect it once:
+microphone interface; if smartoai.voicestudio cannot hear you, connect it once:
 
 ```bash
 sudo snap connect voicestudio:audio-record
@@ -53,20 +53,20 @@ Download a package from the
 
 | Package | File |
 |---|---|
-| AppImage (any distribution) | `VoiceStudio-<version>-linux-x64.AppImage` |
-| Debian / Ubuntu package | `VoiceStudio-<version>-linux-x64.deb` |
+| AppImage (any distribution) | `smartoai.voicestudio-<version>-linux-x64.AppImage` |
+| Debian / Ubuntu package | `smartoai.voicestudio-<version>-linux-x64.deb` |
 
 **AppImage:**
 
 ```bash
-chmod +x VoiceStudio-*-linux-x64.AppImage
-./VoiceStudio-*-linux-x64.AppImage
+chmod +x smartoai.voicestudio-*-linux-x64.AppImage
+./smartoai.voicestudio-*-linux-x64.AppImage
 ```
 
 The AppImage uses the static AppImage runtime, so it does not need `libfuse2`.
 The [shell installer](script.md) (`curl -fsSL https://voicestudio.sh/install | sh`)
 downloads the latest AppImage, verifies it against the release's
-`SHA256SUMS.txt`, and installs it as `~/.local/bin/VoiceStudio`.
+`SHA256SUMS.txt`, and installs it as `~/.local/bin/smartoai.voicestudio`.
 
 Current builds include the unified terminal command. Debian packages expose
 `voicestudio` through `/usr/bin` and the shell installer through `~/.local/bin`.
@@ -82,7 +82,7 @@ The .deb also keeps the pre-rename `voicestudio-electron` command as a link to
 **.deb:**
 
 ```bash
-sudo apt install ./VoiceStudio-<version>-linux-x64.deb
+sudo apt install ./smartoai.voicestudio-<version>-linux-x64.deb
 ```
 
 The in-app updater's Linux feed carries the AppImage, which installs a
@@ -153,7 +153,7 @@ Then, from a clone of the repository:
 
 ```bash
 git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+cd smartoai.voicestudio
 node electron/scripts/node-version.mjs
 ```
 
@@ -218,7 +218,7 @@ uv's managed Python like the AppImage does, which on NixOS needs
 
 ## ChromeOS, iPad and other devices
 
-There is no native ChromeOS or iPadOS app, and VoiceStudio does not run
+There is no native ChromeOS or iPadOS app, and smartoai.voicestudio does not run
 inside the browser alone: the models need a real backend.
 
 - **Chromebook with Linux development environment on x86-64:** install the
@@ -226,7 +226,7 @@ inside the browser alone: the models need a real backend.
   generation (the container has no GPU access on most devices) and enough RAM
   for the model you pick. ARM Chromebooks are not supported: the Linux builds
   are x86-64 only.
-- **Any browser, including ChromeOS, iPad and phones:** run VoiceStudio on a
+- **Any browser, including ChromeOS, iPad and phones:** run smartoai.voicestudio on a
   PC, Mac or server and open its web interface from the device. On the same
   network turn on **Network** sharing and scan the QR code; from anywhere, use
   Tailscale. See [Sharing & Remote Access](../sharing.md); for a headless host
@@ -237,22 +237,22 @@ inside the browser alone: the models need a real backend.
 System-wide dictation on Wayland uses the standard
 `org.freedesktop.portal.GlobalShortcuts` interface. Your desktop must run
 `xdg-desktop-portal` and a portal backend that implements that interface. The
-desktop owns the consent dialog and may let you replace VoiceStudio's preferred
+desktop owns the consent dialog and may let you replace smartoai.voicestudio's preferred
 key combination.
 
-VoiceStudio binds the replacement before saving a changed shortcut. If consent
+smartoai.voicestudio binds the replacement before saving a changed shortcut. If consent
 is declined or the portal is unavailable, Settings keeps the previous shortcut
 and reports the registration failure. The configured shortcut still works while
-the VoiceStudio window is focused.
+the smartoai.voicestudio window is focused.
 
-While a dictation is running, VoiceStudio shows a small always-on-top capsule.
+While a dictation is running, smartoai.voicestudio shows a small always-on-top capsule.
 It sits near the bottom of the screen your pointer is on — except on Wayland,
 where the protocol gives applications no say in their own placement and the
 compositor decides where it appears. The capsule works the same either way; only
 its position is out of the app's hands there.
 
 Wayland does not expose a portable identity for the app focused at shortcut
-down, so VoiceStudio safely leaves the complete transcript on the clipboard and
+down, so smartoai.voicestudio safely leaves the complete transcript on the clipboard and
 the pill says **Copied** instead of risking insertion into a different app.
 
 Advanced users can opt into current-focus insertion with
@@ -264,7 +264,7 @@ finishes, not necessarily the app where dictation started. Tray-started
 dictation remains copy-only. `dotool` needs direct write access to
 `/dev/uinput` (normally through a distribution udev rule/group). `ydotool`
 1.0+ needs the `ydotoold` daemon running with that access and its socket
-available to the desktop user. VoiceStudio skips either helper when its
+available to the desktop user. smartoai.voicestudio skips either helper when its
 readiness check fails.
 
 If the global shortcut stops working, restart your desktop's portal service,
@@ -285,7 +285,7 @@ AppImage no longer apply. If the window stays blank or the terminal shows GPU
 process errors, start the app once with Chromium's GPU acceleration disabled:
 
 ```bash
-./VoiceStudio-*-linux-x64.AppImage --disable-gpu
+./smartoai.voicestudio-*-linux-x64.AppImage --disable-gpu
 ```
 
 On Wayland sessions you can also try forcing X11 (XWayland) with
@@ -340,7 +340,7 @@ If the dependency download is slow or stalls, see
 
 ROCm support is **Linux-only and opt-in**. The **default install ships the
 CUDA build** of PyTorch (the `pytorch-cuda` index in `pyproject.toml`), so on
-an AMD-only machine `torch.cuda.is_available()` is `False` and VoiceStudio runs
+an AMD-only machine `torch.cuda.is_available()` is `False` and smartoai.voicestudio runs
 on CPU until you opt into the ROCm variant.
 
 > **Running in Docker or Podman instead?** There's a prebuilt ROCm image —
@@ -360,9 +360,9 @@ RDNA3 kernels cannot run on it.
 Ways to opt in, in order of preference:
 
 **1. Packaged app (environment variable).** Install the ROCm userspace
-(`/opt/rocm` or `rocminfo` on PATH), then launch VoiceStudio once with
+(`/opt/rocm` or `rocminfo` on PATH), then launch smartoai.voicestudio once with
 `OMNIVOICE_TORCH_VARIANT=rocm` set, for example
-`OMNIVOICE_TORCH_VARIANT=rocm ./VoiceStudio-*-linux-x64.AppImage`.
+`OMNIVOICE_TORCH_VARIANT=rocm ./smartoai.voicestudio-*-linux-x64.AppImage`.
 Once setup finishes, the choice is saved in `~/.config/omnivoice/env`, so later
 launches and app updates keep ROCm without the variable. To leave ROCm, launch
 once with `OMNIVOICE_TORCH_VARIANT=cpu`.
@@ -396,14 +396,14 @@ uv pip install --reinstall-package torch --reinstall-package torchaudio \
 ```
 run that manually if you want a specific ROCm point release; the
 `OMNIVOICE_TORCH_INDEX` env var only accepts a PEP 503 index URL, not a
-find-links page. If the reinstall fails (network, unsupported card), VoiceStudio
+find-links page. If the reinstall fails (network, unsupported card), smartoai.voicestudio
 keeps the default torch build and warns instead of breaking the install.
 
 **3. Manual wheel swap (fallback).** Replace torch with the ROCm wheel
 **after** the first-run install populates the venv:
 
 ```bash
-# From the project directory (source install), into VoiceStudio's uv venv.
+# From the project directory (source install), into smartoai.voicestudio's uv venv.
 # Matches the app's torch==2.10.0 pin — a different ROCm point release
 # (e.g. rocm6.4, rocm7.2) may not carry that exact torch build.
 # Swap all three torch packages together: a CUDA torchvision left beside a
@@ -419,7 +419,7 @@ uv pip install \
 
 Once a ROCm build of PyTorch is in the venv, detection is automatic —
 `get_best_device()` returns the GPU (ROCm-built PyTorch reports through
-`torch.cuda.is_available()`), and VoiceStudio auto-sets
+`torch.cuda.is_available()`), and smartoai.voicestudio auto-sets
 `HSA_OVERRIDE_GFX_VERSION` when your card's GFX ID is missing from the
 installed wheel's architecture list. The target comes from that list, not from
 a fixed table: the closest architecture of the same generation and the same or
@@ -433,9 +433,9 @@ report the GPU device instead of `cpu`. Verify the wheel sees your card:
 uv run python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 ```
 
-Device enumeration does not prove that GPU work succeeds. VoiceStudio also
+Device enumeration does not prove that GPU work succeeds. smartoai.voicestudio also
 runs a bounded GPU self-test in a child process. If that test fails, System
-check warns. The VoiceStudio (OmniVoice), PyTorch Whisper and WhisperX loaders
+check warns. The smartoai.voicestudio (OmniVoice), PyTorch Whisper and WhisperX loaders
 follow this test's CPU fallback, so their routing reports the failure.
 Independent loaders, including CTranslate2/faster-whisper, ONNX, external
 servers and child processes, retain their own routing; the parent test does
@@ -454,7 +454,7 @@ Notes:
   for a gfx11xx card, `10.3.0` for a gfx103x card; RDNA1 gfx101x cannot use
   `10.3.0`). A remap across generations cannot
   work, so RDNA4 (gfx12xx) cards need a ROCm build that lists them instead.
-  When the build lacks your card, VoiceStudio's GPU architecture notification
+  When the build lacks your card, smartoai.voicestudio's GPU architecture notification
   names the exact value to try, or says that no remap exists.
 - Engines on the GPU: every PyTorch engine that runs on an NVIDIA GPU also
   claims ROCm (OmniVoice, IndexTTS, VoxCPM2, MOSS-TTS-Nano, CosyVoice,

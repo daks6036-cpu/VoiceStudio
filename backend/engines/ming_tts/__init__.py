@@ -133,12 +133,12 @@ class MingTTSBackend(SubprocessBackend):
                 "Ming-3.0-tts venv not found. Install it from Model Catalogue, "
                 "or set OMNIVOICE_MING_TTS_DIR to your Ming-3.0-tts clone (the "
                 "directory containing requirements.txt) and restart "
-                "VoiceStudio. See docs/engines/ming-tts.md."
+                "smartoai.voicestudio. See docs/engines/ming-tts.md."
             )
         if not MING_TTS_SIDECAR_SCRIPT.exists():
             return False, (
                 "Ming-3.0-tts sidecar script missing at "
-                f"{MING_TTS_SIDECAR_SCRIPT} — reinstall VoiceStudio."
+                f"{MING_TTS_SIDECAR_SCRIPT} — reinstall smartoai.voicestudio."
             )
         if not ming_weights_installed():
             return False, (

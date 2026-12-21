@@ -589,7 +589,7 @@ def _tauri_plugin_log_candidates():
     if sys.platform == "darwin":
         return [
             os.path.join(home, "Library/Logs", bid, "tauri.log"),
-            os.path.join(home, "Library/Logs", bid, "VoiceStudio.log"),
+            os.path.join(home, "Library/Logs", bid, "smartoai.voicestudio.log"),
         ]
     if sys.platform.startswith("linux"):
         data_dir = os.environ.get("XDG_DATA_HOME") or os.path.join(home, ".local/share")
@@ -1105,7 +1105,7 @@ def system_notifications():
                 "id": "disk-low",
                 "level": "warn",
                 "title": f"Low disk space ({free_gb:.1f} GB free)",
-                "message": "VoiceStudio needs disk space for models, audio, and temp files.",
+                "message": "smartoai.voicestudio needs disk space for models, audio, and temp files.",
                 "action": {"type": "settings-tab", "target": "storage"},
             })
     except Exception:

@@ -786,7 +786,7 @@ it('translates the current dubbing segments with an installed local CLI agent', 
   });
   vi.mocked(apiJson).mockReset();
   vi.mocked(apiJson).mockResolvedValueOnce([
-    { source: 'VoiceStudio', target: 'VoiceStudio', note: '' },
+    { source: 'smartoai.voicestudio', target: 'smartoai.voicestudio', note: '' },
   ]);
   dubSession.setState((current) => ({
     ...current,

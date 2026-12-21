@@ -49,7 +49,7 @@ const mocks = vi.hoisted(() => {
       once: vi.fn((event: string, listener: (...args: any[]) => void) => {
         appHandlers.set(event, listener);
       }),
-      getPath: vi.fn(() => 'C:\\VoiceStudio-test'),
+      getPath: vi.fn(() => 'C:\\smartoai.voicestudio-test'),
     },
     autoUpdater,
     appHandlers,
@@ -243,7 +243,7 @@ describe('DesktopUpdater', () => {
     emit('update-available', {
       version: '0.5.3',
       releaseNotes: null,
-      files: [{ url: 'VoiceStudio.exe', sha512: 'hash', size: 1_000 }],
+      files: [{ url: 'smartoai.voicestudio.exe', sha512: 'hash', size: 1_000 }],
     });
     emit('download-progress', {
       percent: 25,
@@ -611,7 +611,7 @@ describe('DesktopUpdater', () => {
         JSON.stringify([
           {
             tag_name: 'v0.5.2',
-            name: 'VoiceStudio 0.5.2',
+            name: 'smartoai.voicestudio 0.5.2',
             published_at: '2026-09-12T12:00:00Z',
             prerelease: false,
             body: 'Ready',
@@ -619,7 +619,7 @@ describe('DesktopUpdater', () => {
           { name: 'missing tag' },
           {
             tag_name: 'mobile-v0.5.7-beta.2',
-            name: 'mobile-v0.5.7-beta.2 — VoiceStudio mobile',
+            name: 'mobile-v0.5.7-beta.2 — smartoai.voicestudio mobile',
             published_at: '2026-10-24T14:00:00Z',
             prerelease: true,
             body: 'Phone apps',
@@ -632,7 +632,7 @@ describe('DesktopUpdater', () => {
     await expect(listDesktopReleases(fetcher)).resolves.toEqual([
       {
         version: '0.5.2',
-        name: 'VoiceStudio 0.5.2',
+        name: 'smartoai.voicestudio 0.5.2',
         date: '2026-09-12T12:00:00Z',
         prerelease: false,
         notes: 'Ready',
@@ -641,7 +641,7 @@ describe('DesktopUpdater', () => {
     expect(fetcher).toHaveBeenCalledWith(
       expect.stringContaining('/debpalash/VoiceStudio/releases?per_page=30'),
       expect.objectContaining({
-        headers: expect.objectContaining({ 'User-Agent': 'VoiceStudio' }),
+        headers: expect.objectContaining({ 'User-Agent': 'smartoai.voicestudio' }),
         signal: expect.any(AbortSignal),
       }),
     );
@@ -691,7 +691,7 @@ describe('release-download outage fallback', () => {
         tag_name: 'v0.5.9',
         assets: [
           { name: manifest, id: 11 },
-          { name: 'VoiceStudio-0.5.9.zip', id: 12 },
+          { name: 'smartoai.voicestudio-0.5.9.zip', id: 12 },
           { name: 'bogus', id: 'x' },
         ],
       }),
@@ -732,7 +732,7 @@ describe('release-download outage fallback', () => {
       updateProvider: GitHubAssetProvider,
       url: 'https://github.com/debpalash/VoiceStudio/releases/download/v0.5.9',
       channel,
-      assets: { [manifest]: 11, 'VoiceStudio-0.5.9.zip': 12 },
+      assets: { [manifest]: 11, 'smartoai.voicestudio-0.5.9.zip': 12 },
       payloadExtension: updatePayloadExtension(),
     });
     expect(mocks.autoUpdater.disableDifferentialDownload).toBe(true);
@@ -1102,21 +1102,21 @@ describe('update IPC', () => {
 
 describe('offered update size', () => {
   const files = [
-    { url: 'VoiceStudio-0.5.8-mac-arm64.zip', sha512: 'a', size: 280 },
-    { url: 'VoiceStudio-0.5.8-mac-arm64.dmg', sha512: 'b', size: 281 },
+    { url: 'smartoai.voicestudio-0.5.8-mac-arm64.zip', sha512: 'a', size: 280 },
+    { url: 'smartoai.voicestudio-0.5.8-mac-arm64.dmg', sha512: 'b', size: 281 },
   ];
   const linux = [
-    { url: 'VoiceStudio-0.5.8-linux-x64.AppImage', sha512: 'a', size: 268 },
-    { url: 'VoiceStudio-0.5.8-linux-x64.deb', sha512: 'b', size: 213 },
+    { url: 'smartoai.voicestudio-0.5.8-linux-x64.AppImage', sha512: 'a', size: 268 },
+    { url: 'smartoai.voicestudio-0.5.8-linux-x64.deb', sha512: 'b', size: 213 },
   ];
 
   test('counts only the installer this platform downloads, not every file in the feed', () => {
     expect(releaseSize({ files, path: files[0].url }, 'darwin')).toBe(280);
     expect(
-      releaseSize({ files: linux, path: linux[0].url }, 'linux', '/opt/VoiceStudio.AppImage'),
+      releaseSize({ files: linux, path: linux[0].url }, 'linux', '/opt/smartoai.voicestudio.AppImage'),
     ).toBe(268);
     expect(releaseSize({ files: linux, path: linux[0].url }, 'linux', undefined)).toBe(213);
-    const win = [{ url: 'VoiceStudio-0.5.8-win-x64.exe', sha512: 'a', size: 222 }];
+    const win = [{ url: 'smartoai.voicestudio-0.5.8-win-x64.exe', sha512: 'a', size: 222 }];
     expect(releaseSize({ files: win, path: win[0].url }, 'win32')).toBe(222);
   });
 
@@ -1220,7 +1220,7 @@ describe('background download and install on quit', () => {
   test('installs on quit where the package replaces itself silently', () => {
     expect(installsOnQuit('darwin', undefined)).toBe(true);
     expect(installsOnQuit('win32', undefined)).toBe(true);
-    expect(installsOnQuit('linux', '/home/me/VoiceStudio.AppImage')).toBe(true);
+    expect(installsOnQuit('linux', '/home/me/smartoai.voicestudio.AppImage')).toBe(true);
     // A .deb needs an administrator prompt: restart-to-install only.
     expect(installsOnQuit('linux', undefined)).toBe(false);
   });

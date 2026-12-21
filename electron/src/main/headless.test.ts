@@ -118,7 +118,7 @@ test('the idle period is configurable and rejects nonsense', () => {
 
 test('launch intent survives a relaunch without Chromium switches', () => {
   const argv = [
-    '/opt/VoiceStudio/voicestudio-desktop',
+    '/opt/smartoai.voicestudio/voicestudio-desktop',
     '--voicestudio-background',
     '--original-process-start-time=1',
   ];

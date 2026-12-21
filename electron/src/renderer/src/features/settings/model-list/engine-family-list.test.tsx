@@ -231,12 +231,12 @@ it('reports a failed model catalogue with a retry instead of hiding downloads', 
 // Mirrors the owned guidance returned by ASR list_backends(), not a raw probe error.
 const nemoInstallHint =
   "No safe install path in this app yet — nemo_toolkit's ASR extras pin " +
-  "transformers>=4.57,<4.58, which conflicts with VoiceStudio's own " +
+  "transformers>=4.57,<4.58, which conflicts with smartoai.voicestudio's own " +
   'transformers>=5.3 requirement and WILL break the backend ' +
   '(ImportError on startup) if installed into this shared venv. Do NOT ' +
   'install nemo_toolkit here. If you want to try Parakeet TDT, set it ' +
   'up in a separate/dedicated Python environment — not the one ' +
-  'VoiceStudio manages; in-app isolation for this engine is tracked ' +
+  'smartoai.voicestudio manages; in-app isolation for this engine is tracked ' +
   'separately.';
 
 it.each([

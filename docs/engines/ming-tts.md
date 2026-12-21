@@ -26,15 +26,15 @@ Ant Group) is a 0.5B zero-shot voice-cloning TTS on a Qwen2.5 backbone.
   controls, streaming.
 
 It runs in its **own subprocess venv** because upstream pins
-`transformers==4.46.3` and `torch==2.6.0`, which conflict with VoiceStudio's
+`transformers==4.46.3` and `torch==2.6.0`, which conflict with smartoai.voicestudio's
 `transformers` 5.x.
 
 ## One-click install (Linux, NVIDIA)
 
 **Model Catalogue → Ming-3.0-tts → Install** fetches the pinned upstream source
-into its own folder under VoiceStudio's data directory and builds a Python 3.10
+into its own folder under smartoai.voicestudio's data directory and builds a Python 3.10
 environment from upstream's `requirements.txt`. Nothing it installs touches
-VoiceStudio or any other engine; **Delete** removes only that folder. The
+smartoai.voicestudio or any other engine; **Delete** removes only that folder. The
 ~3 GB of weights download only from the Model
 Catalogue's weights row; generation never downloads them. On Windows and macOS the button is not offered; see
 the manual install below (Windows with an NVIDIA GPU) or pick another engine.
@@ -51,14 +51,14 @@ uv pip install -r requirements.txt
 ```
 
 > Upstream ships **no `pyproject.toml`/`setup.py`**, so there is nothing to
-> `pip install -e`. The VoiceStudio sidecar puts the clone on `sys.path`.
+> `pip install -e`. The smartoai.voicestudio sidecar puts the clone on `sys.path`.
 > `requirements.txt` pins `torch==2.6.0`; on Windows PyPI serves only a CPU
 > build of it, so install the CUDA build from PyTorch's `cu124` (or `cu126`)
 > index **before** the requirements step. The pin is already satisfied by that
 > wheel, so `uv pip install -r requirements.txt` keeps it instead of replacing
 > it. Skip the torch line on Linux.
 
-Then point VoiceStudio at the clone and restart:
+Then point smartoai.voicestudio at the clone and restart:
 
 - **macOS/Linux:** `export OMNIVOICE_MING_TTS_DIR=/path/to/Ming-3.0-tts`
 - **Windows (PowerShell):** `[Environment]::SetEnvironmentVariable("OMNIVOICE_MING_TTS_DIR","C:\path\to\Ming-3.0-tts","User")`

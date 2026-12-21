@@ -92,7 +92,7 @@
       "audit_observations": {
         "commercial_inference": {
           "status": "mixed_bundle_requires_per_file_records",
-          "summary": "This repo contains unrelated models. VoiceStudio downloads Breeze TTS 2 Q8_0 and Sortformer 4spk v1 Q8_0 only. Both have noncommercial upstream signals but different governing terms; see file variants."
+          "summary": "This repo contains unrelated models. smartoai.voicestudio downloads Breeze TTS 2 Q8_0 and Sortformer 4spk v1 Q8_0 only. Both have noncommercial upstream signals but different governing terms; see file variants."
         },
         "output_terms": {
           "status": "not_assessed",
@@ -1527,7 +1527,7 @@
           "tokenizer.json",
           "tokenization_voxcpm2.py",
           "MiniCPM-4 provenance",
-          "optional denoiser/text normalization (verify VoiceStudio route)"
+          "optional denoiser/text normalization (verify smartoai.voicestudio route)"
         ]
       }
     },
@@ -3523,7 +3523,7 @@
         "whisper-cpp"
       ],
       "configured_at": "backend/engines/whisper_cpp/bootstrap.py:29",
-      "notes": "Model-card metadata only: the pinned card declares the MIT licence and is not gated. The GGML/GGUF weights and the whisper.cpp CLI are user-managed and are never downloaded or redistributed by VoiceStudio, so no runtime revision is pinned here and no permission review was performed. Component terms, attribution text and the per-file terms of the selected checkpoint remain under review.",
+      "notes": "Model-card metadata only: the pinned card declares the MIT licence and is not gated. The GGML/GGUF weights and the whisper.cpp CLI are user-managed and are never downloaded or redistributed by smartoai.voicestudio, so no runtime revision is pinned here and no permission review was performed. Component terms, attribution text and the per-file terms of the selected checkpoint remain under review.",
       "runtime_revision": null,
       "runtime_pin_scope": "external",
       "runtime_pin_source": null,
@@ -3824,7 +3824,7 @@
         "demucs"
       ],
       "configured_at": "backend/api/routers/elevenlabs_compat.py (HTDEMUCS_HF_REPO)",
-      "notes": "The htdemucs weights Demucs 4.1 loads from Hugging Face before its legacy checkpoint (see the htdemucs dynamic asset). VoiceStudio only checks whether they are cached; Demucs selects and downloads them, unpinned. The repository declares no licence metadata; terms require review.",
+      "notes": "The htdemucs weights Demucs 4.1 loads from Hugging Face before its legacy checkpoint (see the htdemucs dynamic asset). smartoai.voicestudio only checks whether they are cached; Demucs selects and downloads them, unpinned. The repository declares no licence metadata; terms require review.",
       "runtime_pin_scope": "external",
       "component_closure": "incomplete",
       "commercial_inference": "unknown",

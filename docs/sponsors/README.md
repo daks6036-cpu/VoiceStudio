@@ -27,7 +27,7 @@ SPONSORS.md. It is distinct from the app's paid-tier roster. Its bundled
 [artwork](https://github.com/debpalash/OpenGTM/blob/main/docs/assets/spicrawl-sponsor.svg)
 comes from the OpenGTM sponsor card; transparent light/dark variants match the
 other sponsor wordmarks without changing its shapes.
-The logo link uses VoiceStudio-specific `special_sponsor` campaign tags.
+The logo link uses smartoai.voicestudio-specific `special_sponsor` campaign tags.
 
 The native phone apps also credit these four projects under Settings → Other
 Apps, using `mobile/contract/support.json` and bundled PNG symbols derived from

@@ -1,6 +1,6 @@
 # ElevenLabs-compatible API
 
-Apps, SDKs and automations written for ElevenLabs can use VoiceStudio instead by
+Apps, SDKs and automations written for ElevenLabs can use smartoai.voicestudio instead by
 changing one setting: the base URL. Point them at
 `http://<host>:<port>/elevenlabs` (for the desktop app on the same machine,
 `http://127.0.0.1:3900/elevenlabs`). Everything runs on your machine; nothing is
@@ -20,7 +20,7 @@ client = ElevenLabs(
 voices = client.voices.search().voices
 audio = client.text_to_speech.convert(
     voice_id=voices[0].voice_id,
-    text="Hello from VoiceStudio.",
+    text="Hello from smartoai.voicestudio.",
     model_id="eleven_multilingual_v2",
     output_format="mp3_44100_128",
 )
@@ -32,7 +32,7 @@ with open("hello.mp3", "wb") as f:
 ```bash
 curl http://127.0.0.1:3900/elevenlabs/v1/text-to-speech/default?output_format=pcm_16000 \
   -H "Content-Type: application/json" \
-  -d '{"text":"Hello from VoiceStudio."}' --output hello.pcm
+  -d '{"text":"Hello from smartoai.voicestudio."}' --output hello.pcm
 ```
 
 ## Endpoints
@@ -51,10 +51,10 @@ curl http://127.0.0.1:3900/elevenlabs/v1/text-to-speech/default?output_format=pc
 | `POST /v1/dubbing`, `GET /v1/dubbing/{dubbing_id}`, `GET /v1/dubbing/{dubbing_id}/audio/{language_code}`, `DELETE /v1/dubbing/{dubbing_id}` | Dubs an uploaded video into `target_lang` on the app's batch queue, where it also appears on the Batch page. Poll until `status` is `dubbed`, then download the video. Upload the video as `file`; `source_url` links are not fetched. `drop_background_audio=true` replaces the soundtrack instead of keeping the music. Deleting needs administrator access. |
 | `GET /v1/history`, `GET /v1/history/{id}`, `GET /v1/history/{id}/audio`, `DELETE /v1/history/{id}` | The takes saved in the app's generation history (newest first, paged with `page_size` and `start_after_history_item_id`, filtered by `voice_id`), their WAV audio, and deletion (administrator access). |
 | `GET /v1/voices`, `GET /v2/voices`, `GET /v1/voices/{voice_id}` | Your voice profiles (`cloned`) plus `default`, the active engine's own voice. |
-| `POST /v1/voices/add` | Instant voice cloning: saves the recording as a new cloned voice, as adding a voice in the app does, and returns its `voice_id`. VoiceStudio clones from one reference recording, the first file sent; `labels.language` sets the voice's language. |
+| `POST /v1/voices/add` | Instant voice cloning: saves the recording as a new cloned voice, as adding a voice in the app does, and returns its `voice_id`. smartoai.voicestudio clones from one reference recording, the first file sent; `labels.language` sets the voice's language. |
 | `DELETE /v1/voices/{voice_id}` | Deletes a voice. Remote callers need the API key (administrator access), as in the app. |
 | `GET /v1/voices/settings/default`, `GET /v1/voices/{voice_id}/settings` | ElevenLabs' default values, for clients that read them first. |
-| `GET /v1/models` | The ElevenLabs model ids below, plus every installed VoiceStudio engine. |
+| `GET /v1/models` | The ElevenLabs model ids below, plus every installed smartoai.voicestudio engine. |
 
 ## How requests map
 
@@ -63,7 +63,7 @@ curl http://127.0.0.1:3900/elevenlabs/v1/text-to-speech/default?output_format=pc
   is not one of your profiles returns `404 voice_not_found`.
 - **Models:** `eleven_*` model ids (`eleven_multilingual_v2`,
   `eleven_flash_v2_5`, `eleven_v3`, …) use the engine that is active in the app.
-  A VoiceStudio engine id, such as `voxcpm2`, uses that engine.
+  A smartoai.voicestudio engine id, such as `voxcpm2`, uses that engine.
 - **Output formats:** `mp3_<rate>_<kbps>` (for example `mp3_44100_128` or
   `mp3_22050_32`), `opus_48000_<kbps>`, `wav_<rate>`, `pcm_8000`, `pcm_16000`,
   `pcm_22050`, `pcm_24000`, `pcm_32000`, `pcm_44100`, `pcm_48000`, `ulaw_8000` and
@@ -73,7 +73,7 @@ curl http://127.0.0.1:3900/elevenlabs/v1/text-to-speech/default?output_format=pc
   and above, 32–160 kbps (32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160) below.
   Opus is encoded at a constant bitrate. PCM and WAV are 16-bit; PCM is little-endian mono.
 - **Voice settings:** `speed` is applied. `stability`, `similarity_boost`,
-  `style` and `use_speaker_boost` have no VoiceStudio equivalent and are
+  `style` and `use_speaker_boost` have no smartoai.voicestudio equivalent and are
   accepted without effect.
 - **Also applied:** `language_code`, `seed`, and your
   [pronunciation dictionary](expressive-speech.md).
@@ -83,7 +83,7 @@ curl http://127.0.0.1:3900/elevenlabs/v1/text-to-speech/default?output_format=pc
   before it is saved.
 - **Errors** use ElevenLabs' shape, `{"detail": {"status": "...", "message": "..."}}`.
 
-Generated audio carries VoiceStudio's AI watermark, as on every other route.
+Generated audio carries smartoai.voicestudio's AI watermark, as on every other route.
 
 ## Authentication
 

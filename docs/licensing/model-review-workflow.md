@@ -8,7 +8,7 @@ preferences are preserved.
 
 ## Licence acceptance before use
 
-VoiceStudio is not the owner or licensor of any model and cannot grant model
+smartoai.voicestudio is not the owner or licensor of any model and cannot grant model
 access or rights. Every model whose licence category is not **Commercial use
 allowed** (MIT, Apache-2.0, BSD, ISC, CC0, CC-BY) must be accepted before it can
 be used, including models that are already downloaded. That covers

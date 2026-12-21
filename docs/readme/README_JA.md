@@ -1,7 +1,7 @@
 <div align="center">
-  <h1><sub><img src="../../docs/logo.png" alt="" width="36" height="36" /></sub> VoiceStudio</h1>
+  <h1><sub><img src="../../docs/logo.png" alt="" width="36" height="36" /></sub> smartoai.voicestudio</h1>
   <p>
-    <a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="Trendshift における VoiceStudio の人気ランキングバッジ" width="220" height="48" /></a>
+    <a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="Trendshift における smartoai.voicestudio の人気ランキングバッジ" width="220" height="48" /></a>
   </p>
   <p>
     <strong>🎉 <a href="https://github.com/debpalash/VoiceStudio/stargazers">GitHub スター10万達成。ありがとうございます！</a></strong>
@@ -14,8 +14,8 @@
     <a href="https://github.com/debpalash/VoiceStudio/releases/latest">ダウンロード</a> ·
     <a href="#はじめに">導入ガイド</a> ·
     <a href="#ドキュメント">ドキュメント</a> ·
-    <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">VoiceStudio Pro</a> ·
-    <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">VoiceStudio Cloud</a>
+    <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">smartoai.voicestudio Pro</a> ·
+    <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">smartoai.voicestudio Cloud</a>
   </p>
   <!-- README_LANGUAGES_START -->
   <a id="readme-languages"></a>
@@ -30,7 +30,7 @@
     <a href="https://github.com/debpalash/VoiceStudio/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/debpalash/VoiceStudio/ci.yml?branch=main&amp;style=flat-square&amp;label=build&amp;labelColor=27272a" alt="CI ステータス" /></a>
     <a href="https://github.com/debpalash/VoiceStudio/releases/latest"><img src="https://img.shields.io/github/v/release/debpalash/VoiceStudio?style=flat-square&amp;labelColor=27272a&amp;color=52525b" alt="最新リリース" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-52525b?style=flat-square&amp;labelColor=27272a" alt="AGPL-3.0 ライセンス" /></a>
-    <a href="https://supermetry.com"><img src="https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudio" alt="閲覧数" /></a>
+    <a href="https://supermetry.com"><img src="https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=smartoai.voicestudio" alt="閲覧数" /></a>
     <a href="https://discord.gg/bzQavDfVV9"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white" alt="Join Discord" /></a>
   </p>
   <p>
@@ -56,8 +56,8 @@
 <p align="center">
   <a href="https://github.com/debpalash/VoiceStudio/releases/latest"><img src="https://img.shields.io/badge/%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-993f61?style=for-the-badge&amp;logo=github&amp;logoColor=ffffff" alt="ダウンロード" height="24" /></a>
   <a href="#はじめに"><img src="https://img.shields.io/badge/%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89-27272a?style=for-the-badge" alt="導入ガイド" height="24" /></a>
-  <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/VoiceStudio%20Pro-27272a?style=for-the-badge" alt="VoiceStudio Pro" height="24" /></a>
-  <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/VoiceStudio%20Cloud-27272a?style=for-the-badge" alt="VoiceStudio Cloud" height="24" /></a>
+  <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/smartoai.voicestudio%20Pro-27272a?style=for-the-badge" alt="smartoai.voicestudio Pro" height="24" /></a>
+  <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/smartoai.voicestudio%20Cloud-27272a?style=for-the-badge" alt="smartoai.voicestudio Cloud" height="24" /></a>
 </p>
 
 <a id="what-you-can-do"></a>
@@ -107,7 +107,7 @@
 - **ナレーションと一括処理** — ストーリー、オーディオブック、キュー処理
 - **連携と自動化** — ローカル API、MCP、再利用できるレシピ、監視フォルダー
 
-まずはデフォルトの **VoiceStudio**（k2-fsa/OmniVoice ベース）から。モデルマネージャーでは、ほかにも数十のエンジンから選べます。[機能とエンジンの一覧](../../docs/feature-catalog.md)を参照してください。
+まずはデフォルトの **smartoai.voicestudio**（k2-fsa/OmniVoice ベース）から。モデルマネージャーでは、ほかにも数十のエンジンから選べます。[機能とエンジンの一覧](../../docs/feature-catalog.md)を参照してください。
 
 <p align="center"><a href="https://discord.gg/bzQavDfVV9"><img src="../../docs/assets/discord-community.svg" alt="Come say hello! Join us on Discord" height="64" /></a></p>
 
@@ -118,10 +118,10 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section"><img src="../assets/voicestudio-pro.svg" alt="" width="56" height="56" align="middle" /></a>&nbsp;&nbsp;<strong><a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">VoiceStudio Pro</a></strong><br /><br />
+      <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section"><img src="../assets/voicestudio-pro.svg" alt="" width="56" height="56" align="middle" /></a>&nbsp;&nbsp;<strong><a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">smartoai.voicestudio Pro</a></strong><br /><br />
       複数のマシンで有償のクライアント業務を行う方に。
       <ul>
-        <li>クライアント業務での VoiceStudio のコード向け商用ライセンスをメールでお届け</li>
+        <li>クライアント業務での smartoai.voicestudio のコード向け商用ライセンスをメールでお届け</li>
         <li>1 ユーザーにつき同時に最大 3 台のデバイス</li>
         <li>プロジェクトはローカルのまま、ジョブを他の GPU に送信</li>
         <li>新機能と修正をいち早く利用</li>
@@ -130,7 +130,7 @@
       <strong><a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">Pro のプランを見る →</a></strong>
     </td>
     <td width="50%" valign="top">
-      <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section"><img src="../assets/voicestudio-cloud.svg" alt="" width="56" height="56" align="middle" /></a>&nbsp;&nbsp;<strong><a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">VoiceStudio Cloud</a></strong><br /><br />
+      <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section"><img src="../assets/voicestudio-cloud.svg" alt="" width="56" height="56" align="middle" /></a>&nbsp;&nbsp;<strong><a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section">smartoai.voicestudio Cloud</a></strong><br /><br />
       ホスト型の音声・吹き替え API を近日公開。GPU は不要です。
       <ul>
         <li>音声合成、ボイスデザイン、同意に基づくボイスクローン</li>
@@ -172,7 +172,7 @@ brew install --cask debpalash/tap/voicestudio
 <details>
 <summary>DMG</summary>
 
-Mac に合う DMG をダウンロードして開き、VoiceStudio を Applications にドラッグしてください。
+Mac に合う DMG をダウンロードして開き、smartoai.voicestudio を Applications にドラッグしてください。
 
 [ダウンロード](https://github.com/debpalash/VoiceStudio/releases/latest) · [ガイド](../../docs/install/macos.md)
 
@@ -190,14 +190,14 @@ curl -fsSL https://voicestudio.sh/install | sh
 <details>
 <summary>Intel Mac · リモートバックエンド · 制限あり</summary>
 
-Intel Mac ではアプリの UI を利用できます。別のコンピューターの VoiceStudio バックエンドに接続してください。
+Intel Mac ではアプリの UI を利用できます。別のコンピューターの smartoai.voicestudio バックエンドに接続してください。
 
 [ガイド](../../docs/install/macos.md)
 
 </details>
 
 > [!NOTE]
-> macOS で「VoiceStudio は壊れているため開けません」と表示されるのは、Gatekeeper がアプリをブロックしているためで、ダウンロードが壊れているわけではありません。[Gatekeeper の対処法](../../docs/install/macos.md#gatekeeper-quarantine)を参照してください。
+> macOS で「smartoai.voicestudio は壊れているため開けません」と表示されるのは、Gatekeeper がアプリをブロックしているためで、ダウンロードが壊れているわけではありません。[Gatekeeper の対処法](../../docs/install/macos.md#gatekeeper-quarantine)を参照してください。
 
 </blockquote>
 
@@ -287,7 +287,7 @@ sudo pacman -U ./voicestudio-bin-*.pkg.tar.zst
 [ダウンロード](https://github.com/debpalash/VoiceStudio/releases/latest)
 
 ```sh
-sudo apt install ./VoiceStudio-*-linux-x64.deb
+sudo apt install ./smartoai.voicestudio-*-linux-x64.deb
 ```
 
 </details>
@@ -319,8 +319,8 @@ AppImage を現在のフォルダーにダウンロードしてから起動し�
 [ダウンロード](https://github.com/debpalash/VoiceStudio/releases/latest)
 
 ```sh
-chmod +x VoiceStudio-*-linux-x64.AppImage
-./VoiceStudio-*-linux-x64.AppImage
+chmod +x smartoai.voicestudio-*-linux-x64.AppImage
+./smartoai.voicestudio-*-linux-x64.AppImage
 ```
 
 </details>
@@ -332,7 +332,7 @@ chmod +x VoiceStudio-*-linux-x64.AppImage
 
 ```sh
 git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+cd smartoai.voicestudio
 nix develop .#fhs
 bun run dev
 ```
@@ -393,12 +393,12 @@ Android 10+ · プレビュー · モデルのダウンロード後は端末上�
 [APK をダウンロード](https://github.com/debpalash/VoiceStudio/releases/latest) · [ガイド](../../docs/mobile.md#install)
 
 <details>
-<summary>F-Droid · VoiceStudio リポジトリ</summary>
+<summary>F-Droid · smartoai.voicestudio リポジトリ</summary>
 
 F-Droid 対応クライアントにこのリポジトリを追加し、ガイドのフィンガープリントを確認してください。
 
 ```text
-https://debpalash.github.io/VoiceStudio/fdroid/repo
+https://debpalash.github.io/smartoai.voicestudio/fdroid/repo
 ```
 
 [ガイド](../../store/fdroid/README.md)
@@ -414,7 +414,7 @@ Obtainium にこの配布元を追加するか、設定ファイルをインポ�
 https://github.com/debpalash/VoiceStudio
 ```
 
-[設定をインポート](https://debpalash.github.io/VoiceStudio/obtainium.json)
+[設定をインポート](https://debpalash.github.io/smartoai.voicestudio/obtainium.json)
 
 </details>
 
@@ -422,7 +422,7 @@ https://github.com/debpalash/VoiceStudio
 <summary>USB 接続と adb でインストール</summary>
 
 ```sh
-adb install -r VoiceStudio-*-android.apk
+adb install -r smartoai.voicestudio-*-android.apk
 ```
 
 </details>
@@ -474,7 +474,7 @@ curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall       # デー�
 
 ```bash
 git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+cd smartoai.voicestudio
 bun run dev
 ```
 
@@ -485,7 +485,7 @@ bun run dev
 **コーディングエージェントで**（Claude Code、Codex、Cursor など）、次の内容を貼り付けます：
 
 ```text
-Install the VoiceStudio app on this device and verify it works, following
+Install the smartoai.voicestudio app on this device and verify it works, following
 https://github.com/debpalash/VoiceStudio/blob/main/docs/install/agent.md
 ```
 
@@ -514,7 +514,7 @@ https://github.com/debpalash/VoiceStudio/blob/main/docs/install/agent.md
 
 ## スポンサー
 
-VoiceStudio アプリは無料で、有料クラウドは必要ありません。開発を続けられるのはスポンサーのおかげです。スポンサー資金はメンテナーの作業時間、テスト用ハードウェア、コード署名、リリース基盤に充てられます。
+smartoai.voicestudio アプリは無料で、有料クラウドは必要ありません。開発を続けられるのはスポンサーのおかげです。スポンサー資金はメンテナーの作業時間、テスト用ハードウェア、コード署名、リリース基盤に充てられます。
 
 <p>
     <a href="https://github.com/debpalash/OpenGTM?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/sponsors/opengtm-dark.svg" /><img src="../../docs/sponsors/opengtm.svg" alt="OpenGTM" height="48" align="middle" /></picture></a>
@@ -531,7 +531,7 @@ VoiceStudio アプリは無料で、有料クラウドは必要ありません�
 
 ## その他のプロジェクト
 
-VoiceStudio の開発者による、その他のオープンソースツール。
+smartoai.voicestudio の開発者による、その他のオープンソースツール。
 
 - **[OpenGTM](https://opengtm.palash.dev/?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — セルフホストの市場開拓ワークスペースで、企業や担当者を探し、情報を充実させます。 [ソースコード](https://github.com/debpalash/OpenGTM).
 - **[Opal](https://opal.palash.dev/?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — ネイティブのオープンソースプレーヤーで、メディアの再生、ストリーミング、閲覧をひとつに。 [ソースコード](https://github.com/debpalash/Opal).
@@ -573,9 +573,9 @@ VoiceStudio の開発者による、その他のオープンソースツール�
 ## コミュニティのチュートリアル
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=I-u-A-oisIU&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/I-u-A-oisIU/hqdefault.jpg" alt="VoiceStudio tutorial by Nafay 3D on YouTube" width="30%" /></a>
-  <a href="https://www.youtube.com/watch?v=hsLRbXLBP4U&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/hsLRbXLBP4U/hqdefault.jpg" alt="VoiceStudio tutorial by Samuel Gregory on YouTube" width="30%" /></a>
-  <a href="https://www.youtube.com/watch?v=2KemGhEI0Ck&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/2KemGhEI0Ck/hqdefault.jpg" alt="VoiceStudio tutorial by kilObit on YouTube" width="30%" /></a><br />
+  <a href="https://www.youtube.com/watch?v=I-u-A-oisIU&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/I-u-A-oisIU/hqdefault.jpg" alt="smartoai.voicestudio tutorial by Nafay 3D on YouTube" width="30%" /></a>
+  <a href="https://www.youtube.com/watch?v=hsLRbXLBP4U&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/hsLRbXLBP4U/hqdefault.jpg" alt="smartoai.voicestudio tutorial by Samuel Gregory on YouTube" width="30%" /></a>
+  <a href="https://www.youtube.com/watch?v=2KemGhEI0Ck&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=community_tutorials"><img src="https://i.ytimg.com/vi/2KemGhEI0Ck/hqdefault.jpg" alt="smartoai.voicestudio tutorial by kilObit on YouTube" width="30%" /></a><br />
   <sub>Nafay 3D · Samuel Gregory · kilObit</sub>
 </p>
 

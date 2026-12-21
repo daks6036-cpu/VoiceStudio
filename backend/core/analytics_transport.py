@@ -32,7 +32,7 @@ def valid_url(value: str, *, origin: bool = False) -> bool:
 def user_agent() -> str:
     os_name = platform.system().lower()
     device = {"darwin": "Macintosh; Intel Mac OS X 10_15_7", "windows": "Windows NT 10.0; Win64; x64"}.get(os_name, "X11; Linux x86_64")
-    return f"Mozilla/5.0 ({device}) AppleWebKit/537.36 (KHTML, like Gecko) VoiceStudio/1.0 Chrome/130.0.0.0 Safari/537.36"
+    return f"Mozilla/5.0 ({device}) AppleWebKit/537.36 (KHTML, like Gecko) smartoai.voicestudio/1.0 Chrome/130.0.0.0 Safari/537.36"
 
 
 class _CancellationMixin:

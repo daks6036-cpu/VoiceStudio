@@ -26,7 +26,7 @@ const RELEASES_API = 'https://api.github.com/repos/debpalash/VoiceStudio/release
 const LATEST_RELEASE_API = 'https://api.github.com/repos/debpalash/VoiceStudio/releases/latest';
 const GITHUB_API_HEADERS = {
   Accept: 'application/vnd.github+json',
-  'User-Agent': 'VoiceStudio',
+  'User-Agent': 'smartoai.voicestudio',
 } as const;
 
 /**
@@ -260,7 +260,7 @@ export async function resolveUpdateFeedUrl(
   const response = await fetcher(RELEASES_API, {
     headers: {
       Accept: 'application/vnd.github+json',
-      'User-Agent': 'VoiceStudio',
+      'User-Agent': 'smartoai.voicestudio',
     },
     signal: AbortSignal.timeout(10_000),
   });
@@ -329,7 +329,7 @@ export async function listDesktopReleases(
   const response = await fetcher(RELEASES_API, {
     headers: {
       Accept: 'application/vnd.github+json',
-      'User-Agent': 'VoiceStudio',
+      'User-Agent': 'smartoai.voicestudio',
     },
     signal: AbortSignal.timeout(10_000),
   });

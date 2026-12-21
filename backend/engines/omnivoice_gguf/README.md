@@ -12,7 +12,7 @@ isolated from the parent's Python process.
 - **Runtime** (`omnivoice.cpp`, the C++ inference binary in `bin/`): MIT.
 - **Audio codec** (Higgs Audio v2, embedded in the tokenizer GGUF): Apache-2.0.
 
-The license chain is identical to the engine VoiceStudio already
+The license chain is identical to the engine smartoai.voicestudio already
 ships in v0.2.7 (`VoiceStudioBackend`); this engine is the same model
 under a different runtime.
 
@@ -181,7 +181,7 @@ as the `.app` quarantine (issue #54).
 The workaround is identical:
 
 ```
-xattr -cr "/Applications/VoiceStudio.app"
+xattr -cr "/Applications/smartoai.voicestudio.app"
 ```
 
 This clears the quarantine xattr recursively — including on the bundled

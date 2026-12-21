@@ -1,8 +1,8 @@
-# VoiceStudio on your phone (iOS and Android)
+# smartoai.voicestudio on your phone (iOS and Android)
 
-The iOS and Android apps run VoiceStudio **on your phone**: speech, voice
+The iOS and Android apps run smartoai.voicestudio **on your phone**: speech, voice
 cloning, dictation and dubbing work offline once their models are downloaded,
-with no computer, account or cloud service. If you also run VoiceStudio on a
+with no computer, account or cloud service. If you also run smartoai.voicestudio on a
 computer (desktop app, Docker or a server), you can pair the phone with it and
 choose, per task, to run on **This phone** or **My computer**.
 
@@ -20,13 +20,13 @@ choose, per task, to run on **This phone** or **My computer**.
 Each release attaches the phone apps next to the desktop installers on the
 [Releases page](https://github.com/debpalash/VoiceStudio/releases/latest).
 
-- **Android:** download `VoiceStudio-<version>-android.apk` on the phone, open
+- **Android:** download `smartoai.voicestudio-<version>-android.apk` on the phone, open
   it and allow installs from that source when Android asks.
   For release updates, add `https://github.com/debpalash/VoiceStudio` in
   [Obtainium](https://obtainium.imranr.dev/), or add the
   [publisher-operated F-Droid repository](../store/fdroid/README.md). It carries
   the same release-signed APK; it is separate from F-Droid.org's main catalogue.
-- **iPhone:** download `VoiceStudio-<version>-ios-unsigned.ipa` and install it
+- **iPhone:** download `smartoai.voicestudio-<version>-ios-unsigned.ipa` and install it
   with a sideloading tool that signs it with your own Apple ID (for example
   Sideloadly). With a free Apple ID the install expires after 7 days; turn on
   Developer Mode (Settings → Privacy & Security) when iOS asks.
@@ -44,7 +44,7 @@ Contributor portraits use the public GitHub profile images refreshed on
 2026-10-26. The contributor export also keeps iOS portraits identical to
 Electron and Android.
 
-Settings → **Support** contains native **Donate**, **VoiceStudio Pro** and
+Settings → **Support** contains native **Donate**, **smartoai.voicestudio Pro** and
 **Other Apps** pages on both phones. All copy and project logos are bundled for
 offline use. Donate offers the same GitHub Sponsors, Ko-fi and PayPal destinations
 as desktop, opened only by a tap; gifts do not unlock features. Pro explains the
@@ -223,16 +223,16 @@ upload, not a multipart upload. `POST /v1/text/translations` accepts
 `{"input":"Hello","language":"fr"}`; language codes must be supported by the
 selected model. Both return `{"text":"…"}`. MCP `transcribe` takes `audio`;
 `translate` takes `text` and `language`. Requests never download models, select
-an unapproved voice or open a file/URL. Keep VoiceStudio active on this screen.
+an unapproved voice or open a file/URL. Keep smartoai.voicestudio active on this screen.
 
 ## On-device models
 
 Open **Models** and download what you need. Nothing downloads until you tap
 it; model files come from pinned Hugging Face revisions or an explicitly listed
 GitHub release component and are checked before use. Wi-Fi only unless
-you allow mobile data. Downloads follow VoiceStudio’s default network route and
-use an active VPN when its configuration includes VoiceStudio. A per-app VPN
-that excludes VoiceStudio does not carry its downloads; the app does not change
+you allow mobile data. Downloads follow smartoai.voicestudio’s default network route and
+use an active VPN when its configuration includes smartoai.voicestudio. A per-app VPN
+that excludes smartoai.voicestudio does not carry its downloads; the app does not change
 network bindings to bypass a tunnel. Android's Wi-Fi-only
 policy requires an unmetered Wi-Fi or Ethernet route, including the VPN's own
 underlying route. A metered tunnel or one whose underlying route is unknown
@@ -279,7 +279,7 @@ terms shown before accepting any new pack.
 
 ## Pair a computer (optional)
 
-1. On the computer, open VoiceStudio, click the **Local** pill in the footer
+1. On the computer, open smartoai.voicestudio, click the **Local** pill in the footer
    and choose **Network** ([how sharing works](sharing.md)). On a different network, use
    [Tailscale](sharing.md) or an HTTPS address instead.
 2. In the app, tap **Scan QR code** and scan the code the panel shows. Or tap
@@ -297,13 +297,13 @@ Every generated result (a Speech take, a cloned voice, a finished dub) has a
 **Report** action. Pick what's wrong, optionally add a note or the text you
 typed, and tap **Send report**. It sends only the reason, your note, that text
 if you ticked it, the app version and the model that made the result to the
-VoiceStudio team; no audio, account or device ID. Nothing is sent until you tap
+smartoai.voicestudio team; no audio, account or device ID. Nothing is sent until you tap
 Send, and reports are deleted after 180 days.
 
 ## If something doesn't work
 
 - **"Accept the licence on your computer"**: some models need their licence
-  accepted first. Open VoiceStudio on the computer → **Model Catalogue** and
+  accepted first. Open smartoai.voicestudio on the computer → **Model Catalogue** and
   accept it there for the **My computer** route. For **This phone**, review and
   accept the licence in the phone’s **Models** screen.
 - **Computer engine shown as unavailable**: install it on the paired computer.
@@ -339,7 +339,7 @@ production. To test against the development API, copy `mobile/.env.example` to
 that variable; the environment wins over the file. Rebuild after changing it.
 
 **Try the iPhone app without Xcode.** Each `mobile` workflow run uploads an
-unsigned build, `VoiceStudio-ios-unsigned` (kept 7 days). Download it from the
+unsigned build, `smartoai.voicestudio-ios-unsigned` (kept 7 days). Download it from the
 run's Artifacts, then install it with a sideloading tool that signs it with your
 own Apple ID (for example Sideloadly). With a free Apple ID the install expires
 after 7 days; turn on Developer Mode on the iPhone (Settings → Privacy &
@@ -410,7 +410,7 @@ App Store version for public sale. See Apple's
 The workflow builds on the `macos-26` runner because App Store Connect accepts
 only the current iOS SDK; the `mobile` and `mobile-release` iOS jobs use the same runner.
 The app icon is `Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png`, a
-1024×1024 opaque PNG rendered from `mobile/ios/VoiceStudio/AppIcon.svg`.
+1024×1024 opaque PNG rendered from `mobile/ios/smartoai.voicestudio/AppIcon.svg`.
 Generated `Brand.xcassets` supplies launch and Home artwork; it removes the former
 generated app icon so incremental builds also bundle exactly one icon catalog.
 
@@ -458,7 +458,7 @@ answers are in [`store/google-play.md`](../store/google-play.md). One-time setup
    `release_ref` empty, enable `android`, and disable `ios` and `signed_ios`.
    Its `mobile-release` environment needs the same four Android upload-key
    secrets (use the existing key, including for later Play builds). Download
-   `VoiceStudio-android-release`, then upload its `VoiceStudio.aab` to internal
+   `smartoai.voicestudio-android-release`, then upload its `smartoai.voicestudio.aab` to internal
    testing by hand. This manual build produces artifacts only; it creates no
    release or tag and contacts no store. Until the app's first release is rolled
    out, dispatch **Android Play internal testing** with status `draft`.
@@ -494,8 +494,8 @@ to production automatically.
 - **Run it:** the desktop release runs both phone builds automatically. For recovery,
   Actions → `mobile-release` → Run workflow, set `release_ref` to the release tag
   and `signed_ios=false` for sideload artifacts without Apple signing. Manual
-  runs produce artifacts. Rename them to `VoiceStudio-X.Y.Z-android.apk`,
-  `VoiceStudio-X.Y.Z-android.aab` and `VoiceStudio-X.Y.Z-ios-unsigned.ipa` before
+  runs produce artifacts. Rename them to `smartoai.voicestudio-X.Y.Z-android.apk`,
+  `smartoai.voicestudio-X.Y.Z-android.aab` and `smartoai.voicestudio-X.Y.Z-ios-unsigned.ipa` before
   attaching missing files to the existing release. Preserve existing published
   binaries. Add the new files' SHA-256 digests to the shared `SHA256SUMS.txt`,
   preserving existing entries, and update the release download links and signing

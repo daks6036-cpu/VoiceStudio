@@ -3,14 +3,14 @@
 This walkthrough takes a beginner from a video file to an exported dub in
 which every character keeps their own voice. The worked example dubs a
 20-minute English video with five characters into Hindi, but the same steps
-work for any language pair VoiceStudio supports.
+work for any language pair smartoai.voicestudio supports.
 
 Everything runs on your computer. The first run downloads the models it
 needs; after that the steps work offline.
 
 ## Before you start
 
-- **Install VoiceStudio** and finish first-run setup
+- **Install smartoai.voicestudio** and finish first-run setup
   ([macOS](../install/macos.md) · [Windows](../install/windows.md) ·
   [Linux](../install/linux.md) · [Docker](../install/docker.md)).
 - **Turn on speaker detection.** Telling characters apart uses the pyannote
@@ -28,9 +28,9 @@ needs; after that the steps work offline.
 2. Drop the video on the import card, or paste a link.
 3. Under the file, set **Spoken language** to English (Auto also works) and
    set **Speakers** to the number of characters, here `5`. Leave it blank to
-   let VoiceStudio guess; set it when two characters keep ending up as one.
+   let smartoai.voicestudio guess; set it when two characters keep ending up as one.
 
-VoiceStudio separates the voices from the background, transcribes them and
+smartoai.voicestudio separates the voices from the background, transcribes them and
 labels each line with a speaker (`Speaker 1`, `Speaker 2`, ...).
 
 ## 2. Check who says what

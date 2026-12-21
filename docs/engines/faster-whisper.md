@@ -1,4 +1,4 @@
-# VoiceStudio — Faster-Whisper Engine
+# smartoai.voicestudio — Faster-Whisper Engine
 
 Faster-Whisper runs Whisper on CTranslate2 — the same transcription core
 WhisperX uses, **without** the wav2vec2 forced-alignment pass. It's the safe
@@ -57,7 +57,7 @@ transcription.
   pytorch-whisper covers that case on torch's bundled cuDNN 9.
 - **Kernel refuses executable stacks.** CTranslate2 4.4.0 and older ship
   libraries that request an executable stack, which some Linux kernels reject
-  at load time (whisperx pins one of these versions on Python 3.11). VoiceStudio
+  at load time (whisperx pins one of these versions on Python 3.11). smartoai.voicestudio
   clears that flag in the library file automatically the first time it probes
   the engine. If the file is read-only, the engine is reported unavailable
   along with the `patchelf --clear-execstack <library>` command to run once

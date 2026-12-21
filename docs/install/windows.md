@@ -1,6 +1,6 @@
-# VoiceStudio — Install on Windows
+# smartoai.voicestudio — Install on Windows
 
-VoiceStudio's Windows desktop app is built with Electron. The archived Tauri
+smartoai.voicestudio's Windows desktop app is built with Electron. The archived Tauri
 app (MSI installers) is no longer maintained; if you still run it, follow the
 [migration guide](../electron-migration.md).
 
@@ -25,13 +25,13 @@ block those (see [troubleshooting](troubleshooting.md)).
 Engine environments (IndexTTS, CosyVoice, MOSS-TTS and other sidecars, plus the
 audio.cpp runtime) install under `<app data>\engines` and can reach several GB
 each. To place them on another drive, set `OMNIVOICE_ENGINES_DIR` before
-launching VoiceStudio, for example in PowerShell:
+launching smartoai.voicestudio, for example in PowerShell:
 
 ```powershell
-[Environment]::SetEnvironmentVariable('OMNIVOICE_ENGINES_DIR', 'D:\VoiceStudio\engines', 'User')
+[Environment]::SetEnvironmentVariable('OMNIVOICE_ENGINES_DIR', 'D:\smartoai.voicestudio\engines', 'User')
 ```
 
-Restart VoiceStudio afterwards. Voices, projects and settings stay in the data
+Restart smartoai.voicestudio afterwards. Voices, projects and settings stay in the data
 folder (`OMNIVOICE_DATA_DIR` moves that too). Engines already installed under the
 old folder are not moved: reinstall them from Engines, or move the
 `engines\<engine>` folder yourself and delete the old copy.
@@ -43,8 +43,8 @@ Download the installer matching your PC from the
 
 | PC | Installer |
 |---|---|
-| Intel / AMD (x64) | `VoiceStudio-<version>-win-x64.exe` |
-| Windows on ARM (Snapdragon X etc., experimental) | `VoiceStudio-<version>-win-arm64.exe` (releases without it: the x64 installer also works, under emulation) |
+| Intel / AMD (x64) | `smartoai.voicestudio-<version>-win-x64.exe` |
+| Windows on ARM (Snapdragon X etc., experimental) | `smartoai.voicestudio-<version>-win-arm64.exe` (releases without it: the x64 installer also works, under emulation) |
 
 The setup wizard installs for the current user by default (no administrator
 rights needed) and lets you choose the installation folder. Compare the download with the
@@ -54,7 +54,7 @@ Current installers add the bundled CLI's directory to PATH for their installatio
 scope and remove that entry on uninstall. Open a new terminal afterwards:
 `voicestudio` opens the desktop app; `voicestudio --help` shows terminal commands.
 The CLI includes its own Python runtime and works before backend setup. Commands
-that need the backend start VoiceStudio in the background when it is not running.
+that need the backend start smartoai.voicestudio in the background when it is not running.
 See [Terminal command](script.md#terminal-command).
 
 The uninstaller asks whether to also delete the downloaded runtime and models
@@ -64,7 +64,7 @@ The uninstaller asks whether to also delete the downloaded runtime and models
 During an update, the installer closes processes running inside the selected
 installation folder. Processes in similarly named sibling folders and the
 installer itself are excluded. If an older installer leaves a running copy
-open, exit that copy before retrying. If it keeps saying VoiceStudio
+open, exit that copy before retrying. If it keeps saying smartoai.voicestudio
 cannot be closed when the app is stopped, run the installer from a different
 folder (for example Downloads) and retry; keep your existing runtime, model
 cache and data folders.
@@ -91,7 +91,7 @@ irm https://voicestudio.sh/install.ps1 | iex
 
 ### PCs without an NVIDIA GPU
 
-VoiceStudio is fully usable without a dedicated GPU: laptops with Intel or AMD
+smartoai.voicestudio is fully usable without a dedicated GPU: laptops with Intel or AMD
 integrated graphics, Ryzen/Ryzen AI parts and older desktops all run the whole
 app on the CPU, just slower (integrated graphics are not used for AI work).
 On first run the runtime installer detects that no NVIDIA driver is present and
@@ -134,7 +134,7 @@ drive (for example an external SSD):
 3. An existing installation is never moved. To relocate its data or model cache
    later, use **Settings > Storage**.
 
-The drive must be connected when VoiceStudio starts.
+The drive must be connected when smartoai.voicestudio starts.
 
 ## GPU support on Windows
 
@@ -163,17 +163,17 @@ recorded in [wsl-amd-rocm.md](wsl-amd-rocm.md).
 
 **Intel Arc GPUs (XPU) — experimental.** The Windows install does not ship the
 Intel XPU build of PyTorch, so out of the box an Arc card is not used. If you run
-VoiceStudio with a PyTorch `+xpu` build, the main OmniVoice engine and PyTorch
+smartoai.voicestudio with a PyTorch `+xpu` build, the main OmniVoice engine and PyTorch
 Whisper ASR run on the card. Engines that install their own PyTorch (CosyVoice,
 VoxCPM2, IndexTTS and similar) still run on the CPU. Two Windows driver quirks
 are handled for you:
 
 - Integrated Arc (Lunar Lake 130V/140V) is detected through the device
   property `is_integrated_gpu`, which PyTorch documents from 2.13 (absent from
-  the 2.12 docs). Older `+xpu` builds do not expose it, so VoiceStudio keeps the
+  the 2.12 docs). Older `+xpu` builds do not expose it, so smartoai.voicestudio keeps the
   dedicated-GPU memory path there; upgrade PyTorch to get the unified-memory
   handling.
-- The Arc driver cannot report free GPU memory. VoiceStudio estimates it as total
+- The Arc driver cannot report free GPU memory. smartoai.voicestudio estimates it as total
   memory minus what PyTorch has reserved, so model loads no longer fail with
   "doesn't support querying the available free memory".
 - An out-of-memory error (`UR_RESULT_ERROR_OUT_OF_DEVICE_MEMORY` or
@@ -219,7 +219,7 @@ Prerequisites:
 
 ```powershell
 git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+cd smartoai.voicestudio
 node electron/scripts/node-version.mjs
 ```
 
@@ -241,7 +241,7 @@ configuration.
 ## HF_TOKEN persistence
 
 The **recommended path** is the in-app **Settings → Credentials** panel: it
-writes the token to VoiceStudio's encrypted SQLite store *and* to the canonical
+writes the token to smartoai.voicestudio's encrypted SQLite store *and* to the canonical
 `huggingface_hub` location, so every subprocess the app spawns picks it up.
 
 If you prefer setting an environment variable directly (power-user / CLI runs
@@ -273,7 +273,7 @@ synthesise call. On machines with <16 GB VRAM, that compile step can OOM
 `OutOfMemoryError: CUDA out of memory` or `RuntimeError: Triton compilation
 failed`.
 
-For the built-in remedy, open **Settings → Performance** and turn on **Disable torch.compile**. In-process generation then follows the eager path, while every engine child launched by VoiceStudio receives `TORCH_COMPILE_DISABLE=1`. The tradeoff is a modest loss of maximum throughput.
+For the built-in remedy, open **Settings → Performance** and turn on **Disable torch.compile**. In-process generation then follows the eager path, while every engine child launched by smartoai.voicestudio receives `TORCH_COMPILE_DISABLE=1`. The tradeoff is a modest loss of maximum throughput.
 
 **From the CLI / from source:** set the env var manually before launching:
 

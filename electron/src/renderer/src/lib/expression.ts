@@ -20,11 +20,11 @@ export function expressionCaps(engine: EngineBackend | null | undefined): Expres
 /**
  * "CosyVoice 3 (9 langs, …)" → "CosyVoice 3", for sentences that name the engine.
  * The bundled engine is listed under the app's own name; "isn't available with
- * VoiceStudio" reads as the whole app lacking it, so name its model instead.
+ * smartoai.voicestudio" reads as the whole app lacking it, so name its model instead.
  */
 export function engineShortName(engine: EngineBackend | null | undefined): string {
   const name = engine?.display_name ?? engine?.id ?? '';
   const [, short = name, details = ''] = /^(.*?)\s*\((.*)\)\s*$/.exec(name) ?? [];
-  if (short === 'VoiceStudio') return details.split(',')[0].split('/').pop()?.trim() || short;
+  if (short === 'smartoai.voicestudio') return details.split(',')[0].split('/').pop()?.trim() || short;
   return short || name;
 }

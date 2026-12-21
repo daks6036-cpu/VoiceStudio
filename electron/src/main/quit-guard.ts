@@ -17,10 +17,10 @@ export interface QuitGuardLabels {
 }
 
 export const DEFAULT_QUIT_GUARD_LABELS: QuitGuardLabels = {
-  title: 'VoiceStudio',
-  message: 'VoiceStudio is still working.',
+  title: 'smartoai.voicestudio',
+  message: 'smartoai.voicestudio is still working.',
   detail:
-    'Quitting now stops the running tasks. When you open VoiceStudio again, unfinished batches continue and interrupted renders can be resumed.',
+    'Quitting now stops the running tasks. When you open smartoai.voicestudio again, unfinished batches continue and interrupted renders can be resumed.',
   quit: 'Quit anyway',
   keep: 'Keep working',
 };

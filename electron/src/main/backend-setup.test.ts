@@ -400,7 +400,7 @@ it('attaches to a healthy replacement instead of reporting its exited child as c
   expect(supervisor.status.stage).toBe('ready');
   expect(supervisor.status.managed).toBe(false);
   expect(supervisor.status.exitCode).toBeUndefined();
-  expect(supervisor.status.logTail).toContain('Attached to the replacement VoiceStudio backend.');
+  expect(supervisor.status.logTail).toContain('Attached to the replacement smartoai.voicestudio backend.');
   await supervisor.shutdown();
   vi.useRealTimers();
 });
@@ -936,7 +936,7 @@ it.each([true, false])(
   'preserves a selected unowned runtime (project exists: %s)',
   async (projectExists) => {
     const { resolve, join } = await import('node:path');
-    const selected = resolve('/selected/VoiceStudio');
+    const selected = resolve('/selected/smartoai.voicestudio');
     mocks.runtimeConfig = { root: selected, owned: false };
     mocks.existingProject = projectExists;
     mocks.existingRoot = true;
@@ -971,7 +971,7 @@ it.each(['.DS_Store', 'desktop.ini'])(
   'preserves a selected runtime containing a metadata-named directory (%s)',
   async (name) => {
     const { resolve, join } = await import('node:path');
-    const selected = resolve('/selected/VoiceStudio');
+    const selected = resolve('/selected/smartoai.voicestudio');
     mocks.runtimeConfig = { root: selected, owned: false };
     mocks.existingProject = false;
     mocks.rootEntries = [name];
@@ -1006,7 +1006,7 @@ it.each(['.DS_Store', 'desktop.ini'])(
 
 async function pickLocationAndSetUp(entries: string[]) {
   const { resolve } = await import('node:path');
-  const selected = resolve('/selected/VoiceStudio');
+  const selected = resolve('/selected/smartoai.voicestudio');
   mocks.existingRoot = true;
   mocks.rootEntries = entries;
   mocks.rootEntryIsFile = false;
@@ -1071,7 +1071,7 @@ it('still cleans up the folders setup created in a chosen location', async () =>
 
 it('installs into a newly selected custom destination that does not yet exist', async () => {
   const { resolve, join } = await import('node:path');
-  const selected = resolve('/selected/VoiceStudio');
+  const selected = resolve('/selected/smartoai.voicestudio');
   mocks.runtimeConfig = { root: selected, owned: false };
   mocks.install.mockRejectedValue(new Error('offline'));
   vi.stubGlobal(
@@ -1096,7 +1096,7 @@ it.each([[[] as string[]], [['.DS_Store', 'desktop.ini']]])(
     // The folder picker lets users create the destination ("New Folder"), so an
     // empty selected root is new, not another installation to preserve.
     const { resolve, join } = await import('node:path');
-    const selected = resolve('/selected/VoiceStudio');
+    const selected = resolve('/selected/smartoai.voicestudio');
     mocks.runtimeConfig = { root: selected, owned: false };
     mocks.existingRoot = true;
     mocks.rootEntries = entries;
@@ -1120,7 +1120,7 @@ it.each([[[] as string[]], [['.DS_Store', 'desktop.ini']]])(
 
 it('reuses a healthy default runtime after explicit setup leaves an unowned environment', async () => {
   const { resolve, join } = await import('node:path');
-  mocks.runtimeConfig = { root: resolve('/selected/VoiceStudio'), owned: false };
+  mocks.runtimeConfig = { root: resolve('/selected/smartoai.voicestudio'), owned: false };
   mocks.existingRoot = true;
   mocks.ready.mockResolvedValue(true);
   mocks.dependencies.mockImplementation(async (project?: string) => !project?.includes('selected'));
@@ -1236,19 +1236,19 @@ function stubResourcesPath(path: string): void {
 
 it('serves LAN devices the web UI packaged with this app version', () => {
   vi.stubEnv('OMNIVOICE_FRONTEND_DIST', '');
-  stubResourcesPath(join('/opt', 'VoiceStudio', 'resources'));
+  stubResourcesPath(join('/opt', 'smartoai.voicestudio', 'resources'));
 
   const { env } = managedBackendSpawnOptions(3900);
 
   expect(env.OMNIVOICE_FRONTEND_DIST).toBe(
-    join('/opt', 'VoiceStudio', 'resources', 'frontend', 'dist'),
+    join('/opt', 'smartoai.voicestudio', 'resources', 'frontend', 'dist'),
   );
   expect(bundledWebUiPath()).toBe(env.OMNIVOICE_FRONTEND_DIST);
 });
 
 it('keeps a web UI directory the user pinned themselves', () => {
   vi.stubEnv('OMNIVOICE_FRONTEND_DIST', '/custom/web');
-  stubResourcesPath(join('/opt', 'VoiceStudio', 'resources'));
+  stubResourcesPath(join('/opt', 'smartoai.voicestudio', 'resources'));
 
   expect(managedBackendSpawnOptions(3900).env.OMNIVOICE_FRONTEND_DIST).toBe('/custom/web');
 });
@@ -1256,17 +1256,17 @@ it('keeps a web UI directory the user pinned themselves', () => {
 it('points the GGUF engine at the runtime packaged with this app version', () => {
   // #4051: the backend runs from a staged copy of backend/ that has no bin/.
   vi.stubEnv('OMNIVOICE_GGUF_BIN_DIR', '');
-  stubResourcesPath(join('/opt', 'VoiceStudio', 'resources'));
+  stubResourcesPath(join('/opt', 'smartoai.voicestudio', 'resources'));
 
   const { env } = managedBackendSpawnOptions(3900);
 
-  expect(env.OMNIVOICE_GGUF_BIN_DIR).toBe(join('/opt', 'VoiceStudio', 'resources', 'bin'));
+  expect(env.OMNIVOICE_GGUF_BIN_DIR).toBe(join('/opt', 'smartoai.voicestudio', 'resources', 'bin'));
   expect(bundledGgufBinPath()).toBe(env.OMNIVOICE_GGUF_BIN_DIR);
 });
 
 it('keeps a GGUF runtime directory the user pinned themselves', () => {
   vi.stubEnv('OMNIVOICE_GGUF_BIN_DIR', '/custom/bin');
-  stubResourcesPath(join('/opt', 'VoiceStudio', 'resources'));
+  stubResourcesPath(join('/opt', 'smartoai.voicestudio', 'resources'));
 
   expect(managedBackendSpawnOptions(3900).env.OMNIVOICE_GGUF_BIN_DIR).toBe('/custom/bin');
 });

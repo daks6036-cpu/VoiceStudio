@@ -1,6 +1,6 @@
 # Code signing policy
 
-VoiceStudio is free and open source software, licensed under the
+smartoai.voicestudio is free and open source software, licensed under the
 [AGPL-3.0](../LICENSE). Windows installers are signed through the SignPath
 Foundation's free programme for open source projects once it is enabled for
 this repository.
@@ -16,17 +16,17 @@ and Windows SmartScreen shows a warning.
 
 | | |
 |---|---|
-| Project | VoiceStudio |
+| Project | smartoai.voicestudio |
 | Repository | <https://github.com/debpalash/VoiceStudio> |
 | Licence | AGPL-3.0 (see [LICENSE](../LICENSE)) |
-| Product name in signed files | VoiceStudio |
+| Product name in signed files | smartoai.voicestudio |
 | Downloads | <https://github.com/debpalash/VoiceStudio/releases/latest> |
 | Description | Local voice cloning, voice design, video dubbing and dictation. Runs on the user's own machine. |
 
 ## What is signed
 
-Signed: the Windows installers (`VoiceStudio-<version>-win-x64.exe` and
-`VoiceStudio-<version>-win-arm64.exe`) produced by the release workflow
+Signed: the Windows installers (`smartoai.voicestudio-<version>-win-x64.exe` and
+`smartoai.voicestudio-<version>-win-arm64.exe`) produced by the release workflow
 [`electron-release.yml`](../.github/workflows/electron-release.yml) from a tagged
 commit of this repository. Only artifacts built by that workflow from the
 repository source are submitted; nothing is signed from a developer machine.
@@ -35,7 +35,7 @@ Not signed by this programme:
 
 - Third-party binaries that are not built from this repository: the Python
   interpreter and Python packages (PyTorch, NumPy, ONNX Runtime and others) that
-  VoiceStudio downloads at first-run setup, ffmpeg, and model weights. Their
+  smartoai.voicestudio downloads at first-run setup, ffmpeg, and model weights. Their
   publishers sign them, or do not. Windows Smart App Control can still block
   unsigned third-party files; see
   [troubleshooting](install/troubleshooting.md).
@@ -61,7 +61,7 @@ exact version tags (`vX.Y.Z` or `vX.Y.Z-beta.N`) in this repository.
 
 ## Privacy policy
 
-VoiceStudio runs on your computer. Nothing leaves the machine without your
+smartoai.voicestudio runs on your computer. Nothing leaves the machine without your
 explicit yes, and the app stays fully usable with everything declined. The
 signed installer adds no network behaviour. The optional network calls the
 program makes, all started or consented to by the user, are listed in the
@@ -115,14 +115,14 @@ signs nothing and behaves as before (`allow_unsigned` rules unchanged).
    ```xml
    <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
      <zip-file>
-       <pe-file path="VoiceStudio-*.exe">
+       <pe-file path="smartoai.voicestudio-*.exe">
          <authenticode-sign/>
        </pe-file>
      </zip-file>
    </artifact-configuration>
    ```
 
-   Enforce the metadata rule: product name `VoiceStudio`, and one product
+   Enforce the metadata rule: product name `smartoai.voicestudio`, and one product
    version for all signed files within a build. Set the policy origin to the GitHub trusted build system and
    restrict it to this repository's release workflow.
 3. In GitHub, Settings, Secrets and variables, Actions:

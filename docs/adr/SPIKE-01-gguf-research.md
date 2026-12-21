@@ -24,16 +24,16 @@ correction does not claim those controls are already implemented.
 
 
 **Researched:** 2026-05-18
-**Domain:** TTS engine integration — quantized GGUF runtime + singing-voice variant, both descending from the same `k2-fsa/OmniVoice` lineage already shipping as VoiceStudio's default cloning engine
+**Domain:** TTS engine integration — quantized GGUF runtime + singing-voice variant, both descending from the same `k2-fsa/OmniVoice` lineage already shipping as smartoai.voicestudio's default cloning engine
 **Confidence:** HIGH for model identity and runtime requirements. Original licence and commercial GO/NO-GO conclusions are superseded by the correction above. MEDIUM for performance/latency numbers (no public benchmarks). MEDIUM for the heuristic singing/spoken segmentation strategy (SING-03 — feasible from existing toolkit but unbenchmarked).
 
 ---
 
 ## Summary
 
-Both spike URLs are **real, live, and the intended artifacts**. The "VoiceStudio" name is not overloaded in the wild — both `Serveurperso/OmniVoice-GGUF` and `ModelsLab/omnivoice-singing` are direct descendants of `k2-fsa/OmniVoice` (the same upstream model VoiceStudio already ships as its default cloning engine). Their shared lineage does not establish commercial permission; see the licence correction above. Both use the **same Higgs Audio v2 codec at 24 kHz mono**, the same Qwen3-0.6B language model backbone, and the same overall architecture — they differ only in (a) quantization + runtime (GGUF/`omnivoice.cpp`) and (b) finetune dataset + emotion/singing control tags (ModelsLab).
+Both spike URLs are **real, live, and the intended artifacts**. The "smartoai.voicestudio" name is not overloaded in the wild — both `Serveurperso/OmniVoice-GGUF` and `ModelsLab/omnivoice-singing` are direct descendants of `k2-fsa/OmniVoice` (the same upstream model smartoai.voicestudio already ships as its default cloning engine). Their shared lineage does not establish commercial permission; see the licence correction above. Both use the **same Higgs Audio v2 codec at 24 kHz mono**, the same Qwen3-0.6B language model backbone, and the same overall architecture — they differ only in (a) quantization + runtime (GGUF/`omnivoice.cpp`) and (b) finetune dataset + emotion/singing control tags (ModelsLab).
 
-**The framing changes once that's confirmed.** SPIKE-01 is not "adopt a new engine" — it is "ship a quantized runtime variant of the engine already inside VoiceStudio, selectable by hardware probe." SPIKE-02 is not "adopt a new engine architecture" — it is "ship a domain-adapted finetune of the same VoiceStudio model with singing-mode tags, callable through the existing `VoiceStudioBackend` API surface with a different `from_pretrained` ID."
+**The framing changes once that's confirmed.** SPIKE-01 is not "adopt a new engine" — it is "ship a quantized runtime variant of the engine already inside smartoai.voicestudio, selectable by hardware probe." SPIKE-02 is not "adopt a new engine architecture" — it is "ship a domain-adapted finetune of the same smartoai.voicestudio model with singing-mode tags, callable through the existing `VoiceStudioBackend` API surface with a different `from_pretrained` ID."
 
 **Primary recommendations:**
 
@@ -48,7 +48,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "VoiceStudio
 
 | Capability | Primary Tier | Secondary Tier | Rationale |
 |------------|-------------|----------------|-----------|
-| GGUF model inference | API/Backend (subprocess) | OS/native binary (`omnivoice-tts`) | Subprocess wrapper around C++ CLI; no Python-level inference work inside VoiceStudio's main process |
+| GGUF model inference | API/Backend (subprocess) | OS/native binary (`omnivoice-tts`) | Subprocess wrapper around C++ CLI; no Python-level inference work inside smartoai.voicestudio's main process |
 | Hardware probe + quant selection | API/Backend | Frontend (Settings UI surface) | `detect_capabilities()` extension lives in `backend/services/`; UI just renders the result |
 | Quant override UI | Frontend | API/Backend (persistence) | User-facing one-click switch; backend stores choice in SQLite settings |
 | Singing model inference | API/Backend (in-process via `omnivoice` pip lib) | — | Drop-in alternative `from_pretrained` ID on existing `VoiceStudioBackend`; no new tier |
@@ -64,7 +64,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "VoiceStudio
 
 | Library / artifact | Version | Purpose | Why Standard |
 |-----------|---------|---------|--------------|
-| `omnivoice.cpp` (binary built from source) | head of `master` at integration time, pinned by commit SHA | GGUF inference runtime — C++17/GGML port of VoiceStudio | The **only** runtime that loads `Serveurperso/OmniVoice-GGUF` quants. No llama.cpp compatibility despite GGUF format (custom arch). MIT-licensed, by the same author who published the quants. |
+| `omnivoice.cpp` (binary built from source) | head of `master` at integration time, pinned by commit SHA | GGUF inference runtime — C++17/GGML port of smartoai.voicestudio | The **only** runtime that loads `Serveurperso/OmniVoice-GGUF` quants. No llama.cpp compatibility despite GGUF format (custom arch). MIT-licensed, by the same author who published the quants. |
 | `Serveurperso/OmniVoice-GGUF` model files | pinned by commit SHA in `quant_map.json` | Pre-quantized weights | 4 quants × 2 files (base + tokenizer): Q4_K_M (~659 MB VRAM), Q8_0 (~945 MB, **recommended default**), BF16 (~1.6 GB), F32 (~3.2 GB) |
 | `huggingface_hub` (already pinned) | ≥1.12.x | Quant file download | Reuses existing HF token + cache infrastructure (per Phase 1 token resolver) |
 | `SubprocessBackend` (from Phase 2) | n/a | Engine isolation primitive | Wraps `omnivoice-tts` CLI as a managed subprocess with per-engine venv (the venv here only contains `huggingface_hub` for download — the inference binary is native) |
@@ -73,7 +73,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "VoiceStudio
 
 | Library / artifact | Version | Purpose | Why Standard |
 |-----------|---------|---------|--------------|
-| `omnivoice` (PyPI, already a dep) | 0.1.5 (verified 2026-04-28) | VoiceStudio inference library — same one VoiceStudio already uses for `k2-fsa/OmniVoice` | Identical API surface; just a different `from_pretrained` ID. **No new dep.** |
+| `omnivoice` (PyPI, already a dep) | 0.1.5 (verified 2026-04-28) | smartoai.voicestudio inference library — same one smartoai.voicestudio already uses for `k2-fsa/OmniVoice` | Identical API surface; just a different `from_pretrained` ID. **No new dep.** |
 | `ModelsLab/omnivoice-singing` model | pinned by commit SHA | Singing-finetuned weights | Reuses HF token + cache, ~same size as base model |
 | Existing `VoiceStudioBackend` in `tts_backend.py` | n/a | Engine adapter | New subclass `VoiceStudioSingingBackend(VoiceStudioBackend)` overriding `from_pretrained` ID + `display_name` + emitting `[singing]` control tag in `generate()`. Same `SubprocessBackend` host pattern Phase 2 ships. |
 | Demucs (already pinned) | already pinned | Vocal-stem isolation | Already used in dubbing pipeline; no new dep. Routes vocal stem → singing engine, instrumental stem preserved untouched. |
@@ -84,7 +84,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "VoiceStudio
 | Instead of | Could Use | Tradeoff |
 |------------|-----------|----------|
 | `omnivoice.cpp` for GGUF inference | llama.cpp directly | **Rejected.** Quants use `omnivoice-lm` architecture, not standard llama. Won't load in vanilla llama.cpp; would require maintaining a fork. |
-| `omnivoice.cpp` for GGUF inference | ONNX export + onnxruntime | **Rejected.** No published ONNX path for VoiceStudio's diffusion-LM hybrid; would require us to do the conversion work upstream. Out of scope for v0.3.x. |
+| `omnivoice.cpp` for GGUF inference | ONNX export + onnxruntime | **Rejected.** No published ONNX path for smartoai.voicestudio's diffusion-LM hybrid; would require us to do the conversion work upstream. Out of scope for v0.3.x. |
 | New `SingingBackend` class | Reuse `VoiceStudioBackend` with different model ID + control tag | **Recommended.** Same library, same architecture, same codec — code duplication would be 95% verbatim. A subclass overriding 3 attributes is the lower-risk shape. |
 | Model-based singing-vs-speech classifier | Pitch-stability + energy heuristic per Demucs vocal stem | **Recommended for v0.3.** REQUIREMENTS.md already defers model classifier to v2. Heuristic is sufficient because users can override per segment in the dubbing UI. |
 | Bundle `omnivoice-tts` binary in installer | Build at install time via `bootstrap.rs` extension | **Bundle** for v0.3.x. Building from source at install adds a C++ toolchain dep we don't otherwise need. Per-platform binaries (3-4 MB compressed) ship alongside the installer; mirror-cascade work from Phase 3 already gives us a graceful fallback path for restricted networks. |
@@ -106,7 +106,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "VoiceStudio
 ```bash
 # Confirmed live on PyPI (verified 2026-05-18 via WebFetch):
 #   omnivoice 0.1.5 — released 2026-04-28, Apache-2.0
-# Already a transitive/direct dependency of VoiceStudio (per tts_backend.py:VoiceStudioBackend)
+# Already a transitive/direct dependency of smartoai.voicestudio (per tts_backend.py:VoiceStudioBackend)
 
 # Confirmed live on HuggingFace (verified 2026-05-18 via WebFetch):
 #   Serveurperso/OmniVoice-GGUF — 10,603 downloads last month, 4 quant variants
@@ -219,7 +219,7 @@ User opens app / first run           │  Settings → Engines → Default      
 VoiceStudioSingingBackend (NEW class, ≤ 30 lines):
   class VoiceStudioSingingBackend(VoiceStudioBackend):
       id            = "omnivoice-singing"
-      display_name  = "VoiceStudio (singing)"
+      display_name  = "smartoai.voicestudio (singing)"
       model_id      = "ModelsLab/omnivoice-singing"
       def generate(self, text, **kw):
           text_with_tag = f"[singing] {text}" if not text.startswith("[") else text
@@ -285,7 +285,7 @@ def select_default_engine() -> str:
         VoiceStudioGGUFBackend.probe_load(quant=quant, timeout=5.0)
         return "omnivoice-gguf"
     except (RuntimeError, FileNotFoundError, subprocess.TimeoutExpired) as e:
-        logger.warning("GGUF probe failed; falling back to in-process VoiceStudio: %s", e)
+        logger.warning("GGUF probe failed; falling back to in-process smartoai.voicestudio: %s", e)
         return "omnivoice"
 ```
 
@@ -300,11 +300,11 @@ def select_default_engine() -> str:
 
 class VoiceStudioGGUFBackend(TTSBackend):
     id = "omnivoice-gguf"
-    display_name = "VoiceStudio (GGUF)"
+    display_name = "smartoai.voicestudio (GGUF)"
 
     @property
     def sample_rate(self) -> int:
-        return 24_000  # Higgs Audio v2, same as base VoiceStudio
+        return 24_000  # Higgs Audio v2, same as base smartoai.voicestudio
 
     def generate(self, text, *, ref_audio=None, ref_text=None, language="en", **kw):
         out_path = self._tmp_wav_path()
@@ -386,7 +386,7 @@ class VoiceStudioGGUFBackend(TTSBackend):
 
 ### Pitfall 3: `omnivoice-tts` binary is unsigned, gets quarantined on macOS Sequoia
 
-**What goes wrong:** User downloads VoiceStudio installer, app launches but every GGUF generation fails with "cannot verify developer."
+**What goes wrong:** User downloads smartoai.voicestudio installer, app launches but every GGUF generation fails with "cannot verify developer."
 **Why it happens:** Same Gatekeeper path as #54 (the `.app` quarantine); the bundled binary inside is *also* unsigned and *also* quarantined.
 **How to avoid:** Treat the `bin/omnivoice-tts-darwin-*` binaries as part of the same `xattr -cr` workaround surface as #54. Extend the macOS quarantine-detection probe in `docs/install/macos.md` and the error UI from Phase 1 to also clear the binary's xattr on first launch (or instruct the user to). Track real signing under REL-05's tracking-issue plan.
 **Warning signs:** macOS users report "GGUF works on Linux, breaks on Mac with no error message" — that's Gatekeeper silently killing the spawn.
@@ -503,7 +503,7 @@ def _bucket(vram_mb: int) -> ComputeClass:
 ```python
 # Source: synthesized from REQUIREMENTS.md SING-03 ("pitch-stability + energy heuristic")
 # Confidence: MEDIUM — heuristic is feasible from existing toolkit (librosa-style pitch + RMS),
-#             but no published benchmark for this exact heuristic on VoiceStudio's dubbing corpus.
+#             but no published benchmark for this exact heuristic on smartoai.voicestudio's dubbing corpus.
 #             User override per segment is the safety net.
 
 from dataclasses import dataclass
@@ -544,12 +544,12 @@ def detect_singing_segments(
 # In tts_backend.py (additive):
 class VoiceStudioGGUFBackend(TTSBackend):
     id = "omnivoice-gguf"
-    display_name = "VoiceStudio (GGUF, hardware-adaptive)"
+    display_name = "smartoai.voicestudio (GGUF, hardware-adaptive)"
     # … see Pattern 2 above
 
 class VoiceStudioSingingBackend(VoiceStudioBackend):
     id = "omnivoice-singing"
-    display_name = "VoiceStudio (singing)"
+    display_name = "smartoai.voicestudio (singing)"
     # See Architecture Diagram inset
 
 _REGISTRY.update({
@@ -565,8 +565,8 @@ _REGISTRY.update({
 | Old approach | Current approach (2026) | When changed | Impact |
 |--------------|--------------------------|--------------|--------|
 | Single in-process model per app | Subprocess per engine with HF-cache sharing | Phase 2 of this milestone (forces the issue) | Phase 4 inherits this baseline cleanly; both new engines fit the pattern |
-| GGUF + llama.cpp universal runtime | Model-architecture-specific GGUF runtimes (`omnivoice.cpp`, `whisper.cpp`, etc.) | 2025-2026 — as TTS/audio models adopted GGUF format with custom architectures | Can't reuse llama.cpp ecosystem for VoiceStudio quants; need the dedicated runtime. Locks us to `omnivoice.cpp` for as long as the quant format stays current. |
-| `transformers` `text-to-speech` pipeline as common surface | Model-specific Python packages (`omnivoice`, `supertonic`, etc.) when models exceed the pipeline contract | Ongoing | omnivoice-singing model card *mentions* a `pipeline("text-to-speech", model="ModelsLab/omnivoice-singing")` path, but the existing VoiceStudio library is what we already ship — keep using it. |
+| GGUF + llama.cpp universal runtime | Model-architecture-specific GGUF runtimes (`omnivoice.cpp`, `whisper.cpp`, etc.) | 2025-2026 — as TTS/audio models adopted GGUF format with custom architectures | Can't reuse llama.cpp ecosystem for smartoai.voicestudio quants; need the dedicated runtime. Locks us to `omnivoice.cpp` for as long as the quant format stays current. |
+| `transformers` `text-to-speech` pipeline as common surface | Model-specific Python packages (`omnivoice`, `supertonic`, etc.) when models exceed the pipeline contract | Ongoing | omnivoice-singing model card *mentions* a `pipeline("text-to-speech", model="ModelsLab/omnivoice-singing")` path, but the existing smartoai.voicestudio library is what we already ship — keep using it. |
 
 **Deprecated/outdated:**
 - Hand-rolling singing-vs-speech via spectral envelope alone (high false positives on sustained-vowel speech). Pair pitch-stability with energy, gate-and-override.
@@ -733,7 +733,7 @@ This establishes technical feasibility only. Free-app acceptance also requires t
 
 **Rationale:**
 - Historical model/runtime/lineage review dated 2026-05-18; commercial clearance superseded above.
-- ✓ Same underlying model as VoiceStudio's existing default — this is *quantization of what we already ship*, not a new engine architecture. Worst case it just doesn't beat the in-process Python path on a given hardware class, and we keep that path as the fallback.
+- ✓ Same underlying model as smartoai.voicestudio's existing default — this is *quantization of what we already ship*, not a new engine architecture. Worst case it just doesn't beat the in-process Python path on a given hardware class, and we keep that path as the fallback.
 - Commercial model clearance withdrawn; runtime and weight terms require separate records.
 - ✓ Cross-platform via CUDA / Vulkan / Metal / CPU per `omnivoice.cpp` build matrix [with **Assumption A1** caveat — Metal build script not in published README, must validate Wave 1].
 - ✓ Hardware adaptation is a natural fit for the user-stated value of "first-run that actually works" on a wide range of hardware — Q4_K_M ~659 MB VRAM gets the engine running on 4 GB GPUs that today fall back to CPU on the in-process Python path.
@@ -750,7 +750,7 @@ This establishes technical feasibility only. Free-app acceptance also requires t
 - Historical model/runtime review dated 2026-05-18; commercial clearance superseded above.
 - ✓ Same `omnivoice` PyPI library, same architecture, same codec — load-bearing finding: this is *not* a new engine, it's a new model ID consumed by the engine class we already have. `VoiceStudioSingingBackend` is a ≤30-line subclass.
 - The former training-versus-use licence conclusion is withdrawn. The singing model requires upstream clarification before commercial approval.
-- ✓ Hardware: same footprint as existing VoiceStudio; runs on existing-engine-compatible hardware.
+- ✓ Hardware: same footprint as existing smartoai.voicestudio; runs on existing-engine-compatible hardware.
 
 **Scope reductions captured by this research:**
 - SING-01: stays as written — the new backend class is small but real.
@@ -785,7 +785,7 @@ Two files, written by the planner after Phase 4 PLAN.md is locked, using this re
 
 ## Context
 
-VoiceStudio v0.2.7 ships `k2-fsa/OmniVoice` (separate code/weight terms; 0.6B Qwen3 backbone, Higgs Audio v2 codec) as its default voice-cloning engine via `backend/services/tts_backend.py:VoiceStudioBackend`. The Python in-process path requires PyTorch + CUDA / MPS / CPU.
+smartoai.voicestudio v0.2.7 ships `k2-fsa/OmniVoice` (separate code/weight terms; 0.6B Qwen3 backbone, Higgs Audio v2 codec) as its default voice-cloning engine via `backend/services/tts_backend.py:VoiceStudioBackend`. The Python in-process path requires PyTorch + CUDA / MPS / CPU.
 
 `Serveurperso/OmniVoice-GGUF` publishes 4 quantizations of the same model (Q4_K_M / Q8_0 / BF16 / F32) consumable through the MIT-licensed `omnivoice.cpp` runtime (a custom GGML-based C++ inference binary). This decision is whether to integrate the GGUF engine as a hardware-adaptive default with overridable fallback.
 
@@ -832,7 +832,7 @@ VoiceStudio v0.2.7 ships `k2-fsa/OmniVoice` (separate code/weight terms; 0.6B Qw
 
 `ModelsLab/omnivoice-singing` is a finetune of `k2-fsa/OmniVoice` (commercial rights unresolved; same Qwen3-0.6B backbone, same Higgs Audio v2 codec, same `omnivoice` PyPI library) trained on additional singing + emotion-tagged data. Activated by a `[singing]` text control tag at generation time.
 
-VoiceStudio's dubbing pipeline currently routes vocal stems (via Demucs) through the default TTS engine, which produces speech output even on sung source material. This decision is whether to integrate the singing finetune as a routed alternative for sung segments.
+smartoai.voicestudio's dubbing pipeline currently routes vocal stems (via Demucs) through the default TTS engine, which produces speech output even on sung source material. This decision is whether to integrate the singing finetune as a routed alternative for sung segments.
 
 ## Decision
 
@@ -905,7 +905,7 @@ This is a planner-gate, not a research-blocker. Research completes here; PLAN.md
 
 ### Tertiary (LOW confidence — flagged for Wave 1 validation)
 - Quant quality thresholds in `quant_map.json` defaults — no public benchmark; thresholds informed by general GGUF quant quality knowledge and require Wave 1 head-to-head testing
-- SING-03 heuristic accuracy — feasible from existing toolkit but unbenchmarked on VoiceStudio's specific dubbing corpus
+- SING-03 heuristic accuracy — feasible from existing toolkit but unbenchmarked on smartoai.voicestudio's specific dubbing corpus
 
 ---
 

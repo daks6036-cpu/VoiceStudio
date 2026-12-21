@@ -17,7 +17,7 @@
 - No `--no-sandbox`, and no weakening of context isolation or CSP in app code.
 - Every remote action is pinned to a commit SHA, copied from the existing `ci.yml` / `snap-store.yml` pins.
 - No new dependencies. If one becomes unavoidable, regenerate `bun.lock` and confirm `bun install --frozen-lockfile` passes.
-- No CJK text in tests. The profile path uses Latin non-ASCII: `VoiceStudio Tëst `.
+- No CJK text in tests. The profile path uses Latin non-ASCII: `smartoai.voicestudio Tëst `.
 - Launch env (from `native-watch-ui-smoke.mjs`): `ELECTRON_RENDERER_URL=''`, `OMNIVOICE_PORT=<fake>`, `VOICESTUDIO_SKIP_BACKEND=1`, `VOICESTUDIO_ALLOW_MULTIPLE_INSTANCES=1`, `VOICESTUDIO_DISABLE_UPDATER=1`, `VOICESTUDIO_ELECTRON_PROXY_PORT=<free port>`.
 - Allowed request targets: `app:`, `file:`, `data:`, `blob:`, `devtools:`, and http(s) to `127.0.0.1` / `localhost` / `[::1]` on any port. `STAR_COUNT_URL = 'https://api.github.com/repos/debpalash/VoiceStudio'` is answered by a stub and never reaches the network.
 - Commits use the configured git identity only. No agent trailers or "Generated with" lines (CLAUDE.md, checked by `commit-identity`).
@@ -84,7 +84,7 @@
 - Consumes: `startHealthBackend` (Task 1), `isAllowedRequest`, `STAR_COUNT_URL`, `STAR_COUNT_STUB` (Task 2).
 - Produces:
   - `electronExecutable(): string` (per-OS path under `electron/node_modules/electron/dist`, as in `native-media-picker-smoke.mjs`)
-  - `makeProfile(): string` (`mkdtempSync(join(tmpdir(), 'VoiceStudio Tëst '))`)
+  - `makeProfile(): string` (`mkdtempSync(join(tmpdir(), 'smartoai.voicestudio Tëst '))`)
   - `withApp(t: TestContext, opts: { profile?: string, fixtures?: object, seed?: boolean, backend?: 'up' | 'down' }, body: (s: Session) => Promise<void>): Promise<void>`
   - `Session = { app: ElectronApplication, page: Page, profile: string, backend: FakeBackend | null, relaunch(): Promise<Session> }`
   - `ARTIFACT_DIR = electron/test-results/<process.platform>`
@@ -98,7 +98,7 @@
   - Always: closes the app, closes the backend, and removes the profile unless the caller passed one.
 
 - [ ] **Step 1: Write failing tests** in `desktop-ui.test.mjs`:
-  - `launch: window, title and bridge match the real OS`. The title matches `/VoiceStudio/`. `typeof window.voicestudio.files.saveData === 'function'`. `window.voicestudio.app.platform === process.platform`.
+  - `launch: window, title and bridge match the real OS`. The title matches `/smartoai.voicestudio/`. `typeof window.voicestudio.files.saveData === 'function'`. `window.voicestudio.app.platform === process.platform`.
   - `reload keeps the bridge working`. After `page.reload()`, the same bridge assertions pass (guards are checked by `withApp`).
 - [ ] **Step 2: Build and run** `bun run --cwd electron build && xvfb-run -a bun run --cwd electron test:desktop-ui` (drop `xvfb-run` off Linux). Expected: FAIL (harness missing).
 - [ ] **Step 3: Implement** `desktop-harness.mjs` to the contract above.
@@ -110,7 +110,7 @@
 **Files:** Modify `electron/tests/desktop-ui.test.mjs`
 
 - [ ] **Step 1: Write tests:**
-  - `first run: setup gate completes to home` (`seed: false`). The setup gate shows the `heading` "VoiceStudio". Complete it with the controls `setup-gate-smoke.mjs:97-107` drives, adapted to `models_ready: true`. Assert `location.hash` is `#/` and that `voicestudio.setup.complete.v1 === '1'`.
+  - `first run: setup gate completes to home` (`seed: false`). The setup gate shows the `heading` "smartoai.voicestudio". Complete it with the controls `setup-gate-smoke.mjs:97-107` drives, adapted to `models_ready: true`. Assert `location.hash` is `#/` and that `voicestudio.setup.complete.v1 === '1'`.
   - `consent: declining analytics sends nothing`. Use `fixtures: { '/api/settings/analytics': { available: true, prompted: false, opted_in: false } }`. Assert the buttons "Yes, share anonymous stats" and "No thanks" are both visible. Click "No thanks". Assert the backend recorded a POST to `/api/settings/analytics` whose body has `opted_in: false`, and that the prompt is gone. `withApp`'s guard covers the "sends nothing" part.
   - `backend down: app shows retry, no crash` (`backend: 'down'`, meaning a free port with nothing listening). Wait for the retry button (en `backend.retry` text); no `pageerror`.
 - [ ] **Step 2: Run** `test:desktop-ui` and confirm the new tests fail for the right reason before adjusting the selectors. Then make them pass.

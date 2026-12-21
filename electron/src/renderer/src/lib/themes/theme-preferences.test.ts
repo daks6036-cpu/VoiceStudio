@@ -9,7 +9,7 @@ import {
 } from './theme-preferences';
 
 describe('theme preferences', () => {
-  it('defaults both appearances to VoiceStudio Classic on first launch', () => {
+  it('defaults both appearances to smartoai.voicestudio Classic on first launch', () => {
     expect(parseThemePreferences(null)).toEqual({
       mode: 'dark',
       light: 'heritage',

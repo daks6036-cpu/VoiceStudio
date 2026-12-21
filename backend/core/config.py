@@ -75,7 +75,7 @@ def _ensure_short_hf_cache_on_windows():
         selected = canonical if canonical_ok and (os.path.exists(canonical) or not os.path.exists(legacy)) else legacy
         if not canonical_ok:
             logging.getLogger(__name__).warning(
-                "The default Hugging Face token file is not readable; using the VoiceStudio cache token file"
+                "The default Hugging Face token file is not readable; using the smartoai.voicestudio cache token file"
             )
         os.environ.setdefault("HF_TOKEN_PATH", selected)
     os.environ["HF_HOME"] = short_cache

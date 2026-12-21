@@ -1,7 +1,7 @@
-# VoiceStudio — VoxCPM2 Engine
+# smartoai.voicestudio — VoxCPM2 Engine
 
 VoxCPM2 (OpenBMB) is the studio-quality option: native 48 kHz output,
-zero-shot voice cloning, and — uniquely among VoiceStudio's engines —
+zero-shot voice cloning, and — uniquely among smartoai.voicestudio's engines —
 **voice design**: creating a synthetic voice from a text description
 ("young female, warm tone, British accent") with no reference audio at all.
 
@@ -23,7 +23,7 @@ zero-shot voice cloning, and — uniquely among VoiceStudio's engines —
 
 ## Setup
 
-Install the package into VoiceStudio's Python environment:
+Install the package into smartoai.voicestudio's Python environment:
 
 ```bash
 pip install "voxcpm>=2.0.3"
@@ -48,7 +48,7 @@ now retried once with a fresh client. See
 
 ## Behaviour notes
 
-- **Voice design:** provide a description and no reference audio. VoiceStudio
+- **Voice design:** provide a description and no reference audio. smartoai.voicestudio
   passes it in the native `(description)text` format; there is no separate
   `voice_description` argument in VoxCPM 2.0.3.
 - **Cloning:** the reference clip is prepared before use (edge-silence trim
@@ -63,7 +63,7 @@ now retried once with a fresh client. See
   mode. A transcript without reference audio is ignored. These mappings follow
   the [VoxCPM 2.0.3 examples](https://github.com/OpenBMB/VoxCPM/blob/2.0.3/README.md#-voice-design)
   in both the managed sidecar and in-process adapter.
-- VoxCPM2 emits mastered, studio-grade audio, so VoiceStudio **skips its
+- VoxCPM2 emits mastered, studio-grade audio, so smartoai.voicestudio **skips its
   shared mastering chain** (which is tuned for 24 kHz engines) — only benign
   loudness normalization applies.
 - A trailing-silence guard trims long near-silent tails from generations,
@@ -78,13 +78,13 @@ now retried once with a fresh client. See
 
 ## One-click install
 
-Click **Install** in **Model Catalogue → VoxCPM2**. VoiceStudio
+Click **Install** in **Model Catalogue → VoxCPM2**. smartoai.voicestudio
 puts VoxCPM2 in its own Python environment under its data directory and runs
 it there, in a separate process. It installs the CUDA build of PyTorch on an
 NVIDIA GPU, a matching ROCm build on Linux ROCm hosts, the CPU build on other
 Windows and Linux machines, and the regular build on Apple Silicon.
 
-Nothing it installs touches VoiceStudio itself or any other engine, and
+Nothing it installs touches smartoai.voicestudio itself or any other engine, and
 **Delete** in the same row removes only that folder. An existing
 `pip install voxcpm` setup keeps working as it is. The button is not offered
 on Intel Macs, where no PyTorch build it needs exists. The model weights
@@ -104,7 +104,7 @@ uses the pinned VoxCPM2 revision.
 ## Troubleshooting
 
 - Engine shows unavailable: the `voxcpm` package isn't installed — run the
-  `pip install` above and restart VoiceStudio.
+  `pip install` above and restart smartoai.voicestudio.
 - Repeated first-download failures: check connectivity/HF access, then see
   [install/troubleshooting.md](../install/troubleshooting.md).
 

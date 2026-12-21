@@ -71,7 +71,7 @@ export function AccountDetails({
   onRetry?: () => void | Promise<void>;
   /** Ends the session; shown as Sign out beside the identity. */
   onSignOut?: () => void;
-  /** Saves a new display name to VoiceStudio Cloud; rejects when it was not saved. */
+  /** Saves a new display name to smartoai.voicestudio Cloud; rejects when it was not saved. */
   onRename?: (name: string) => Promise<void>;
 }) {
   const { t } = useTranslation();
@@ -164,7 +164,7 @@ export function AccountDetails({
     >
       <div className="flex flex-wrap items-center gap-4">
         {profileUrl ? (
-          // The photo is managed on the VoiceStudio profile page, so it syncs everywhere.
+          // The photo is managed on the smartoai.voicestudio profile page, so it syncs everywhere.
           <IconAction label={t('account.change_photo')}>
             <button
               type="button"

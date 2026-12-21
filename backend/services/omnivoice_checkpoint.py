@@ -14,7 +14,7 @@ _DEFAULT_OMNIVOICE_CHECKPOINT = "k2-fsa/OmniVoice"
 
 
 def resolve_omnivoice_checkpoint() -> str:
-    """Resolve the VoiceStudio TTS checkpoint from ``OMNIVOICE_MODEL``, self-healing
+    """Resolve the smartoai.voicestudio TTS checkpoint from ``OMNIVOICE_MODEL``, self-healing
     a misconfigured value.
 
     A valid checkpoint is either a HuggingFace repo id (``org/repo`` — contains a
@@ -68,7 +68,7 @@ def omnivoice_pin_kwargs(checkpoint: str) -> dict:
     directory or an unpinned custom repo gets none and loads as before. The
     fallback audio tokenizer repo is pinned independently.
 
-    The revision is the one this machine already installed (VoiceStudio's
+    The revision is the one this machine already installed (smartoai.voicestudio's
     marker, else the cache's recorded ``refs/main``), falling back to the
     curated pin only for a fresh install: an existing cache keeps loading the
     bytes the user has, offline and with no re-download (CLAUDE.md backward

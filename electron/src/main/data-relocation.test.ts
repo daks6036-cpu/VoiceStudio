@@ -31,10 +31,10 @@ afterEach(async () => {
 });
 
 async function fixture() {
-  const root = await mkdtemp(join(tmpdir(), 'VoiceStudio-relocation-test-'));
+  const root = await mkdtemp(join(tmpdir(), 'smartoai.voicestudio-relocation-test-'));
   created.push(root);
   const source = join(root, 'OmniVoice', 'data');
-  const target = join(root, 'new-home', 'VoiceStudio');
+  const target = join(root, 'new-home', 'smartoai.voicestudio');
   await mkdir(join(source, 'voices'), { recursive: true });
   await mkdir(dirname(target), { recursive: true });
   await writeFile(join(source, 'omnivoice.db'), 'database');
@@ -163,9 +163,9 @@ it('accepts a single-component destination directly under the volume root', asyn
   const { root, source } = await fixture();
   // Only one path component below the drive root: previously rejected by
   // safeDestination's '>= 2' requirement even though dirname(target) !== target.
-  const target = join(parse(root).root, 'VoiceStudio-relocation-single-test');
+  const target = join(parse(root).root, 'smartoai.voicestudio-relocation-single-test');
   const plan = await inspectDataRelocation(source, target);
-  expect(plan.target.endsWith('VoiceStudio-relocation-single-test')).toBe(true);
+  expect(plan.target.endsWith('smartoai.voicestudio-relocation-single-test')).toBe(true);
   expect(plan.file_count).toBe(2);
 });
 

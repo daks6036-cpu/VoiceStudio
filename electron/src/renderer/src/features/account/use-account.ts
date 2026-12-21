@@ -48,13 +48,13 @@ export function useAccount() {
         // The recovered live state cannot confirm that the choice was saved.
       }
     },
-    /** Reload profile, plan and photo from VoiceStudio Cloud (Refresh, or Retry after a failure). */
+    /** Reload profile, plan and photo from smartoai.voicestudio Cloud (Refresh, or Retry after a failure). */
     refresh: async () => {
       if (!account) return;
       const next = await account.refresh().catch(() => undefined);
       if (next) setState(next);
     },
-    /** Saves a new display name to VoiceStudio Cloud; throws when the server refuses it. */
+    /** Saves a new display name to smartoai.voicestudio Cloud; throws when the server refuses it. */
     updateProfile: async (patch: { display_name: string }) => {
       if (!account) return;
       setState(await account.updateProfile(patch));

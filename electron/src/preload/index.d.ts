@@ -441,7 +441,7 @@ export interface VoiceStudioBridge {
     setConsent(enabled: boolean): Promise<DiagnosticState>;
     capture(event: DiagnosticInput, expectedEpoch: string): Promise<void>;
   };
-  /** VoiceStudio Cloud account; never carries a token. */
+  /** smartoai.voicestudio Cloud account; never carries a token. */
   account: {
     get(): Promise<AccountPublicState>;
     /** Reload profile, plan and photo, then notify every open window. */

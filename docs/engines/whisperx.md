@@ -1,4 +1,4 @@
-# VoiceStudio — WhisperX Engine
+# smartoai.voicestudio — WhisperX Engine
 
 WhisperX is the default ASR engine on CUDA and plain-CPU hosts: faster-whisper
 (CTranslate2) transcription plus a **wav2vec2 forced-alignment** pass that
@@ -64,7 +64,7 @@ Two more fallback chains run at load time:
   own cuDNN 9 ([#1371](https://github.com/debpalash/VoiceStudio/issues/1371)).
 - **Kernel refuses executable stacks.** CTranslate2 4.4.0 and older ship
   libraries that request an executable stack, which some Linux kernels reject
-  at load time (whisperx pins one of these versions on Python 3.11). VoiceStudio
+  at load time (whisperx pins one of these versions on Python 3.11). smartoai.voicestudio
   clears that flag in the library file automatically the first time it probes
   the engine. If the file is read-only, the engine is reported unavailable
   along with the `patchelf --clear-execstack <library>` command to run once
@@ -74,7 +74,7 @@ Two more fallback chains run at load time:
   lightning_fabric). The engine is then reported unavailable with a repair
   hint — reinstall, or `uv sync --reinstall` on a source checkout
   ([#1185](https://github.com/debpalash/VoiceStudio/issues/1185)).
-- Audio is decoded through VoiceStudio's validated ffmpeg, not a bare `ffmpeg`
+- Audio is decoded through smartoai.voicestudio's validated ffmpeg, not a bare `ffmpeg`
   PATH lookup ([#479](https://github.com/debpalash/VoiceStudio/issues/479)).
 - Transcribes are time-bounded: each dub chunk by
   `OMNIVOICE_TRANSCRIBE_CHUNK_TIMEOUT_S` (default 120 s), whole files by

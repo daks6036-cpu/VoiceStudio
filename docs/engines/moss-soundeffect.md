@@ -1,4 +1,4 @@
-# VoiceStudio — MOSS-SoundEffect v2.0 (sound effects)
+# smartoai.voicestudio — MOSS-SoundEffect v2.0 (sound effects)
 
 MOSS-SoundEffect v2.0 (OpenMOSS) turns a text description into a sound effect:
 ambience, urban scenes, creatures, human actions, short music-like clips. It is
@@ -19,7 +19,7 @@ It is **not a speech engine**: it never appears in a voice or engine picker. It
 lives in **Tools → Sound effects**.
 
 > **Opt-in, never a default.** Nothing downloads until you click **Install** on
-> the Sound effects page. Everything else in VoiceStudio works without it.
+> the Sound effects page. Everything else in smartoai.voicestudio works without it.
 
 ## Platform support
 
@@ -32,7 +32,7 @@ lives in **Tools → Sound effects**.
 - Allow about 22 GB of free disk (the weights plus the engine's own Python
   environment) and a GPU with enough memory for an ~11 GB bf16 model.
 - The upstream pipeline compiles its network with `torch.compile` and Triton on
-  the first call (minutes, and unavailable on Windows). VoiceStudio turns that
+  the first call (minutes, and unavailable on Windows). smartoai.voicestudio turns that
   off by default (`TORCHDYNAMO_DISABLE=1` inside the engine's own process); set
   `OMNIVOICE_SFX_COMPILE=1` to keep it on Linux.
 
@@ -42,7 +42,7 @@ lives in **Tools → Sound effects**.
    and licence and an **Install** button.
 2. Describe the sound, pick a duration (1 to 30 seconds), click **Generate**.
 3. Play the result and **Save** it. Takes are also in History, carry the same
-   AI-generated audio mark as other VoiceStudio output when the watermark
+   AI-generated audio mark as other smartoai.voicestudio output when the watermark
    setting is on, and use the same GPU queue as speech generation.
 
 The engine installs into its own folder and Python 3.12 environment (upstream

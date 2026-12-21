@@ -62,7 +62,7 @@ def _write_lines(path: str, lines: list[str]) -> None:
     from core import durable_io
 
     # Write through a symlinked env file to its target: replacing the link itself
-    # would detach VoiceStudio from the file the user (or a dotfile manager) owns.
+    # would detach smartoai.voicestudio from the file the user (or a dotfile manager) owns.
     path = os.path.realpath(path) if os.path.islink(path) else path
     parent = os.path.dirname(path)
     if parent:  # bare filename (e.g. an OMNIVOICE_ENV_FILE override) has no parent

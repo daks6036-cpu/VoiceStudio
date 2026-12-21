@@ -185,8 +185,8 @@ explicitly separate from platform acceptance.
 [pr2607]: https://github.com/debpalash/VoiceStudio/pull/2607
 [cpu-selector]: https://github.com/debpalash/VoiceStudio/blob/441673e1ff5423e6713aef834ec0b1b62dc6c703/electron/scripts/torch-variant.mjs#L65-L88
 [cpu-launcher]: https://github.com/debpalash/VoiceStudio/blob/441673e1ff5423e6713aef834ec0b1b62dc6c703/scripts/setup-api.mjs#L18-L32
-[rocm-setup]: https://github.com/Pates2004/VoiceStudio/blob/265295e7e1b1687308314aefe27e219c5994e95f/scripts/setup.py#L163-L172
-[rocm-source]: https://github.com/Pates2004/VoiceStudio/blob/265295e7e1b1687308314aefe27e219c5994e95f/docs/install/windows-rocm-source.md
+[rocm-setup]: https://github.com/Pates2004/smartoai.voicestudio/blob/265295e7e1b1687308314aefe27e219c5994e95f/scripts/setup.py#L163-L172
+[rocm-source]: https://github.com/Pates2004/smartoai.voicestudio/blob/265295e7e1b1687308314aefe27e219c5994e95f/docs/install/windows-rocm-source.md
 [setup-status]: https://github.com/debpalash/VoiceStudio/blob/fb9a960c88744edc36daf2cf38d48df0971ee713/backend/api/routers/setup/wizard.py#L41-L58
 [is-cached]: https://github.com/debpalash/VoiceStudio/blob/fb9a960c88744edc36daf2cf38d48df0971ee713/backend/api/routers/setup/models.py#L497-L517
 [catalogue]: https://github.com/debpalash/VoiceStudio/blob/fb9a960c88744edc36daf2cf38d48df0971ee713/backend/api/routers/setup/models.py#L650-L670

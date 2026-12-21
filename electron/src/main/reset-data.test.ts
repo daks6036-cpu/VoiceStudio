@@ -23,7 +23,7 @@ afterEach(async () => {
 });
 
 async function fixture(): Promise<ResetRoots & { root: string }> {
-  const root = await mkdtemp(join(tmpdir(), 'VoiceStudio-reset-test-'));
+  const root = await mkdtemp(join(tmpdir(), 'smartoai.voicestudio-reset-test-'));
   created.push(root);
   const data = join(root, 'Application Support', 'OmniVoice', 'data');
   const models = join(root, '.cache', 'huggingface');
@@ -60,7 +60,7 @@ it('reports real reset scopes and marks a cache outside app data as shared', asy
   expect(scopes.find((scope) => scope.key === 'models')!.size_bytes).toBeGreaterThan(0);
 });
 
-it('removes only selected VoiceStudio targets and preserves unrelated siblings', async () => {
+it('removes only selected smartoai.voicestudio targets and preserves unrelated siblings', async () => {
   const roots = await fixture();
   const report = await purgeResetScopes(
     roots,
@@ -88,9 +88,9 @@ it('refuses filesystem roots, home directories and unsigned custom roots', async
 });
 
 it('does not infer ownership from a lookalike ancestor or a model-cache signature', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'VoiceStudio-lookalike-'));
+  const root = await mkdtemp(join(tmpdir(), 'smartoai.voicestudio-lookalike-'));
   created.push(root);
-  const personal = join(root, 'Application Support', 'VoiceStudio', 'personal', 'documents');
+  const personal = join(root, 'Application Support', 'smartoai.voicestudio', 'personal', 'documents');
   const cache = join(root, 'external-cache');
   await mkdir(join(cache, 'models--someone--model'), { recursive: true });
   await mkdir(personal, { recursive: true });
@@ -122,7 +122,7 @@ it('authorizes reset roots per scope and rejects a logs alias to a shared cache'
 });
 
 it('measures a linked root but never follows links found inside it', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'VoiceStudio-size-'));
+  const root = await mkdtemp(join(tmpdir(), 'smartoai.voicestudio-size-'));
   created.push(root);
   const data = join(root, 'Application Support', 'OmniVoice', 'data');
   const external = join(root, 'external');
@@ -141,16 +141,16 @@ it('measures a linked root but never follows links found inside it', async () =>
 });
 
 it('treats dot-prefixed names as children rather than parent traversal', () => {
-  const root = join(parse(process.cwd()).root, 'tmp', 'VoiceStudio');
+  const root = join(parse(process.cwd()).root, 'tmp', 'smartoai.voicestudio');
   expect(within(join(root, '..cache'), root)).toBe(true);
   expect(within(join(root, '..', 'cache'), root)).toBe(false);
 });
 
 it('treats a bare app-named folder as owned only under an app-data parent or with a signature', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'VoiceStudio-parent-test-'));
+  const root = await mkdtemp(join(tmpdir(), 'smartoai.voicestudio-parent-test-'));
   created.push(root);
-  const personal = join(root, 'Documents', 'VoiceStudio');
-  const installed = join(root, '.config', 'VoiceStudio');
+  const personal = join(root, 'Documents', 'smartoai.voicestudio');
+  const installed = join(root, '.config', 'smartoai.voicestudio');
   const strayShare = join(root, 'share', 'OmniVoice');
   const localShare = join(root, '.local', 'share', 'OmniVoice');
   for (const path of [personal, installed, strayShare, localShare])

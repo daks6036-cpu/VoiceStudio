@@ -1,7 +1,7 @@
 """The clone-upload reference auto-transcribe path must offload the resident
 TTS model before WhisperX cold-loads and restore it afterwards.
 
-VoiceStudio's clone upload saves a reference clip and immediately calls
+smartoai.voicestudio's clone upload saves a reference clip and immediately calls
 ``_auto_transcribe_reference``. Before this change that path loaded WhisperX
 large-v3 on CPU beside an XPU-resident TTS model; it never called
 ``offload_tts_for_asr()``/``restore_tts_after_asr()``. The wrapper must run

@@ -226,7 +226,7 @@ afterEach(async () => {
 });
 
 async function fixture() {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'VoiceStudio-existing-target-')));
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'smartoai.voicestudio-existing-target-')));
   created.push(root);
   const source = join(root, 'old', 'data');
   const target = join(root, 'mounted', 'data');

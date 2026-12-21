@@ -15,7 +15,7 @@
 
 ## Context
 
-VoiceStudio v0.2.7 ships `k2-fsa/OmniVoice` (separate code/weight terms; 0.6B Qwen3 backbone, Higgs Audio v2 codec at 24 kHz mono) as its default voice-cloning engine via `backend/services/tts_backend.py:VoiceStudioBackend`. The Python in-process path requires PyTorch + CUDA / MPS / CPU and on 4 GB-VRAM GPUs falls back to CPU inference.
+smartoai.voicestudio v0.2.7 ships `k2-fsa/OmniVoice` (separate code/weight terms; 0.6B Qwen3 backbone, Higgs Audio v2 codec at 24 kHz mono) as its default voice-cloning engine via `backend/services/tts_backend.py:VoiceStudioBackend`. The Python in-process path requires PyTorch + CUDA / MPS / CPU and on 4 GB-VRAM GPUs falls back to CPU inference.
 
 `Serveurperso/OmniVoice-GGUF` (HuggingFace, 10,960 downloads/month, verified 2026-05-20) publishes 4 quantizations of the same upstream model — Q4_K_M (~659 MB VRAM), Q8_0 (~945 MB, recommended balance), BF16 (~1.6 GB), F32 (~3.2 GB) — consumable through the MIT-licensed `omnivoice.cpp` runtime (`github.com/ServeurpersoCom/omnivoice.cpp`, 42 stars, 59 commits, 6 open issues at the pinned SHA). The quants use a custom `omnivoice-lm` architecture (confirmed via HF API `gguf.architecture`) and do **not** load in vanilla llama.cpp.
 
@@ -31,9 +31,9 @@ The integration shape is `VoiceStudioGGUFBackend(TTSBackend)` wrapping Phase 2's
 
 | Question | Verdict | Evidence |
 |----------|---------|----------|
-| Is the model the intended artifact (a quantization of `k2-fsa/OmniVoice`, not an overloaded "VoiceStudio" name)? | YES | HF model card explicitly chains: `Qwen/Qwen3-0.6B-Base → Qwen/Qwen3-0.6B → k2-fsa/OmniVoice → Serveurperso/OmniVoice-GGUF`. `base_model:k2-fsa/OmniVoice` and `base_model:quantized:k2-fsa/OmniVoice` tags present in the API response. |
+| Is the model the intended artifact (a quantization of `k2-fsa/OmniVoice`, not an overloaded "smartoai.voicestudio" name)? | YES | HF model card explicitly chains: `Qwen/Qwen3-0.6B-Base → Qwen/Qwen3-0.6B → k2-fsa/OmniVoice → Serveurperso/OmniVoice-GGUF`. `base_model:k2-fsa/OmniVoice` and `base_model:quantized:k2-fsa/OmniVoice` tags present in the API response. |
 | License compatible with commercial use? | Original approval withdrawn | See the licence correction above; runtime and model terms differ. |
-| Runtime: llama.cpp / candle / custom? | CUSTOM (`omnivoice.cpp`, MIT) — does NOT load in vanilla llama.cpp | `gguf.architecture = "omnivoice-lm"` from HF API; README states "GGUF weights for omnivoice.cpp, a C++17/GGML port of VoiceStudio". |
+| Runtime: llama.cpp / candle / custom? | CUSTOM (`omnivoice.cpp`, MIT) — does NOT load in vanilla llama.cpp | `gguf.architecture = "omnivoice-lm"` from HF API; README states "GGUF weights for omnivoice.cpp, a C++17/GGML port of smartoai.voicestudio". |
 | Quant variants and footprints? | 4 quants × 2 files each (base + tokenizer): Q4_K_M (659 MB), Q8_0 (945 MB), BF16 (1.60 GB), F32 (3.19 GB) | HF `siblings` list confirms all 8 files; sizes from model card table. |
 | Cross-platform runtime fit? | Linux + Windows + macOS Intel YES via documented build scripts; macOS Apple Silicon Metal YES (builds clean via `cmake -DGGML_METAL=ON` at pinned SHA, #2105) | `buildcpu.sh`, `buildcuda.sh`, `buildvulkan.sh`, `buildall.sh` listed; Metal builds cleanly via `cmake -DGGML_METAL=ON` in CI and locally (#2105). |
 | Subprocess CLI fits Phase 2 `SubprocessBackend`? | YES | README shows `echo "Hello world." | ./build/omnivoice-tts --model … --codec … --lang … -o …` — line-oriented stdin + argv + output-file pattern is exactly what `SubprocessBackend` is designed for. |

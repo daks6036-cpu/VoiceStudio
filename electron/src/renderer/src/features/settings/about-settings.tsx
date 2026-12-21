@@ -13,7 +13,7 @@ export function AboutSettings() {
         <SettingsRow id="about-app" title={t('about.app')}>
           <span className="inline-flex items-center gap-2 text-sm font-medium" translate="no">
             <img src={brandIcon} alt="" className="size-5" />
-            VoiceStudio
+            smartoai.voicestudio
           </span>
         </SettingsRow>
         <SettingsRow id="about-version" title={t('about.version')}>

@@ -1,4 +1,4 @@
-# VoiceStudio — Install with Docker
+# smartoai.voicestudio — Install with Docker
 
 For headless servers, dedicated GPUs, or "I want one command" deployments.
 The docker image bundles the backend; the UI is served over HTTP and you open
@@ -44,7 +44,7 @@ with `no matching manifest for linux/arm64/v8`.
 
 The published CPU, CUDA and ROCm images do not pass `/dev/dri` or run torch
 XPU, and the repository ships no XPU image recipe, so Intel Arc XPU is not
-available in Docker. Run VoiceStudio natively on an Intel Arc host instead.
+available in Docker. Run smartoai.voicestudio natively on an Intel Arc host instead.
 For a single integrated Intel Arc GPU (Lunar Lake 130V/140V) the backend
 treats the GPU as unified memory: it releases the TTS model before
 transcription instead of relocating it, and clone-reference
@@ -231,12 +231,12 @@ for the driver/runtime compatibility matrix.
 
 #### WSL2 architecture compatibility matrix
 
-VoiceStudio classifies the architecture result separately from device-node
+smartoai.voicestudio classifies the architecture result separately from device-node
 visibility. `/dev/dxg` alone is not proof of acceleration; a supported claim
 also needs the runtime probe, application routing, a completed workload, and
 GPU-utilization evidence.
 
-| Classification | Evidence required | VoiceStudio behavior |
+| Classification | Evidence required | smartoai.voicestudio behavior |
 |---|---|---|
 | **Supported** | The native GFX tag is in the shipped PyTorch architecture list, and the named hardware has a published successful workload with GPU-utilization evidence. | Report the measured provider and device from Settings and diagnostics. |
 | **Best-effort override** | The native tag is absent, a mapped target is present in the PyTorch build, and `HSA_OVERRIDE_GFX_VERSION` is applied. No hardware validation is implied. | Attempt the mapped kernels; capture execution evidence and treat failures as unsupported for that host. |
@@ -245,15 +245,15 @@ GPU-utilization evidence.
 
 | Hardware / architecture | Current classification | Detail |
 |---|---|---|
-| AMD Radeon RX 6700 XT / `gfx1031` through WSL2 ROCDXG | **Unverified** | VoiceStudio can map `gfx1031` to `gfx1030` when that target exists in the PyTorch build, but no RX 6700 XT end-to-end validation has been published. |
+| AMD Radeon RX 6700 XT / `gfx1031` through WSL2 ROCDXG | **Unverified** | smartoai.voicestudio can map `gfx1031` to `gfx1030` when that target exists in the PyTorch build, but no RX 6700 XT end-to-end validation has been published. |
 
 For an RX 6700 XT result to move out of **Unverified**, record the Windows AMD
 driver, WSL kernel/distribution, image and ROCDXG/ROCm versions,
 `torch.version.hip`, device name/count and compiled architecture list, effective
-HSA override, `rocminfo`, VoiceStudio self-check and engine-routing output, and
+HSA override, `rocminfo`, smartoai.voicestudio self-check and engine-routing output, and
 one successful PyTorch TTS and ASR workload with utilization plus cold/warm
 latency. Record whether either workload fell back to CPU and, when it did, the
-CPU fallback stage and reason reported by VoiceStudio. A CPU-only completion
+CPU fallback stage and reason reported by smartoai.voicestudio. A CPU-only completion
 does not qualify as successful GPU validation.
 
 The same flags work with **Podman** (`podman run --device /dev/kfd
@@ -305,7 +305,7 @@ ROCm container `omnivoice-studio-rocm` (CPU: `omnivoice-studio`, NVIDIA:
 
 (ROCm-built PyTorch reports through `torch.cuda.*` — `True` plus your card's
 name means torch can see the GPU.) That check alone isn't proof the app is
-using it: **Settings → Performance & Device** shows the device VoiceStudio
+using it: **Settings → Performance & Device** shows the device smartoai.voicestudio
 actually resolved.
 **Model Catalogue** should report both `omnivoice` and
 `omnivoice-subprocess` as accelerated on ROCm, rather than a CPU-fallback
@@ -313,7 +313,7 @@ warning.
 If it reads `cpu` while the command above prints `True`, the backend log line
 starting `Falling back to CPU:` names the architecture mismatch it hit.
 
-The image installs and launches VoiceStudio through that same `python3`
+The image installs and launches smartoai.voicestudio through that same `python3`
 interpreter. To verify this invariant on an older or custom image, compare
 `docker exec <container> python3 -c "import sys, torch; print(sys.executable,
 torch.version.hip)"` with `docker exec <container> sh -c 'tr "\\0" " "
@@ -400,7 +400,7 @@ Tailscale executable nor its daemon socket for this setup.
 1. Install and sign in to Tailscale on the host and the remote device. Restrict
    access to the intended users/devices in your tailnet policy. Use a current
    Docker Engine: [releases before 28.0.0 have a localhost-publishing caveat](https://docs.docker.com/engine/network/port-publishing/).
-2. From the **host**, open `http://127.0.0.1:3900` and check that VoiceStudio loads.
+2. From the **host**, open `http://127.0.0.1:3900` and check that smartoai.voicestudio loads.
    On Docker Desktop for macOS or Windows, run the commands below in the host's
    terminal, not in the Linux container or Docker Desktop VM. Use the Tailscale
    CLI supplied by that host installation.
@@ -416,20 +416,20 @@ Tailscale executable nor its daemon socket for this setup.
 
 4. On the remote device, open the **exact HTTPS URL printed by Serve**, including
    its port. Confirm that the browser accepts its certificate without an override,
-   then sign in with the VoiceStudio API key. Keep UI and API on this same origin;
+   then sign in with the smartoai.voicestudio API key. Keep UI and API on this same origin;
    no separate `OMNIVOICE_PUBLIC_API_BASE` is needed. Test an authenticated action
    as well as loading the page. A successful `/health` response alone proves
    neither authentication nor TLS.
 
 Serve is private to the tailnet; [Funnel publishes to the internet](https://tailscale.com/docs/features/tailscale-serve).
 Do not enable Funnel for this setup. The tailnet controls reachability, while the
-VoiceStudio key still controls administrator access. Leave
+smartoai.voicestudio key still controls administrator access. Leave
 `OMNIVOICE_TRUST_HOST_LOOPBACK` and `OMNIVOICE_TRUSTED_NETWORKS` unset: a host proxy
 must not turn remote clients into credential-free administrators. See
 [API authentication and proxy handling](../api-auth.md#browsers-from-another-origin-cors).
 
 To remove this listener, first confirm that the selected port still proxies to
-VoiceStudio at `127.0.0.1:3900`, then turn off only that port:
+smartoai.voicestudio at `127.0.0.1:3900`, then turn off only that port:
 
 ```bash
 tailscale serve status
@@ -459,7 +459,7 @@ certificate at the public endpoint; check the actual browser URL and certificate
 Do not bind-mount the host's `tailscaled` socket merely to enable this button.
 An authorized client of that socket controls the **host's Tailscale daemon**,
 including shared Serve/Funnel configuration and other node settings, rather than
-just VoiceStudio's listener. A read-only bind mount does not turn the socket API
+just smartoai.voicestudio's listener. A read-only bind mount does not turn the socket API
 into a read-only API. Such access requires trusting all code in the container
 with the daemon's granted privileges. Unix socket paths such as
 `/var/run/tailscale/tailscaled.sock` are Linux installation details, not portable
@@ -473,7 +473,7 @@ describes the read/write authority involved.
 
 <a id="lan-access"></a>
 
-To expose VoiceStudio on your LAN (e.g. you're running it on a homelab box and
+To expose smartoai.voicestudio on your LAN (e.g. you're running it on a homelab box and
 opening the UI from a laptop), change the host port mapping:
 
 ```yaml
@@ -484,7 +484,7 @@ services:
       - "0.0.0.0:3900:3900"   # ← was 127.0.0.1:3900:3900
 ```
 
-The VoiceStudio frontend defaults to the **same origin** the page was served
+The smartoai.voicestudio frontend defaults to the **same origin** the page was served
 from, so opening the UI from `http://<lan-ip>:3900` Just Works for both the
 page load *and* the API/media requests it makes afterwards.
 
@@ -605,7 +605,7 @@ as root, so files it adds there are root-owned on the host.
   to stay local) plus authentication. If you front
   the container with your own auth proxy on loopback, set `OMNIVOICE_SERVER_MODE=0`
   to re-enable the strict gate.
-- **"Request refused: VoiceStudio was addressed by an unrecognized host name":**
+- **"Request refused: smartoai.voicestudio was addressed by an unrecognized host name":**
   without an API key, the backend answers only to `localhost`, IP addresses and
   configured names, so another website cannot rebind its domain onto it. Open
   it by IP address, sign in with the API key, or add the name with

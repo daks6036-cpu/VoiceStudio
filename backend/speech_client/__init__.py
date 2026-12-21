@@ -1,1 +1,1 @@
-"""Dependency-free client for VoiceStudio's local speech platform."""
+"""Dependency-free client for smartoai.voicestudio's local speech platform."""

@@ -199,7 +199,7 @@ def ensure_pyannote_audio_compat() -> bool:
                     return original_load(*args, **kwargs)
                 except (ImportError, RuntimeError) as exc:
                     # torchaudio >= 2.9 decodes only through TorchCodec, which
-                    # VoiceStudio does not install (it needs FFmpeg shared
+                    # smartoai.voicestudio does not install (it needs FFmpeg shared
                     # libraries). Every caller in the process — pyannote,
                     # transformers, our own code — then gets the soundfile
                     # decoder instead of an ImportError. Any other failure is

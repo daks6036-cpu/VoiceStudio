@@ -2,7 +2,7 @@
 
 > **For agentic workers:** executed inline (superpowers:executing-plans) by the same session that wrote it. Each task is test-first; the tests named per task are the contract.
 
-**Goal:** Sync settings, shortcuts, and gallery favorites between a user's devices through VoiceStudio Cloud (`/v1/sync`), opt-in per device, and stopped at once by the S0 switches.
+**Goal:** Sync settings, shortcuts, and gallery favorites between a user's devices through smartoai.voicestudio Cloud (`/v1/sync`), opt-in per device, and stopped at once by the S0 switches.
 
 **Architecture:** A backend package `backend/services/cloud_sync/` runs the engine: pull `GET /changes`, apply with a three-way merge against the last agreed version, then push the outbox with `If-Match`. It reads every token through `services.cloud_account.access_token()`, so main's switches stay the single gate. Local values come from three stores. `prefs.json` and the settings table are hooked in the backend. Renderer `localStorage` is mirrored into the backend by a renderer `syncedStorage` wrapper, and pulled values flow back to the renderer the same way. When sync is switched off, main tells the backend to stop at once.
 

@@ -36,9 +36,9 @@ The source fixes and explicit experimental build recipe belong in
 review of its pinned GGML dependency. The experimental recipe is proposed in
 [omnivoice.cpp #24](https://github.com/ServeurpersoCom/omnivoice.cpp/pull/24).
 They should be reviewed there before
-VoiceStudio changes its source pin or Intel build defaults.
+smartoai.voicestudio changes its source pin or Intel build defaults.
 
-VoiceStudio already has an [OmniVoice GGUF engine](omnivoice-gguf.md).
+smartoai.voicestudio already has an [OmniVoice GGUF engine](omnivoice-gguf.md).
 Integration should extend that engine rather than add an engine named after
 one user's GPU or bake in device-memory numbers. A production contribution
 also needs:
@@ -57,9 +57,9 @@ changes are already shipped.
 ## Docker versus native compute
 
 Docker Desktop runs a Linux VM on macOS; this experiment did not expose the
-Mac's Metal GPU inside that VM. VoiceStudio's UI/API ran in Docker while an
+Mac's Metal GPU inside that VM. smartoai.voicestudio's UI/API ran in Docker while an
 authenticated host-side service ran native Metal inference. That custom bridge
-is not bundled with VoiceStudio. Binding to loopback alone is insufficient:
+is not bundled with smartoai.voicestudio. Binding to loopback alone is insufficient:
 any future resident service integration must authenticate every request and
 must not expose registered reference voices to unrelated browser origins.
 

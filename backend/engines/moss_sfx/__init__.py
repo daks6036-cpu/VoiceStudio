@@ -85,7 +85,7 @@ class MossSfxBackend(SubprocessBackend):
                 )
             return "not_installed", "Sound effects are not installed yet."
         if not SFX_SIDECAR_SCRIPT.exists():
-            return "sidecar_missing", "The sound-effects sidecar script is missing; reinstall VoiceStudio."
+            return "sidecar_missing", "The sound-effects sidecar script is missing; reinstall smartoai.voicestudio."
         return "ok", "ok"
 
     @classmethod

@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Let a VoiceStudio user sign in to VoiceStudio Cloud from the desktop app with browser-based OAuth (Authorization Code + PKCE, loopback redirect). The user can turn account features and cloud sync off during first-run setup or at any time, and turning one off stops all Cloud activity at once.
+**Goal:** Let a smartoai.voicestudio user sign in to smartoai.voicestudio Cloud from the desktop app with browser-based OAuth (Authorization Code + PKCE, loopback redirect). The user can turn account features and cloud sync off during first-run setup or at any time, and turning one off stops all Cloud activity at once.
 
-**Architecture:** Every VoiceStudio Cloud call lives in Electron main, under `electron/src/main/account/`. One gate, `CloudActivity`, owns every request and timer and refuses all of them while the persisted switches say off. The refresh token is kept only in main, encrypted with `safeStorage`. The renderer sees a token-free `AccountPublicState` over IPC. The Python backend can get a short-lived access token over a loopback bridge, the same pattern as `llm-agent-bridge.ts`. It gets one only when sync is on and the backend is local. The whole feature is hidden behind a `__CLOUD_ACCOUNTS__` build flag until the `vssaas` production API launches.
+**Architecture:** Every smartoai.voicestudio Cloud call lives in Electron main, under `electron/src/main/account/`. One gate, `CloudActivity`, owns every request and timer and refuses all of them while the persisted switches say off. The refresh token is kept only in main, encrypted with `safeStorage`. The renderer sees a token-free `AccountPublicState` over IPC. The Python backend can get a short-lived access token over a loopback bridge, the same pattern as `llm-agent-bridge.ts`. It gets one only when sync is on and the backend is local. The whole feature is hidden behind a `__CLOUD_ACCOUNTS__` build flag until the `vssaas` production API launches.
 
 **Tech Stack:** Electron main (TypeScript, `node:http`, `node:crypto`, `safeStorage`, global `fetch`), React renderer with i18next and TanStack Query, Vitest via `vp test`, Python 3 FastAPI backend with pytest.
 
@@ -28,12 +28,12 @@
 - The renderer only ever sees `{signedIn, email, displayName, avatarUrl, organizations}` plus switch and UI state. It never sees a token.
 - Never log a token, code, verifier, or URL with a query string.
 - Each `PATCH /v1/account` sends an `Idempotency-Key` of 16–128 characters, which is reused when the same change is retried.
-- **Off switches (owner decision 2026-10-16):** two switches, `accountEnabled` and `syncEnabled`. Both are set in first-run setup and in Settings → Account. They are never on by default, and skipping setup means off. `syncEnabled` implies `accountEnabled`. Turning either off takes effect at once, with no restart, and persists. Local data is never deleted. With account features off, the app makes no VoiceStudio Cloud calls. The only exception is the one best-effort revocation of the stored refresh token that the user's own "off" triggers.
+- **Off switches (owner decision 2026-10-16):** two switches, `accountEnabled` and `syncEnabled`. Both are set in first-run setup and in Settings → Account. They are never on by default, and skipping setup means off. `syncEnabled` implies `accountEnabled`. Turning either off takes effect at once, with no restart, and persists. Local data is never deleted. With account features off, the app makes no smartoai.voicestudio Cloud calls. The only exception is the one best-effort revocation of the stored refresh token that the user's own "off" triggers.
 - In remote-backend mode, main never hands an account token to any backend.
 - Localization: every user-facing string goes through `t()`, and every new key goes into all 21 files in `electron/src/renderer/src/i18n/locales/` (`bun run locale:check`).
 - Cross-platform parity: this must behave the same on macOS, Windows and Linux. The one contract-mandated difference: a Linux machine without a keyring (`basic_text`) keeps the session in memory only, and the UI tells the user (`account.not_remembered`).
 - Before landing: `cd electron && bun run test && bun run typecheck && bun run lint`, plus `uv run pytest tests/test_cloud_account_bridge.py`. Follow CLAUDE.md's keep-main-green, docs-sync, changelog and attribution rules. Commits must not carry AI trailers.
-- **Owner approval gate:** VoiceStudio Cloud joins the sanctioned-outbound-calls list (`.github/CONTRIBUTING.md` and CLAUDE.md, Local-first), which "needs owner approval". Task 11 edits the list. Do not merge until the owner has approved that wording.
+- **Owner approval gate:** smartoai.voicestudio Cloud joins the sanctioned-outbound-calls list (`.github/CONTRIBUTING.md` and CLAUDE.md, Local-first), which "needs owner approval". Task 11 edits the list. Do not merge until the owner has approved that wording.
 
 ## Review Focus
 
@@ -122,7 +122,7 @@ Expected: FAIL, "Failed to resolve import ./cloud-config".
 
 ```ts
 // electron/src/main/account/cloud-config.ts
-/** VoiceStudio Cloud endpoints (vssaas desktop-app-guide §1). One block per environment. */
+/** smartoai.voicestudio Cloud endpoints (vssaas desktop-app-guide §1). One block per environment. */
 export type CloudEnvName = 'prod' | 'dev' | 'local';
 
 export interface CloudEnvironment {
@@ -184,7 +184,7 @@ export function cloudAccountsAvailable(): boolean {
 Add `declare const __CLOUD_ACCOUNTS__: boolean;` to `electron/src/main/env.d.ts`. In the `define` block of `electron/electron.vite.config.ts`, add:
 
 ```ts
-  // VoiceStudio Cloud sign-in ships dark until the vssaas production API is live.
+  // smartoai.voicestudio Cloud sign-in ships dark until the vssaas production API is live.
   __CLOUD_ACCOUNTS__: JSON.stringify(
     process.env.VOICESTUDIO_CLOUD_ACCOUNTS === '1' || process.env.NODE_ENV === 'development',
   ),
@@ -416,12 +416,12 @@ The listener fires after the write. If `writeFileSync` throws (disk full), the i
 ```ts
 // electron/src/main/account/cloud-activity.ts
 /**
- * The only door to VoiceStudio Cloud. Every request and timer goes through here,
+ * The only door to smartoai.voicestudio Cloud. Every request and timer goes through here,
  * so turning a switch off can stop all of them at once (owner rule 2026-10-16).
  */
 export class CloudDisabledError extends Error {
   constructor() {
-    super('VoiceStudio Cloud is switched off');
+    super('smartoai.voicestudio Cloud is switched off');
     this.name = 'CloudDisabledError';
   }
 }
@@ -449,7 +449,7 @@ export class CloudActivity {
       this.finalAvailable = false;
     }
     if (!this.opts.origins.has(new URL(url).origin))
-      throw new Error('Refusing a request outside the VoiceStudio Cloud origin');
+      throw new Error('Refusing a request outside the smartoai.voicestudio Cloud origin');
     const controller = new AbortController();
     this.controllers.add(controller);
     const timeout = setTimeout(() => controller.abort(new Error('timeout')), opts.timeoutMs ?? 30_000);
@@ -651,14 +651,14 @@ export interface TokenResponse {
 
 export class InvalidGrantError extends Error {
   constructor() {
-    super('The VoiceStudio Cloud session ended');
+    super('The smartoai.voicestudio Cloud session ended');
     this.name = 'InvalidGrantError';
   }
 }
 
 export class TransientAuthError extends Error {
   constructor(status?: number) {
-    super(`VoiceStudio Cloud sign-in is unavailable${status ? ` (${status})` : ''}`);
+    super(`smartoai.voicestudio Cloud sign-in is unavailable${status ? ` (${status})` : ''}`);
     this.name = 'TransientAuthError';
   }
 }
@@ -1766,7 +1766,7 @@ import { startLoopback } from './loopback';
 import { OidcClient } from './oidc';
 import { RefreshTokenStore } from './token-store';
 
-/** Wires VoiceStudio Cloud sign-in. Must run before the backend starts (bridge env). */
+/** Wires smartoai.voicestudio Cloud sign-in. Must run before the backend starts (bridge env). */
 export async function startAccount(opts: {
   getMainWindow: () => BrowserWindow | null;
   isRemoteBackend: () => boolean;
@@ -2086,7 +2086,7 @@ In `repair-agents.ts`, at both env blocks (lines 868-869 and 1021-1022), add nex
 
 ```python
 # backend/services/cloud_account.py
-"""Short-lived VoiceStudio Cloud access tokens from Electron main.
+"""Short-lived smartoai.voicestudio Cloud access tokens from Electron main.
 
 The refresh token never leaves Electron main. Main answers {"signed_in": false}
 whenever account features or sync are switched off, or the backend is remote,
@@ -2186,12 +2186,12 @@ English strings. Add them to `en.json` as a top-level `"account"` object. Transl
 
 ```json
 "account": {
-  "title": "VoiceStudio account",
-  "setup_body": "Optional. Sign in to a free VoiceStudio account to sync settings between your devices. Everything works without one, and nothing is sent unless you turn this on. You can change this anytime in Settings → Account.",
+  "title": "smartoai.voicestudio account",
+  "setup_body": "Optional. Sign in to a free smartoai.voicestudio account to sync settings between your devices. Everything works without one, and nothing is sent unless you turn this on. You can change this anytime in Settings → Account.",
   "use_yes": "Turn on account features",
   "use_no": "Keep everything local",
   "features": "Account features",
-  "features_desc": "Off means the app never contacts VoiceStudio Cloud.",
+  "features_desc": "Off means the app never contacts smartoai.voicestudio Cloud.",
   "sync": "Cloud sync",
   "sync_desc": "Off stops all syncing at once. Nothing on this device is deleted.",
   "sign_in": "Sign in",
@@ -2202,7 +2202,7 @@ English strings. Add them to `en.json` as a top-level `"account"` object. Transl
   "signed_out_expired": "You were signed out. Sign in to keep syncing.",
   "sign_in_failed": "Sign-in was cancelled or failed",
   "offline": "Offline: changes will sync later",
-  "not_remembered": "Your system keyring is unavailable, so you will need to sign in again after VoiceStudio restarts."
+  "not_remembered": "Your system keyring is unavailable, so you will need to sign in again after smartoai.voicestudio restarts."
 }
 ```
 
@@ -2528,7 +2528,7 @@ git commit -m "feat(account): first-run account choice and Settings → Account"
 - [ ] **Step 1: Add the sanctioned call** (wording needs owner approval before merge). In `.github/CONTRIBUTING.md`, after the yt-dlp bullet:
 
 ```markdown
-  - **VoiceStudio Cloud account features, only after the user turns them on**
+  - **smartoai.voicestudio Cloud account features, only after the user turns them on**
     (first-run setup or Settings → Account; off by default, skipping = off):
     browser sign-in against `voicestudio.sh/identity` and the account API at
     `appapi.voicestudio.sh`, made only from Electron main
@@ -2543,7 +2543,7 @@ Mirror the same sentence into CLAUDE.md's Local-first "Sanctioned calls" list, a
 - [ ] **Step 3: Changelog.** Under `## [Unreleased]` → `### Added`, add one line:
 
 ```markdown
-- Optional VoiceStudio account sign-in groundwork (off by default, hidden in release builds until VoiceStudio Cloud launches); account features and cloud sync can be switched off at setup or anytime
+- Optional smartoai.voicestudio account sign-in groundwork (off by default, hidden in release builds until smartoai.voicestudio Cloud launches); account features and cloud sync can be switched off at setup or anytime
 ```
 
 - [ ] **Step 4: Record the contract discrepancies for vssaas.** In `account_login/HANDOFF.md` → "Open items for the owner", add:
@@ -2577,7 +2577,7 @@ bun install --frozen-lockfile
 
 ```bash
 git add .github/CONTRIBUTING.md CLAUDE.md AGENTS.md CHANGELOG.md README.md docs
-git commit -m "docs(account): sanction opt-in VoiceStudio Cloud calls and note the account switches"
+git commit -m "docs(account): sanction opt-in smartoai.voicestudio Cloud calls and note the account switches"
 ```
 
 ---

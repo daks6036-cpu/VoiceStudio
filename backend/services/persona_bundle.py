@@ -24,7 +24,7 @@ OVSVOICE_FORMAT = "ovsvoice"
 OVSVOICE_SCHEMA_VERSION = 1
 MAX_BUNDLE_BYTES = 100 * 1024 * 1024          # 100 MB (mirrors marketplace cap)
 _MIN_CONSENT_AUDIO_BYTES = 1000               # the consent-recording floor
-DEFAULT_LICENSE = "LicenseRef-VoiceStudio-Personal"
+DEFAULT_LICENSE = "LicenseRef-smartoai.voicestudio-Personal"
 PREVIEW_MAX_SECONDS = 8.0                      # preview length cap (A6)
 PREVIEW_SAMPLE_RATE = 24_000                  # preview rate; mono, 16-bit PCM (A8)
 
@@ -39,7 +39,7 @@ _AUDIO_MEMBER_PREFIXES = ("ref_audio", "locked_audio", "consent_audio", "preview
 # carries no CodeQL py/polynomial-redos surface.
 _SPDX_ALLOWLIST: frozenset[str] = frozenset({
     "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0",
-    "CC-BY-ND-4.0", "MIT", "Apache-2.0", "LicenseRef-VoiceStudio-Personal",
+    "CC-BY-ND-4.0", "MIT", "Apache-2.0", "LicenseRef-smartoai.voicestudio-Personal",
 })
 
 
@@ -153,7 +153,7 @@ def build_consent_json(profile: dict, *, has_recording: bool) -> Optional[dict]:
 
 def _legacy_metadata(profile: dict, omnivoice_version: str) -> dict:
     """A ``metadata.json`` payload shaped like marketplace ``_bundle_metadata`` so
-    an OLDER VoiceStudio (which only reads metadata.json) can still import the ref
+    an OLDER smartoai.voicestudio (which only reads metadata.json) can still import the ref
     audio from a ``.ovsvoice`` bundle."""
     return {
         "bundle_version": 1,

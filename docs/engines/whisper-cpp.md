@@ -1,4 +1,4 @@
-# VoiceStudio — whisper.cpp Speech Recognition
+# smartoai.voicestudio — whisper.cpp Speech Recognition
 
 Optional local transcription and translation through the upstream
 [whisper.cpp CLI](https://github.com/ggml-org/whisper.cpp). It runs on the CPU
@@ -8,7 +8,7 @@ in the installed CLI.
 
 ## Installing it
 
-Binaries and models are user-managed; VoiceStudio does not download them
+Binaries and models are user-managed; smartoai.voicestudio does not download them
 automatically or offer them through Model Catalogue.
 
 1. Install or build `whisper-cli` (`whisper-cli.exe` on Windows) with the GPU
@@ -19,7 +19,7 @@ automatically or offer them through Model Catalogue.
 
 ## Selecting it
 
-Set these environment variables before starting VoiceStudio (all desktop OSes):
+Set these environment variables before starting smartoai.voicestudio (all desktop OSes):
 
 - `OMNIVOICE_ASR_BACKEND=whisper-cpp` selects the engine explicitly.
 - `OMNIVOICE_WHISPER_CPP_BIN` points to `whisper-cli`.

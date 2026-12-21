@@ -1,9 +1,9 @@
 # Authenticating the local API
 
-For an application backend consuming a pinned, private VoiceStudio deployment,
+For an application backend consuming a pinned, private smartoai.voicestudio deployment,
 start with the [production private API pattern](production-private-api.md).
 
-VoiceStudio's backend is **loopback-only and unauthenticated by default** — a
+smartoai.voicestudio's backend is **loopback-only and unauthenticated by default** — a
 script running on the same machine as `http://localhost:3900` needs no key, no
 PIN, no header. Everything on this page only matters once you reach the backend
 from **another device** (a phone on your LAN, a laptop over Tailscale, a client
@@ -32,7 +32,7 @@ share PIN does not authorize a socket; the WebSocket policy is detailed below.
 Loopback traffic (`127.0.0.1`, `::1`, `localhost`) is **never** gated — local
 tools keep working unchanged whichever gate is set.
 
-> VoiceStudio separates **consumption** (TTS, dictation, voices) from
+> smartoai.voicestudio separates **consumption** (TTS, dictation, voices) from
 > **administration** (`/system/*`, `/api/settings/*` — RCE-class). The PIN and
 > trusted networks are *consumption* credentials; the **admin surface is only
 > ever reached from loopback or with the API key**. Host-path capabilities stay
@@ -417,7 +417,7 @@ the default list, so restate the loopback and `app://voicestudio` origins
 alongside your own. A refused request's 403 names its origin and gives the full
 `OMNIVOICE_ALLOWED_ORIGINS=` line to add, defaults included. In the desktop
 app, put it in `~/.config/omnivoice/env` (macOS, Linux) or
-`%USERPROFILE%\.config\omnivoice\env` (Windows) and restart VoiceStudio. (The in-app LAN share and Tailscale flows in
+`%USERPROFILE%\.config\omnivoice\env` (Windows) and restart smartoai.voicestudio. (The in-app LAN share and Tailscale flows in
 [docs/sharing.md](sharing.md) don't need this — they serve UI and API from the
 same origin.) If you only moved the Vite dev server's port, set
 `OMNIVOICE_UI_PORT` (the older `VOICESTUDIO_UI_PORT` name is still accepted)
@@ -431,7 +431,7 @@ right credential.
 Uvicorn applies proxy-header rewrites only for peers in its
 `--forwarded-allow-ips` list (loopback by default), which covers bare-metal
 Tailscale Serve. Docker can present the proxy as a bridge gateway instead.
-VoiceStudio's effective-scheme helper also permits a one-way upgrade to HTTPS
+smartoai.voicestudio's effective-scheme helper also permits a one-way upgrade to HTTPS
 from `X-Forwarded-Proto`; it never uses that header to downgrade HTTPS. This
 supports exact-Origin checks and adds the session cookie's `Secure` attribute
 without trusting the proxy's claimed client address. The header does not prove
@@ -499,7 +499,7 @@ The packaged desktop app has no Settings field for this. Add the same line
 without `export` (`OMNIVOICE_ALLOWED_HOSTS=nas.lan`) to the user env file —
 `~/.config/omnivoice/env` on macOS and Linux,
 `%USERPROFILE%\.config\omnivoice\env` on Windows, or the file named by
-`OMNIVOICE_ENV_FILE` — and restart VoiceStudio. Docker takes it as
+`OMNIVOICE_ENV_FILE` — and restart smartoai.voicestudio. Docker takes it as
 `-e OMNIVOICE_ALLOWED_HOSTS=...`.
 
 `OMNIVOICE_ALLOWED_HOSTS=*` turns the host check off; use it only behind a
@@ -522,7 +522,7 @@ call the API directly need their origin in `OMNIVOICE_ALLOWED_ORIGINS`.
   Tailscale, with the API key.
 - [docs/sharing.md](sharing.md) — the in-app LAN share + PIN flow.
 - [docs/agentic-voice.md](agentic-voice.md) — pointing OpenAI-compatible agent
-  frameworks at VoiceStudio.
+  frameworks at smartoai.voicestudio.
 - [docs/mcp.md](mcp.md) — the MCP server for AI agents.
 
 

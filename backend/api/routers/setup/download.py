@@ -1258,12 +1258,12 @@ def delete_model(repo_id: str):
     if model is None:
         # The catalogue is the ownership boundary. The HF cache is shared with
         # every other tool on this machine, so accepting an arbitrary repo id
-        # here would delete models VoiceStudio never installed (and every cached
+        # here would delete models smartoai.voicestudio never installed (and every cached
         # revision of them) on the strength of one request.
         raise HTTPException(
             status_code=404,
             detail=(
-                f"Model {repo_id!r} isn't in the VoiceStudio catalogue. Nothing to "
+                f"Model {repo_id!r} isn't in the smartoai.voicestudio catalogue. Nothing to "
                 "delete — run POST /models/install first if you want a fresh download."
             ),
         )

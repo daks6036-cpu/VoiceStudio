@@ -10,7 +10,7 @@ You can pin API Activity from the More menu to keep it in the main sidebar.
 
 The activity list covers speech generation, transcription, and translation
 requests through the OpenAI-compatible audio API; ElevenLabs-compatible
-text-to-speech requests; and VoiceStudio's native generation requests.
+text-to-speech requests; and smartoai.voicestudio's native generation requests.
 Requests made before this backend session started are not available.
 Health polls, settings reads, WebSocket sessions, and unrelated background-job
 endpoints are not included in this speech-request list.

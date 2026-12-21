@@ -566,7 +566,7 @@ const devInstance =
   singleInstance && !app.isPackaged ? devInstanceFile(app.getPath('userData')) : null;
 if (devInstance) waitForPreviousDevInstance({ file: devInstance });
 if (singleInstance && !app.requestSingleInstanceLock()) {
-  logStartup('exiting: another VoiceStudio instance holds the single-instance lock');
+  logStartup('exiting: another smartoai.voicestudio instance holds the single-instance lock');
   app.quit();
 } else if (launchIntent.stop) {
   // `--stop` with nothing running: there is nothing to stop or start.

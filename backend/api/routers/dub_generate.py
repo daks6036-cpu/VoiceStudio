@@ -2199,7 +2199,7 @@ async def _run_dub(requested_job_id: str, req: DubRequest, *, planning: bool = F
                 # Never publish engine exception text here: allocator errors
                 # carry process tables and arbitrary failures can carry paths,
                 # tokens, or source text. The shared helper enriches recognized
-                # classes using VoiceStudio-owned constants only.
+                # classes using smartoai.voicestudio-owned constants only.
                 from core.public_errors import stream_generation_failure
 
                 from core import diagnostic_reports

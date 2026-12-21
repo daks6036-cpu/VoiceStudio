@@ -1,4 +1,4 @@
-# VoiceStudio roadmap
+# smartoai.voicestudio roadmap
 
 The live roadmap is [issue #3425](https://github.com/debpalash/VoiceStudio/issues/3425).
 Use the [open issues](https://github.com/debpalash/VoiceStudio/issues) and

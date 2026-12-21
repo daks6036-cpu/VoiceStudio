@@ -87,7 +87,7 @@ _FAILOVER_ATTEMPTED: set[str] = set()
 
 
 def _is_allowed_probe_endpoint(endpoint: str) -> bool:
-    """Only probe the two fixed HTTPS origins shipped by VoiceStudio."""
+    """Only probe the two fixed HTTPS origins shipped by smartoai.voicestudio."""
     try:
         parsed = urlsplit(endpoint)
         port = parsed.port
@@ -192,7 +192,7 @@ def throughput_probe(endpoint: str, timeout: float = PROBE_TIMEOUT_S) -> Optiona
         url,
         headers={
             "Range": f"bytes=0-{_THROUGHPUT_SAMPLE_BYTES - 1}",
-            "User-Agent": "VoiceStudio-endpoint-probe",
+            "User-Agent": "smartoai.voicestudio-endpoint-probe",
         },
     )
     deadline = time.monotonic() + timeout

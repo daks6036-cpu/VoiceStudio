@@ -1,10 +1,10 @@
-// Single source of truth for VoiceStudio's sponsors + the "become a sponsor"
+// Single source of truth for smartoai.voicestudio's sponsors + the "become a sponsor"
 // contact links. Consumed by the Support page's Sponsors section and the
 // footer's Sponsors link, so a logo or link change lands in exactly one place.
 //
 // Local-first / zero-token by design: "Become a sponsor" opens a PREFILLED
 // GitHub issue (same pattern as the bug reporter, utils/bugReport.js) — the
-// user reviews and submits it in their own browser; VoiceStudio never POSTs or
+// user reviews and submits it in their own browser; smartoai.voicestudio never POSTs or
 // holds a credential.
 
 import { GITHUB_SPONSORS_URL, KOFI_URL } from '../utils/donateLinks';

@@ -328,7 +328,7 @@ describe('independent desktop diagnostic permission', () => {
     expect(options?.headers).toMatchObject({
       'Content-Type': 'application/json',
       Origin: 'https://app-test.invalid',
-      'User-Agent': expect.stringContaining('VoiceStudio/1.0'),
+      'User-Agent': expect.stringContaining('smartoai.voicestudio/1.0'),
     });
     expect(reports.status().pending_count).toBe(0);
   });

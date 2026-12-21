@@ -28,12 +28,12 @@ export type TerminalCommandStatus = {
   supported: boolean;
   /** The command in `~/.local/bin` runs this installation. */
   linked: boolean;
-  /** New shells find `~/.local/bin`, already or through VoiceStudio's profile lines. */
+  /** New shells find `~/.local/bin`, already or through smartoai.voicestudio's profile lines. */
   onPath: boolean;
   command: string;
 };
 
-const PROFILE_MARKER = '# VoiceStudio terminal command\n';
+const PROFILE_MARKER = '# smartoai.voicestudio terminal command\n';
 const PROFILE_BLOCK =
   PROFILE_MARKER +
   'case ":$PATH:" in\n    *":$HOME/.local/bin:"*) ;;\n' +
@@ -94,7 +94,7 @@ function commandPath(home: string): string {
 /**
  * The command already runs `target` without a link of ours: on a
  * case-insensitive disk `~/.local/bin/voicestudio` is the shell installer's
- * `~/.local/bin/VoiceStudio` AppImage, whose entry point is this command.
+ * `~/.local/bin/smartoai.voicestudio` AppImage, whose entry point is this command.
  */
 function isSameFile(command: string, target: string): boolean {
   try {
@@ -107,14 +107,14 @@ function isSameFile(command: string, target: string): boolean {
   }
 }
 
-/** A dangling link left by a moved or replaced VoiceStudio, never someone else's command. */
+/** A dangling link left by a moved or replaced smartoai.voicestudio, never someone else's command. */
 function isStaleOwnLink(command: string): boolean {
   // A relative target is relative to the link's folder, not the working directory.
   const target = resolve(dirname(command), readlinkSync(command));
   if (existsSync(target)) return false;
   return (
     target.endsWith('/Contents/Resources/cli/voicestudio') ||
-    /^VoiceStudio.*\.AppImage$/i.test(basename(target))
+    /^smartoai.voicestudio.*\.AppImage$/i.test(basename(target))
   );
 }
 
@@ -171,7 +171,7 @@ export function addTerminalCommandToPath(options: TerminalCommandOptions): Termi
   for (const profile of profilesToConfigure(options)) {
     if (profileConfigured(profile)) continue;
     if (profile.endsWith('.fish')) {
-      // VoiceStudio owns this conf.d file; rewrite an empty or truncated one.
+      // smartoai.voicestudio owns this conf.d file; rewrite an empty or truncated one.
       mkdirSync(dirname(profile), { recursive: true });
       writeFileSync(profile, FISH_LINE);
     } else {

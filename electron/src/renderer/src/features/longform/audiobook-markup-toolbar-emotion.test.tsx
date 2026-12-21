@@ -47,7 +47,7 @@ describe('Audiobook Emotion markup (#3422)', () => {
   });
 
   it('stays visible but grayed with the reason where the engine ignores emotion', () => {
-    engine.name = 'VoiceStudio (k2-fsa/OmniVoice, 600+ languages)';
+    engine.name = 'smartoai.voicestudio (k2-fsa/OmniVoice, 600+ languages)';
     engine.caps = { emotion: 'none', tags: ['[laughter]'] };
     const setText = renderToolbar('Hello.', [0, 0]);
     const button = screen.getByRole('button', { name: 'Emotion' });

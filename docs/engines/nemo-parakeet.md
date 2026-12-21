@@ -1,4 +1,4 @@
-# VoiceStudio — Parakeet TDT (NVIDIA NeMo) Engine
+# smartoai.voicestudio — Parakeet TDT (NVIDIA NeMo) Engine
 
 NVIDIA's Parakeet TDT via the NeMo toolkit: a FastConformer encoder with a
 Token-and-Duration Transducer decoder. It beats Whisper large-v3 on English
@@ -10,7 +10,7 @@ faster-whisper large-v3 int8 on the same host.
 ## Do not install NeMo into the app venv
 
 `nemo_toolkit`'s ASR extras pin `transformers>=4.57,<4.58`, which conflicts
-with VoiceStudio's own `transformers>=5.3` requirement and **will break the
+with smartoai.voicestudio's own `transformers>=5.3` requirement and **will break the
 backend** (ImportError on startup) if installed into the shared venv. There
 is currently no safe in-app install path for this engine; in-app isolation
 is tracked separately.
@@ -36,7 +36,7 @@ above instead; **Re-check** only checks dependencies again.
 ## Selecting it
 
 Only meaningful for an independently managed backend where NeMo is already
-available in a **separate, dedicated Python environment**. VoiceStudio does
+available in a **separate, dedicated Python environment**. smartoai.voicestudio does
 not create or switch to that environment:
 
 - **Settings → Models**, ASR tab → **Use** on the Parakeet TDT row, or

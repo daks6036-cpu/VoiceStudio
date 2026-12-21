@@ -7,7 +7,7 @@
 
 ## 1. Goal
 
-Let a user **see and access the same running VoiceStudio instance from their other machines** — without losing the loaded model or interrupting in-flight jobs, and without weakening the local-first default. Two complementary capabilities:
+Let a user **see and access the same running smartoai.voicestudio instance from their other machines** — without losing the loaded model or interrupting in-flight jobs, and without weakening the local-first default. Two complementary capabilities:
 
 - **A. LAN sharing** — expose the *same* backend to devices on the same network (Wi-Fi/Ethernet), gated by a short access **PIN**, with a polished footer panel: all LAN addresses, copy/open link, and a **QR code** for phones.
 - **B. Tailscale remote access** — for secure, private access from *anywhere*, a Settings toggle that drives `tailscale serve` to publish the WebUI over the user's tailnet at an HTTPS `*.ts.net` URL (TLS + identity handled by Tailscale; no open ports, no PIN).
@@ -73,7 +73,7 @@ No *new* Rust/Tauri commands are required — the feature is backend-driven and 
 ### 4.3 Frontend
 
 - **`frontend/src/components/NetworkToggle.jsx`** (mounted in `LogsFooter.jsx`): a pill showing the current state (`● Local` / `● Network`) and a toggle.
-  - Local→Network: confirm dialog ("Other devices on your network will be able to reach VoiceStudio with the access PIN"), then `POST /system/network/enable`; a "switching…" state covers the call.
+  - Local→Network: confirm dialog ("Other devices on your network will be able to reach smartoai.voicestudio with the access PIN"), then `POST /system/network/enable`; a "switching…" state covers the call.
   - Network→Local: immediate (going safer), `POST /system/network/disable`.
   - Expandable panel when enabled: **every LAN address** with per-row **copy** + **open-in-browser**, a **QR** encoding `http://<ip>:<share_port>/?pin=<pin>`, and the **PIN** shown for manual entry.
   - **Visibility:** the toggle is shown when the backend is loopback-bound (the desktop app and local runs — `/system/info.bind_host == 127.0.0.1`). In a server deployment where the operator already bound the backend to `0.0.0.0` (`OMNIVOICE_BIND_HOST=0.0.0.0`), the toggle is hidden because exposure is already the operator's concern. The default Local behavior remains identical on every platform.

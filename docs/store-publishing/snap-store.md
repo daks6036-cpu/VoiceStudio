@@ -70,8 +70,8 @@ node ../scripts/create_snap_store_assets.mjs
 
 Inspect these workflow artifacts before installing:
 
-- `VoiceStudio-<version>-linux-x64.snap`
-- `VoiceStudio-<version>-snap-verification.json`
+- `smartoai.voicestudio-<version>-linux-x64.snap`
+- `smartoai.voicestudio-<version>-snap-verification.json`
 - `store-artifact-manifest-linux-x64.json`
 - `snap-store-assets/icon.png`, `banner.png` (3:1 listing banner), five screenshots and `listing-assets.json`
 

@@ -177,7 +177,7 @@ export function ReportBug({
         .trim();
       const context = [
         `**Summary:** ${summaryText}`,
-        `**App:** VoiceStudio ${__APP_VERSION__} (build ${__BUILD_COMMIT__})`,
+        `**App:** smartoai.voicestudio ${__APP_VERSION__} (build ${__BUILD_COMMIT__})`,
         '**Shell:** Electron',
       ];
       if (setup) {

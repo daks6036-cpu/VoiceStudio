@@ -32,7 +32,7 @@ export function allowsRendererPermission(
 
 /**
  * Electron requires both handlers for complete Chromium permission handling.
- * VoiceStudio grants its trusted renderer audio capture and the small set of
+ * smartoai.voicestudio grants its trusted renderer audio capture and the small set of
  * browser permissions its existing controls use; every foreign origin, camera
  * request, and media request whose type Chromium does not name as audio
  * remains denied.

@@ -1,4 +1,4 @@
-# VoiceStudio — MLX-Audio Engine (Apple Silicon)
+# smartoai.voicestudio — MLX-Audio Engine (Apple Silicon)
 
 MLX-Audio (Blaizzy/mlx-audio) wraps 14+ TTS engines — Kokoro, CSM, Dia,
 Qwen3-TTS, Chatterbox, MeloTTS, OuteTTS, and more — behind a single adapter
@@ -19,7 +19,7 @@ platforms never reports as available
 pip install mlx-audio
 ```
 
-Install the package into the Python environment that runs VoiceStudio's
+Install the package into the Python environment that runs smartoai.voicestudio's
 backend. This installs the MLX-Audio adapter, **not the weights for every
 curated model**. An available engine does not mean CSM is downloaded.
 
@@ -126,7 +126,7 @@ the reason.
 ## Troubleshooting
 
 - Unavailable on an M-series Mac: `pip install mlx-audio` into
-  VoiceStudio's Python environment; in a packaged app build, MLX's native
+  smartoai.voicestudio's Python environment; in a packaged app build, MLX's native
   libraries may fail to load — the engine reports unavailable rather than
   crashing.
 - Other issues: [install/troubleshooting.md](../install/troubleshooting.md).
@@ -156,10 +156,10 @@ default speed and duration. The stream is mono, signed 16-bit PCM at 24 kHz.
 The optional, manually provisioned CUDA adapter uses model ID `qwen3-tts`. It is available when
 `faster-qwen3-tts` is installed in the backend environment, CUDA is available,
 and `VOICESTUDIO_QWEN_CUDA_MODEL` points at a local Qwen3-TTS 0.6B Base
-checkpoint. Both engines use the same VoiceStudio voice library and speech API.
+checkpoint. Both engines use the same smartoai.voicestudio voice library and speech API.
 
 
-VoiceStudio's `/ws/tts` endpoint can also deliver native Qwen Base chunks during
+smartoai.voicestudio's `/ws/tts` endpoint can also deliver native Qwen Base chunks during
 generation. The WebSocket keeps its existing mono PCM16 frames and start and
 done messages. Engines without native streaming, and requests with pacing
 controls that require buffered generation, still render one sentence at a time.
