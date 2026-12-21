@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to VoiceStudio.
+All notable changes to smartoai.voicestudio.
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 `package.json` is the maintained app-version source of truth; Electron package
@@ -21,8 +21,8 @@ metadata and the backend fallback mirror it.
 - Dubbing brings video playback, cue editing and the timeline together, with project switching and export in reach (#4551)
 - Desktop libraries offer a next action when empty, searchable pickers keep keyboard focus in place, and creation controls fit smaller windows (#4531)
 - Desktop setup and settings use more compact layouts, and the studio cat welcomes users to Home and Support with links to sponsors and the open-source project (#4527)
-- VoiceStudio Classic uses muted lavender accents in dark mode on desktop and mobile (#4517)
-- VoiceStudio brings voice selection, upload, and recording onto one screen, with clearer take actions, task recovery, search, and a refreshed Studio palette (#4511)
+- smartoai.voicestudio Classic uses muted lavender accents in dark mode on desktop and mobile (#4517)
+- smartoai.voicestudio brings voice selection, upload, and recording onto one screen, with clearer take actions, task recovery, search, and a refreshed Studio palette (#4511)
 - Guide dubbing from staged media and subtitles through script comparison, listening and file saving (#4221) — thanks @davidsiguenza!
 - Reduce memory copying when mixing background audio for long dubs (#4384) — thanks @ShuaixinHuang!
 - Keep progress and ETA updates responsive for long audiobooks (#4380) — thanks @ShuaixinHuang!
@@ -62,15 +62,15 @@ metadata and the backend fallback mirror it.
 - Dubbing API clients can attach externally separated vocals and background audio (#4499) — thanks @swax!
 - ElevenLabs-compatible API adds text-to-dialogue, character timestamps, instant voice cloning, dubbing, input streaming and history (#4497)
 - Optional compact overlay for press-and-hold dictation shows just a live level meter and timer, turned on in Settings → Dictation (#4493, #4496) — thanks @JoaoGomes8227!
-- Pronunciation dictionaries import and export W3C PLS lexicons, so dictionaries made for ElevenLabs, Azure or Google speech work in VoiceStudio (#4469)
-- ElevenLabs-compatible API: apps and SDKs built for ElevenLabs work with VoiceStudio by setting their base URL to `/elevenlabs` (#4467)
+- Pronunciation dictionaries import and export W3C PLS lexicons, so dictionaries made for ElevenLabs, Azure or Google speech work in smartoai.voicestudio (#4469)
+- ElevenLabs-compatible API: apps and SDKs built for ElevenLabs work with smartoai.voicestudio by setting their base URL to `/elevenlabs` (#4467)
 - Fish Audio Drama 3 (GGUF) is available as an opt-in audio.cpp voice-cloning engine for 24 GB GPUs, behind first-use acceptance of its Fish Audio Community License (#3129, #4361) — thanks @edu-a-p-martins!
 - Validate SRT inputs before preparation and create subtitle-only dubbing jobs (#4219) — thanks @davidsiguenza!
 - Skip background separation when preparing voice-only dubbing media (#4218) — thanks @davidsiguenza!
 - Delete saved dubbing projects directly from the sidebar with confirmation (#4217) — thanks @davidsiguenza!
 - Generate and the MCP generate_speech tool can add silence between paragraphs, trim engine edge silence, and understand [slow], [fast], [emphasis] and [spell] (#4254) — thanks @velixio!
 - Windows and Linux x64 PCs whose NVIDIA cards are all GTX 900/1000-series (compute capability 5.0 to 6.x, driver 525 or newer) now run on the GPU with a CUDA 12.6 PyTorch build, a one-time ~3 GB download on the next launch; voices, projects and models are kept (#4242)
-- Settings → General can keep VoiceStudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
+- Settings → General can keep smartoai.voicestudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
 - Stories can merge adjacent lines with the same speaker and compatible voice/speed settings while preserving text and inline directions — thanks [cvak on Discord](https://discord.com/channels/1497926884707799144/1497926886020354102/1566929293853073429)! (#4161)
 - Added separately opted-in failure reporting through Supermetry app intake across desktop, mobile and server installs, with private metadata and consent-controlled retries (#4137)
 - Dubbing exports the selected transcript as plain UTF-8 TXT, including edited text before generating a dub, with native Save As and paired phone sharing. (#4155) — thanks @shivamdhiman999111-source!
@@ -84,7 +84,7 @@ metadata and the backend fallback mirror it.
 ### Docs
 
 - The CosyVoice 3 GGUF guide covers building the native runtime on Linux and for Docker, including when the ONNX Runtime download fails (#4485, #4488)
-- The README says the Pro Commercial License covers VoiceStudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
+- The README says the Pro Commercial License covers smartoai.voicestudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
 - The localization contract no longer exempts the removed legacy shared i18n catalog, which pointed reviewers at a path that does not exist (#4186) — thanks @DeryFerd!
 - Document the enforced up-to-date merge gate while the repository cannot use GitHub merge queues (#4165)
 - Track the unresolved VoxCPM2 installation report separately from GPU fallback fixes, reported by [vinhson](https://discord.com/users/1025270992882376704) (#4154)
@@ -101,7 +101,7 @@ metadata and the backend fallback mirror it.
 - The LLM provider endpoint stays device-local: settings sync no longer copies a base URL between devices or clears it from a pulled record (#4569) — thanks @DeryFerd!
 - CosyVoice: a voice reference longer than 30 s no longer fails with the speech-tokenizer assertion, and a missing C++ compiler is named even when the build message wraps (#4559, #4564) — thanks @Orneyfish!
 - A Generate request with an explicit duration and a single span before a pause no longer has its speech trimmed shorter than asked (#4562, #4564) — thanks @fernandezbaptiste!
-- Windows: a Hugging Face token file the account cannot read no longer breaks every model download; VoiceStudio uses its own token location instead (#4560, #4564) — thanks @Orneyfish!
+- Windows: a Hugging Face token file the account cannot read no longer breaks every model download; smartoai.voicestudio uses its own token location instead (#4560, #4564) — thanks @Orneyfish!
 - The CLI no longer keeps a leading UTF-8 BOM when saving an API key from stdin (#4558) — thanks @felixpy!
 - Restore keyboard navigation immediately after closing the dictation shortcut recorder (#4555)
 - Stories import no longer drops a caption cue whose identifier starts with WEBVTT (#4554) — thanks @felixpy!
@@ -118,7 +118,7 @@ metadata and the backend fallback mirror it.
 - Opening TTS no longer waits for unrelated speech-recognition runtime import checks (#4519) — thanks @gabelul!
 - The compact sidebar closes workspace menus on a second tap and keeps keyboard focus on the sidebar toggle when expanding or collapsing (#4518)
 - Fix Linux packaging on systems that reject an executable stack in the bundled CLI’s Python runtime (#4514)
-- The default VoiceStudio Classic theme is a warm dark with a low purple tint instead of a pink wash (#4513)
+- The default smartoai.voicestudio Classic theme is a warm dark with a low purple tint instead of a pink wash (#4513)
 - The model download button in the voice and design composers stays on one line instead of spilling its description over the composer (#4512)
 - Settings → Privacy shows the watermark and usage-stats descriptions again instead of a raw text key (#4510)
 - Pages no longer slow down every 30 seconds while no voice engine is loaded: a proven engine check is kept instead of re-importing PyTorch in the background (#4507, #4483) — thanks @diablade for the report!
@@ -130,12 +130,12 @@ metadata and the backend fallback mirror it.
 - Engine installs on Windows recover from a failed git clone instead of stopping with "has no requirements.txt" (#4504) — thanks @PUM0612 for the report and analysis in #4489!
 - Windows reads model weights with ordinary file reads instead of a memory map that could crash during load (#4142, #4500) — thanks @marouane1206 for the approach in #4464!
 - OmniVoice checks the installed revision before asking for a separate tokenizer licence (#4498) — thanks @swax!
-- Settings → Models and Tools → Sound effects can delete an engine VoiceStudio installed, such as MOSS-SoundEffect, and report a busy engine or locked files instead of a silent partial delete (#4490, #4496) — thanks @nicolas-machugounot!
+- Settings → Models and Tools → Sound effects can delete an engine smartoai.voicestudio installed, such as MOSS-SoundEffect, and report a busy engine or locked files instead of a silent partial delete (#4490, #4496) — thanks @nicolas-machugounot!
 - Phone model downloads waiting for Wi-Fi now say when the Wi-Fi is metered and offer Download on this connection; on Android the Mobile data switch also applies to downloads already waiting (#4494) — thanks @arvindbhaidobariya213-jpg!
 - Backend crash and runtime logs redact the api_key, pin and ws_ticket values a request URL or a traceback can carry, so a live credential is no longer stored in plain text (#4492) — thanks @DeryFerd!
 - The dubbing preview upload copies the file to disk in chunks instead of holding a whole long video in memory (#4491) — thanks @DeryFerd!
 - History and the sidebar load faster when takes hold long scripts (#4483, #4488)
-- VoiceStudio writes a startup log, and shows an error dialog when it cannot start, instead of exiting silently (#4477, #4488)
+- smartoai.voicestudio writes a startup log, and shows an error dialog when it cannot start, instead of exiting silently (#4477, #4488)
 - The recovery screen shown when the window goes blank is readable on systems with an unusual local font (#4478, #4488)
 - Setup no longer hangs at "0 KB" when a package download never starts; it falls back to a normal download after 60 seconds (#4476, #4488)
 - Windows setup recovers when uv cannot validate its Python version link, instead of stopping with exit code 2 (#4487, #4488)
@@ -164,7 +164,7 @@ metadata and the backend fallback mirror it.
 - Karaoke subtitle export falls back when saved word timing is invalid (#4377) — thanks @ShuaixinHuang!
 - Tab completion suggests global CLI options before a subcommand (#4376) — thanks @ShuaixinHuang!
 - Stories Auto-cast preserves speakers in scripts with carriage-return line endings (#4375) — thanks @ShuaixinHuang!
-- Source Repair explains when a VoiceStudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
+- Source Repair explains when a smartoai.voicestudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
 - Stories skips malformed WebVTT blocks when importing subtitles for narration (#4373) — thanks @ShuaixinHuang!
 - Translating a dub with an agent CLI now says when its login expired, it hit a rate limit or the model is unsupported, instead of "exit code 1" (#4371, #4356) — thanks @tng7576650-commits!
 - Accurate transcription keeps its speaker labels for M4A and other uploads libsndfile cannot open (#4371, #4337) — thanks @Error404-page!
@@ -206,7 +206,7 @@ metadata and the backend fallback mirror it.
 - Subtitle imports skip and count overlong timestamp millisecond fields instead of truncating them (#4259) — thanks @isnaenihidayat!
 - The built-in browser accepts bare hostnames with explicit ports in its address bar (#4258) — thanks @isnaenihidayat!
 - Export filenames repair Windows device names containing superscript digits (#4248) — thanks @isnaenihidayat!
-- Windows no longer occasionally loses track of the local data folder's identity while another VoiceStudio window is writing it (#4246)
+- Windows no longer occasionally loses track of the local data folder's identity while another smartoai.voicestudio window is writing it (#4246)
 - The backend reports the version its checkout declares instead of a stale installed-metadata cache, so a venv that was not re-synced after a bump can no longer make the app claim the old version (#4240) — thanks @DeryFerd!
 - Export history now records a bounded, control-free destination path and shows it only to loopback callers and administrator credentials, hiding it from trusted-network, PIN and anonymous principals (#4239) — thanks @DeryFerd!
 - A backend-only test run now pins the same two isolation guards as the root suite, so a deferred model preload or the host's GPU inventory can no longer leak into it, and a parity test keeps the two conftests in step (#4238) — thanks @DeryFerd!
@@ -291,7 +291,7 @@ metadata and the backend fallback mirror it.
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -369,8 +369,8 @@ metadata and the backend fallback mirror it.
 - Dubbing brings video playback, cue editing and the timeline together, with project switching and export in reach (#4551)
 - Desktop libraries offer a next action when empty, searchable pickers keep keyboard focus in place, and creation controls fit smaller windows (#4531)
 - Desktop setup and settings use more compact layouts, and the studio cat welcomes users to Home and Support with links to sponsors and the open-source project (#4527)
-- VoiceStudio Classic uses muted lavender accents in dark mode on desktop and mobile (#4517)
-- VoiceStudio brings voice selection, upload, and recording onto one screen, with clearer take actions, task recovery, search, and a refreshed Studio palette (#4511)
+- smartoai.voicestudio Classic uses muted lavender accents in dark mode on desktop and mobile (#4517)
+- smartoai.voicestudio brings voice selection, upload, and recording onto one screen, with clearer take actions, task recovery, search, and a refreshed Studio palette (#4511)
 - Guide dubbing from staged media and subtitles through script comparison, listening and file saving (#4221) — thanks @davidsiguenza!
 - Reduce memory copying when mixing background audio for long dubs (#4384) — thanks @ShuaixinHuang!
 - Keep progress and ETA updates responsive for long audiobooks (#4380) — thanks @ShuaixinHuang!
@@ -410,15 +410,15 @@ metadata and the backend fallback mirror it.
 - Dubbing API clients can attach externally separated vocals and background audio (#4499) — thanks @swax!
 - ElevenLabs-compatible API adds text-to-dialogue, character timestamps, instant voice cloning, dubbing, input streaming and history (#4497)
 - Optional compact overlay for press-and-hold dictation shows just a live level meter and timer, turned on in Settings → Dictation (#4493, #4496) — thanks @JoaoGomes8227!
-- Pronunciation dictionaries import and export W3C PLS lexicons, so dictionaries made for ElevenLabs, Azure or Google speech work in VoiceStudio (#4469)
-- ElevenLabs-compatible API: apps and SDKs built for ElevenLabs work with VoiceStudio by setting their base URL to `/elevenlabs` (#4467)
+- Pronunciation dictionaries import and export W3C PLS lexicons, so dictionaries made for ElevenLabs, Azure or Google speech work in smartoai.voicestudio (#4469)
+- ElevenLabs-compatible API: apps and SDKs built for ElevenLabs work with smartoai.voicestudio by setting their base URL to `/elevenlabs` (#4467)
 - Fish Audio Drama 3 (GGUF) is available as an opt-in audio.cpp voice-cloning engine for 24 GB GPUs, behind first-use acceptance of its Fish Audio Community License (#3129, #4361) — thanks @edu-a-p-martins!
 - Validate SRT inputs before preparation and create subtitle-only dubbing jobs (#4219) — thanks @davidsiguenza!
 - Skip background separation when preparing voice-only dubbing media (#4218) — thanks @davidsiguenza!
 - Delete saved dubbing projects directly from the sidebar with confirmation (#4217) — thanks @davidsiguenza!
 - Generate and the MCP generate_speech tool can add silence between paragraphs, trim engine edge silence, and understand [slow], [fast], [emphasis] and [spell] (#4254) — thanks @velixio!
 - Windows and Linux x64 PCs whose NVIDIA cards are all GTX 900/1000-series (compute capability 5.0 to 6.x, driver 525 or newer) now run on the GPU with a CUDA 12.6 PyTorch build, a one-time ~3 GB download on the next launch; voices, projects and models are kept (#4242)
-- Settings → General can keep VoiceStudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
+- Settings → General can keep smartoai.voicestudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
 - Stories can merge adjacent lines with the same speaker and compatible voice/speed settings while preserving text and inline directions — thanks [cvak on Discord](https://discord.com/channels/1497926884707799144/1497926886020354102/1566929293853073429)! (#4161)
 - Added separately opted-in failure reporting through Supermetry app intake across desktop, mobile and server installs, with private metadata and consent-controlled retries (#4137)
 - Dubbing exports the selected transcript as plain UTF-8 TXT, including edited text before generating a dub, with native Save As and paired phone sharing. (#4155) — thanks @shivamdhiman999111-source!
@@ -432,7 +432,7 @@ metadata and the backend fallback mirror it.
 ### Docs
 
 - The CosyVoice 3 GGUF guide covers building the native runtime on Linux and for Docker, including when the ONNX Runtime download fails (#4485, #4488)
-- The README says the Pro Commercial License covers VoiceStudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
+- The README says the Pro Commercial License covers smartoai.voicestudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
 - The localization contract no longer exempts the removed legacy shared i18n catalog, which pointed reviewers at a path that does not exist (#4186) — thanks @DeryFerd!
 - Document the enforced up-to-date merge gate while the repository cannot use GitHub merge queues (#4165)
 - Track the unresolved VoxCPM2 installation report separately from GPU fallback fixes, reported by [vinhson](https://discord.com/users/1025270992882376704) (#4154)
@@ -449,7 +449,7 @@ metadata and the backend fallback mirror it.
 - The LLM provider endpoint stays device-local: settings sync no longer copies a base URL between devices or clears it from a pulled record (#4569) — thanks @DeryFerd!
 - CosyVoice: a voice reference longer than 30 s no longer fails with the speech-tokenizer assertion, and a missing C++ compiler is named even when the build message wraps (#4559, #4564) — thanks @Orneyfish!
 - A Generate request with an explicit duration and a single span before a pause no longer has its speech trimmed shorter than asked (#4562, #4564) — thanks @fernandezbaptiste!
-- Windows: a Hugging Face token file the account cannot read no longer breaks every model download; VoiceStudio uses its own token location instead (#4560, #4564) — thanks @Orneyfish!
+- Windows: a Hugging Face token file the account cannot read no longer breaks every model download; smartoai.voicestudio uses its own token location instead (#4560, #4564) — thanks @Orneyfish!
 - The CLI no longer keeps a leading UTF-8 BOM when saving an API key from stdin (#4558) — thanks @felixpy!
 - Restore keyboard navigation immediately after closing the dictation shortcut recorder (#4555)
 - Stories import no longer drops a caption cue whose identifier starts with WEBVTT (#4554) — thanks @felixpy!
@@ -466,7 +466,7 @@ metadata and the backend fallback mirror it.
 - Opening TTS no longer waits for unrelated speech-recognition runtime import checks (#4519) — thanks @gabelul!
 - The compact sidebar closes workspace menus on a second tap and keeps keyboard focus on the sidebar toggle when expanding or collapsing (#4518)
 - Fix Linux packaging on systems that reject an executable stack in the bundled CLI’s Python runtime (#4514)
-- The default VoiceStudio Classic theme is a warm dark with a low purple tint instead of a pink wash (#4513)
+- The default smartoai.voicestudio Classic theme is a warm dark with a low purple tint instead of a pink wash (#4513)
 - The model download button in the voice and design composers stays on one line instead of spilling its description over the composer (#4512)
 - Settings → Privacy shows the watermark and usage-stats descriptions again instead of a raw text key (#4510)
 - Pages no longer slow down every 30 seconds while no voice engine is loaded: a proven engine check is kept instead of re-importing PyTorch in the background (#4507, #4483) — thanks @diablade for the report!
@@ -478,12 +478,12 @@ metadata and the backend fallback mirror it.
 - Engine installs on Windows recover from a failed git clone instead of stopping with "has no requirements.txt" (#4504) — thanks @PUM0612 for the report and analysis in #4489!
 - Windows reads model weights with ordinary file reads instead of a memory map that could crash during load (#4142, #4500) — thanks @marouane1206 for the approach in #4464!
 - OmniVoice checks the installed revision before asking for a separate tokenizer licence (#4498) — thanks @swax!
-- Settings → Models and Tools → Sound effects can delete an engine VoiceStudio installed, such as MOSS-SoundEffect, and report a busy engine or locked files instead of a silent partial delete (#4490, #4496) — thanks @nicolas-machugounot!
+- Settings → Models and Tools → Sound effects can delete an engine smartoai.voicestudio installed, such as MOSS-SoundEffect, and report a busy engine or locked files instead of a silent partial delete (#4490, #4496) — thanks @nicolas-machugounot!
 - Phone model downloads waiting for Wi-Fi now say when the Wi-Fi is metered and offer Download on this connection; on Android the Mobile data switch also applies to downloads already waiting (#4494) — thanks @arvindbhaidobariya213-jpg!
 - Backend crash and runtime logs redact the api_key, pin and ws_ticket values a request URL or a traceback can carry, so a live credential is no longer stored in plain text (#4492) — thanks @DeryFerd!
 - The dubbing preview upload copies the file to disk in chunks instead of holding a whole long video in memory (#4491) — thanks @DeryFerd!
 - History and the sidebar load faster when takes hold long scripts (#4483, #4488)
-- VoiceStudio writes a startup log, and shows an error dialog when it cannot start, instead of exiting silently (#4477, #4488)
+- smartoai.voicestudio writes a startup log, and shows an error dialog when it cannot start, instead of exiting silently (#4477, #4488)
 - The recovery screen shown when the window goes blank is readable on systems with an unusual local font (#4478, #4488)
 - Setup no longer hangs at "0 KB" when a package download never starts; it falls back to a normal download after 60 seconds (#4476, #4488)
 - Windows setup recovers when uv cannot validate its Python version link, instead of stopping with exit code 2 (#4487, #4488)
@@ -512,7 +512,7 @@ metadata and the backend fallback mirror it.
 - Karaoke subtitle export falls back when saved word timing is invalid (#4377) — thanks @ShuaixinHuang!
 - Tab completion suggests global CLI options before a subcommand (#4376) — thanks @ShuaixinHuang!
 - Stories Auto-cast preserves speakers in scripts with carriage-return line endings (#4375) — thanks @ShuaixinHuang!
-- Source Repair explains when a VoiceStudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
+- Source Repair explains when a smartoai.voicestudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
 - Stories skips malformed WebVTT blocks when importing subtitles for narration (#4373) — thanks @ShuaixinHuang!
 - Translating a dub with an agent CLI now says when its login expired, it hit a rate limit or the model is unsupported, instead of "exit code 1" (#4371, #4356) — thanks @tng7576650-commits!
 - Accurate transcription keeps its speaker labels for M4A and other uploads libsndfile cannot open (#4371, #4337) — thanks @Error404-page!
@@ -554,7 +554,7 @@ metadata and the backend fallback mirror it.
 - Subtitle imports skip and count overlong timestamp millisecond fields instead of truncating them (#4259) — thanks @isnaenihidayat!
 - The built-in browser accepts bare hostnames with explicit ports in its address bar (#4258) — thanks @isnaenihidayat!
 - Export filenames repair Windows device names containing superscript digits (#4248) — thanks @isnaenihidayat!
-- Windows no longer occasionally loses track of the local data folder's identity while another VoiceStudio window is writing it (#4246)
+- Windows no longer occasionally loses track of the local data folder's identity while another smartoai.voicestudio window is writing it (#4246)
 - The backend reports the version its checkout declares instead of a stale installed-metadata cache, so a venv that was not re-synced after a bump can no longer make the app claim the old version (#4240) — thanks @DeryFerd!
 - Export history now records a bounded, control-free destination path and shows it only to loopback callers and administrator credentials, hiding it from trusted-network, PIN and anonymous principals (#4239) — thanks @DeryFerd!
 - A backend-only test run now pins the same two isolation guards as the root suite, so a deferred model preload or the host's GPU inventory can no longer leak into it, and a parity test keeps the two conftests in step (#4238) — thanks @DeryFerd!
@@ -639,7 +639,7 @@ metadata and the backend fallback mirror it.
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -717,7 +717,7 @@ metadata and the backend fallback mirror it.
 
 ### Changed
 
-- VoiceStudio brings voice selection, upload, and recording onto one screen, with clearer take actions, task recovery, search, and a refreshed Studio palette (#4511)
+- smartoai.voicestudio brings voice selection, upload, and recording onto one screen, with clearer take actions, task recovery, search, and a refreshed Studio palette (#4511)
 - Guide dubbing from staged media and subtitles through script comparison, listening and file saving (#4221) — thanks @davidsiguenza!
 - Reduce memory copying when mixing background audio for long dubs (#4384) — thanks @ShuaixinHuang!
 - Keep progress and ETA updates responsive for long audiobooks (#4380) — thanks @ShuaixinHuang!
@@ -751,15 +751,15 @@ metadata and the backend fallback mirror it.
 - Dubbing API clients can attach externally separated vocals and background audio (#4499) — thanks @swax!
 - ElevenLabs-compatible API adds text-to-dialogue, character timestamps, instant voice cloning, dubbing, input streaming and history (#4497)
 - Optional compact overlay for press-and-hold dictation shows just a live level meter and timer, turned on in Settings → Dictation (#4493, #4496) — thanks @JoaoGomes8227!
-- Pronunciation dictionaries import and export W3C PLS lexicons, so dictionaries made for ElevenLabs, Azure or Google speech work in VoiceStudio (#4469)
-- ElevenLabs-compatible API: apps and SDKs built for ElevenLabs work with VoiceStudio by setting their base URL to `/elevenlabs` (#4467)
+- Pronunciation dictionaries import and export W3C PLS lexicons, so dictionaries made for ElevenLabs, Azure or Google speech work in smartoai.voicestudio (#4469)
+- ElevenLabs-compatible API: apps and SDKs built for ElevenLabs work with smartoai.voicestudio by setting their base URL to `/elevenlabs` (#4467)
 - Fish Audio Drama 3 (GGUF) is available as an opt-in audio.cpp voice-cloning engine for 24 GB GPUs, behind first-use acceptance of its Fish Audio Community License (#3129, #4361) — thanks @edu-a-p-martins!
 - Validate SRT inputs before preparation and create subtitle-only dubbing jobs (#4219) — thanks @davidsiguenza!
 - Skip background separation when preparing voice-only dubbing media (#4218) — thanks @davidsiguenza!
 - Delete saved dubbing projects directly from the sidebar with confirmation (#4217) — thanks @davidsiguenza!
 - Generate and the MCP generate_speech tool can add silence between paragraphs, trim engine edge silence, and understand [slow], [fast], [emphasis] and [spell] (#4254) — thanks @velixio!
 - Windows and Linux x64 PCs whose NVIDIA cards are all GTX 900/1000-series (compute capability 5.0 to 6.x, driver 525 or newer) now run on the GPU with a CUDA 12.6 PyTorch build, a one-time ~3 GB download on the next launch; voices, projects and models are kept (#4242)
-- Settings → General can keep VoiceStudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
+- Settings → General can keep smartoai.voicestudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
 - Stories can merge adjacent lines with the same speaker and compatible voice/speed settings while preserving text and inline directions — thanks [cvak on Discord](https://discord.com/channels/1497926884707799144/1497926886020354102/1566929293853073429)! (#4161)
 - Added separately opted-in failure reporting through Supermetry app intake across desktop, mobile and server installs, with private metadata and consent-controlled retries (#4137)
 - Dubbing exports the selected transcript as plain UTF-8 TXT, including edited text before generating a dub, with native Save As and paired phone sharing. (#4155) — thanks @shivamdhiman999111-source!
@@ -773,7 +773,7 @@ metadata and the backend fallback mirror it.
 ### Docs
 
 - The CosyVoice 3 GGUF guide covers building the native runtime on Linux and for Docker, including when the ONNX Runtime download fails (#4485, #4488)
-- The README says the Pro Commercial License covers VoiceStudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
+- The README says the Pro Commercial License covers smartoai.voicestudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
 - The localization contract no longer exempts the removed legacy shared i18n catalog, which pointed reviewers at a path that does not exist (#4186) — thanks @DeryFerd!
 - Document the enforced up-to-date merge gate while the repository cannot use GitHub merge queues (#4165)
 - Track the unresolved VoxCPM2 installation report separately from GPU fallback fixes, reported by [vinhson](https://discord.com/users/1025270992882376704) (#4154)
@@ -784,7 +784,7 @@ metadata and the backend fallback mirror it.
 ### Fixed
 
 - Fix Linux packaging on systems that reject an executable stack in the bundled CLI’s Python runtime (#4514)
-- The default VoiceStudio Classic theme is a warm dark with a low purple tint instead of a pink wash (#4513)
+- The default smartoai.voicestudio Classic theme is a warm dark with a low purple tint instead of a pink wash (#4513)
 - The model download button in the voice and design composers stays on one line instead of spilling its description over the composer (#4512)
 - Settings → Privacy shows the watermark and usage-stats descriptions again instead of a raw text key (#4510)
 - Pages no longer slow down every 30 seconds while no voice engine is loaded: a proven engine check is kept instead of re-importing PyTorch in the background (#4507, #4483) — thanks @diablade for the report!
@@ -796,12 +796,12 @@ metadata and the backend fallback mirror it.
 - Engine installs on Windows recover from a failed git clone instead of stopping with "has no requirements.txt" (#4504) — thanks @PUM0612 for the report and analysis in #4489!
 - Windows reads model weights with ordinary file reads instead of a memory map that could crash during load (#4142, #4500) — thanks @marouane1206 for the approach in #4464!
 - OmniVoice checks the installed revision before asking for a separate tokenizer licence (#4498) — thanks @swax!
-- Settings → Models and Tools → Sound effects can delete an engine VoiceStudio installed, such as MOSS-SoundEffect, and report a busy engine or locked files instead of a silent partial delete (#4490, #4496) — thanks @nicolas-machugounot!
+- Settings → Models and Tools → Sound effects can delete an engine smartoai.voicestudio installed, such as MOSS-SoundEffect, and report a busy engine or locked files instead of a silent partial delete (#4490, #4496) — thanks @nicolas-machugounot!
 - Phone model downloads waiting for Wi-Fi now say when the Wi-Fi is metered and offer Download on this connection; on Android the Mobile data switch also applies to downloads already waiting (#4494) — thanks @arvindbhaidobariya213-jpg!
 - Backend crash and runtime logs redact the api_key, pin and ws_ticket values a request URL or a traceback can carry, so a live credential is no longer stored in plain text (#4492) — thanks @DeryFerd!
 - The dubbing preview upload copies the file to disk in chunks instead of holding a whole long video in memory (#4491) — thanks @DeryFerd!
 - History and the sidebar load faster when takes hold long scripts (#4483, #4488)
-- VoiceStudio writes a startup log, and shows an error dialog when it cannot start, instead of exiting silently (#4477, #4488)
+- smartoai.voicestudio writes a startup log, and shows an error dialog when it cannot start, instead of exiting silently (#4477, #4488)
 - The recovery screen shown when the window goes blank is readable on systems with an unusual local font (#4478, #4488)
 - Setup no longer hangs at "0 KB" when a package download never starts; it falls back to a normal download after 60 seconds (#4476, #4488)
 - Windows setup recovers when uv cannot validate its Python version link, instead of stopping with exit code 2 (#4487, #4488)
@@ -830,7 +830,7 @@ metadata and the backend fallback mirror it.
 - Karaoke subtitle export falls back when saved word timing is invalid (#4377) — thanks @ShuaixinHuang!
 - Tab completion suggests global CLI options before a subcommand (#4376) — thanks @ShuaixinHuang!
 - Stories Auto-cast preserves speakers in scripts with carriage-return line endings (#4375) — thanks @ShuaixinHuang!
-- Source Repair explains when a VoiceStudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
+- Source Repair explains when a smartoai.voicestudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
 - Stories skips malformed WebVTT blocks when importing subtitles for narration (#4373) — thanks @ShuaixinHuang!
 - Translating a dub with an agent CLI now says when its login expired, it hit a rate limit or the model is unsupported, instead of "exit code 1" (#4371, #4356) — thanks @tng7576650-commits!
 - Accurate transcription keeps its speaker labels for M4A and other uploads libsndfile cannot open (#4371, #4337) — thanks @Error404-page!
@@ -872,7 +872,7 @@ metadata and the backend fallback mirror it.
 - Subtitle imports skip and count overlong timestamp millisecond fields instead of truncating them (#4259) — thanks @isnaenihidayat!
 - The built-in browser accepts bare hostnames with explicit ports in its address bar (#4258) — thanks @isnaenihidayat!
 - Export filenames repair Windows device names containing superscript digits (#4248) — thanks @isnaenihidayat!
-- Windows no longer occasionally loses track of the local data folder's identity while another VoiceStudio window is writing it (#4246)
+- Windows no longer occasionally loses track of the local data folder's identity while another smartoai.voicestudio window is writing it (#4246)
 - The backend reports the version its checkout declares instead of a stale installed-metadata cache, so a venv that was not re-synced after a bump can no longer make the app claim the old version (#4240) — thanks @DeryFerd!
 - Export history now records a bounded, control-free destination path and shows it only to loopback callers and administrator credentials, hiding it from trusted-network, PIN and anonymous principals (#4239) — thanks @DeryFerd!
 - A backend-only test run now pins the same two isolation guards as the root suite, so a deferred model preload or the host's GPU inventory can no longer leak into it, and a parity test keeps the two conftests in step (#4238) — thanks @DeryFerd!
@@ -957,7 +957,7 @@ metadata and the backend fallback mirror it.
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -1026,7 +1026,7 @@ metadata and the backend fallback mirror it.
 - Subtitle-led dubbing walks you from staged media to listening and export, keeping narration inside its subtitle windows (#4220, #4221)
 - Setup and model loading work where GitHub or Hugging Face is blocked, and a failed download names the host it could not reach (#4504)
 - Pages stay fast with no voice engine loaded, and history opens quickly with long scripts (#4507, #4488)
-- Delete engines VoiceStudio installed from Settings to free their disk space (#4496)
+- Delete engines smartoai.voicestudio installed from Settings to free their disk space (#4496)
 
 ### Changed
 
@@ -1063,15 +1063,15 @@ metadata and the backend fallback mirror it.
 - Dubbing API clients can attach externally separated vocals and background audio (#4499) — thanks @swax!
 - ElevenLabs-compatible API adds text-to-dialogue, character timestamps, instant voice cloning, dubbing, input streaming and history (#4497)
 - Optional compact overlay for press-and-hold dictation shows just a live level meter and timer, turned on in Settings → Dictation (#4493, #4496) — thanks @JoaoGomes8227!
-- Pronunciation dictionaries import and export W3C PLS lexicons, so dictionaries made for ElevenLabs, Azure or Google speech work in VoiceStudio (#4469)
-- ElevenLabs-compatible API: apps and SDKs built for ElevenLabs work with VoiceStudio by setting their base URL to `/elevenlabs` (#4467)
+- Pronunciation dictionaries import and export W3C PLS lexicons, so dictionaries made for ElevenLabs, Azure or Google speech work in smartoai.voicestudio (#4469)
+- ElevenLabs-compatible API: apps and SDKs built for ElevenLabs work with smartoai.voicestudio by setting their base URL to `/elevenlabs` (#4467)
 - Fish Audio Drama 3 (GGUF) is available as an opt-in audio.cpp voice-cloning engine for 24 GB GPUs, behind first-use acceptance of its Fish Audio Community License (#3129, #4361) — thanks @edu-a-p-martins!
 - Validate SRT inputs before preparation and create subtitle-only dubbing jobs (#4219) — thanks @davidsiguenza!
 - Skip background separation when preparing voice-only dubbing media (#4218) — thanks @davidsiguenza!
 - Delete saved dubbing projects directly from the sidebar with confirmation (#4217) — thanks @davidsiguenza!
 - Generate and the MCP generate_speech tool can add silence between paragraphs, trim engine edge silence, and understand [slow], [fast], [emphasis] and [spell] (#4254) — thanks @velixio!
 - Windows and Linux x64 PCs whose NVIDIA cards are all GTX 900/1000-series (compute capability 5.0 to 6.x, driver 525 or newer) now run on the GPU with a CUDA 12.6 PyTorch build, a one-time ~3 GB download on the next launch; voices, projects and models are kept (#4242)
-- Settings → General can keep VoiceStudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
+- Settings → General can keep smartoai.voicestudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
 - Stories can merge adjacent lines with the same speaker and compatible voice/speed settings while preserving text and inline directions — thanks [cvak on Discord](https://discord.com/channels/1497926884707799144/1497926886020354102/1566929293853073429)! (#4161)
 - Added separately opted-in failure reporting through Supermetry app intake across desktop, mobile and server installs, with private metadata and consent-controlled retries (#4137)
 - Dubbing exports the selected transcript as plain UTF-8 TXT, including edited text before generating a dub, with native Save As and paired phone sharing. (#4155) — thanks @shivamdhiman999111-source!
@@ -1085,7 +1085,7 @@ metadata and the backend fallback mirror it.
 ### Docs
 
 - The CosyVoice 3 GGUF guide covers building the native runtime on Linux and for Docker, including when the ONNX Runtime download fails (#4485, #4488)
-- The README says the Pro Commercial License covers VoiceStudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
+- The README says the Pro Commercial License covers smartoai.voicestudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
 - The localization contract no longer exempts the removed legacy shared i18n catalog, which pointed reviewers at a path that does not exist (#4186) — thanks @DeryFerd!
 - Document the enforced up-to-date merge gate while the repository cannot use GitHub merge queues (#4165)
 - Track the unresolved VoxCPM2 installation report separately from GPU fallback fixes, reported by [vinhson](https://discord.com/users/1025270992882376704) (#4154)
@@ -1104,12 +1104,12 @@ metadata and the backend fallback mirror it.
 - Engine installs on Windows recover from a failed git clone instead of stopping with "has no requirements.txt" (#4504) — thanks @PUM0612 for the report and analysis in #4489!
 - Windows reads model weights with ordinary file reads instead of a memory map that could crash during load (#4142, #4500) — thanks @marouane1206 for the approach in #4464!
 - OmniVoice checks the installed revision before asking for a separate tokenizer licence (#4498) — thanks @swax!
-- Settings → Models and Tools → Sound effects can delete an engine VoiceStudio installed, such as MOSS-SoundEffect, and report a busy engine or locked files instead of a silent partial delete (#4490, #4496) — thanks @nicolas-machugounot!
+- Settings → Models and Tools → Sound effects can delete an engine smartoai.voicestudio installed, such as MOSS-SoundEffect, and report a busy engine or locked files instead of a silent partial delete (#4490, #4496) — thanks @nicolas-machugounot!
 - Phone model downloads waiting for Wi-Fi now say when the Wi-Fi is metered and offer Download on this connection; on Android the Mobile data switch also applies to downloads already waiting (#4494) — thanks @arvindbhaidobariya213-jpg!
 - Backend crash and runtime logs redact the api_key, pin and ws_ticket values a request URL or a traceback can carry, so a live credential is no longer stored in plain text (#4492) — thanks @DeryFerd!
 - The dubbing preview upload copies the file to disk in chunks instead of holding a whole long video in memory (#4491) — thanks @DeryFerd!
 - History and the sidebar load faster when takes hold long scripts (#4483, #4488)
-- VoiceStudio writes a startup log, and shows an error dialog when it cannot start, instead of exiting silently (#4477, #4488)
+- smartoai.voicestudio writes a startup log, and shows an error dialog when it cannot start, instead of exiting silently (#4477, #4488)
 - The recovery screen shown when the window goes blank is readable on systems with an unusual local font (#4478, #4488)
 - Setup no longer hangs at "0 KB" when a package download never starts; it falls back to a normal download after 60 seconds (#4476, #4488)
 - Windows setup recovers when uv cannot validate its Python version link, instead of stopping with exit code 2 (#4487, #4488)
@@ -1138,7 +1138,7 @@ metadata and the backend fallback mirror it.
 - Karaoke subtitle export falls back when saved word timing is invalid (#4377) — thanks @ShuaixinHuang!
 - Tab completion suggests global CLI options before a subcommand (#4376) — thanks @ShuaixinHuang!
 - Stories Auto-cast preserves speakers in scripts with carriage-return line endings (#4375) — thanks @ShuaixinHuang!
-- Source Repair explains when a VoiceStudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
+- Source Repair explains when a smartoai.voicestudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
 - Stories skips malformed WebVTT blocks when importing subtitles for narration (#4373) — thanks @ShuaixinHuang!
 - Translating a dub with an agent CLI now says when its login expired, it hit a rate limit or the model is unsupported, instead of "exit code 1" (#4371, #4356) — thanks @tng7576650-commits!
 - Accurate transcription keeps its speaker labels for M4A and other uploads libsndfile cannot open (#4371, #4337) — thanks @Error404-page!
@@ -1180,7 +1180,7 @@ metadata and the backend fallback mirror it.
 - Subtitle imports skip and count overlong timestamp millisecond fields instead of truncating them (#4259) — thanks @isnaenihidayat!
 - The built-in browser accepts bare hostnames with explicit ports in its address bar (#4258) — thanks @isnaenihidayat!
 - Export filenames repair Windows device names containing superscript digits (#4248) — thanks @isnaenihidayat!
-- Windows no longer occasionally loses track of the local data folder's identity while another VoiceStudio window is writing it (#4246)
+- Windows no longer occasionally loses track of the local data folder's identity while another smartoai.voicestudio window is writing it (#4246)
 - The backend reports the version its checkout declares instead of a stale installed-metadata cache, so a venv that was not re-synced after a bump can no longer make the app claim the old version (#4240) — thanks @DeryFerd!
 - Export history now records a bounded, control-free destination path and shows it only to loopback callers and administrator credentials, hiding it from trusted-network, PIN and anonymous principals (#4239) — thanks @DeryFerd!
 - A backend-only test run now pins the same two isolation guards as the root suite, so a deferred model preload or the host's GPU inventory can no longer leak into it, and a parity test keeps the two conftests in step (#4238) — thanks @DeryFerd!
@@ -1265,7 +1265,7 @@ metadata and the backend fallback mirror it.
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -1373,7 +1373,7 @@ metadata and the backend fallback mirror it.
 - Delete saved dubbing projects directly from the sidebar with confirmation (#4217) — thanks @davidsiguenza!
 - Generate and the MCP generate_speech tool can add silence between paragraphs, trim engine edge silence, and understand [slow], [fast], [emphasis] and [spell] (#4254) — thanks @velixio!
 - Windows and Linux x64 PCs whose NVIDIA cards are all GTX 900/1000-series (compute capability 5.0 to 6.x, driver 525 or newer) now run on the GPU with a CUDA 12.6 PyTorch build, a one-time ~3 GB download on the next launch; voices, projects and models are kept (#4242)
-- Settings → General can keep VoiceStudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
+- Settings → General can keep smartoai.voicestudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
 - Stories can merge adjacent lines with the same speaker and compatible voice/speed settings while preserving text and inline directions — thanks [cvak on Discord](https://discord.com/channels/1497926884707799144/1497926886020354102/1566929293853073429)! (#4161)
 - Added separately opted-in failure reporting through Supermetry app intake across desktop, mobile and server installs, with private metadata and consent-controlled retries (#4137)
 - Dubbing exports the selected transcript as plain UTF-8 TXT, including edited text before generating a dub, with native Save As and paired phone sharing. (#4155) — thanks @shivamdhiman999111-source!
@@ -1386,7 +1386,7 @@ metadata and the backend fallback mirror it.
 
 ### Docs
 
-- The README says the Pro Commercial License covers VoiceStudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
+- The README says the Pro Commercial License covers smartoai.voicestudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
 - The localization contract no longer exempts the removed legacy shared i18n catalog, which pointed reviewers at a path that does not exist (#4186) — thanks @DeryFerd!
 - Document the enforced up-to-date merge gate while the repository cannot use GitHub merge queues (#4165)
 - Track the unresolved VoxCPM2 installation report separately from GPU fallback fixes, reported by [vinhson](https://discord.com/users/1025270992882376704) (#4154)
@@ -1409,7 +1409,7 @@ metadata and the backend fallback mirror it.
 - Karaoke subtitle export falls back when saved word timing is invalid (#4377) — thanks @ShuaixinHuang!
 - Tab completion suggests global CLI options before a subcommand (#4376) — thanks @ShuaixinHuang!
 - Stories Auto-cast preserves speakers in scripts with carriage-return line endings (#4375) — thanks @ShuaixinHuang!
-- Source Repair explains when a VoiceStudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
+- Source Repair explains when a smartoai.voicestudio ZIP needs to be replaced with a Git clone, even inside another repository (#4374) — thanks @ShuaixinHuang!
 - Stories skips malformed WebVTT blocks when importing subtitles for narration (#4373) — thanks @ShuaixinHuang!
 - Translating a dub with an agent CLI now says when its login expired, it hit a rate limit or the model is unsupported, instead of "exit code 1" (#4371, #4356) — thanks @tng7576650-commits!
 - Accurate transcription keeps its speaker labels for M4A and other uploads libsndfile cannot open (#4371, #4337) — thanks @Error404-page!
@@ -1451,7 +1451,7 @@ metadata and the backend fallback mirror it.
 - Subtitle imports skip and count overlong timestamp millisecond fields instead of truncating them (#4259) — thanks @isnaenihidayat!
 - The built-in browser accepts bare hostnames with explicit ports in its address bar (#4258) — thanks @isnaenihidayat!
 - Export filenames repair Windows device names containing superscript digits (#4248) — thanks @isnaenihidayat!
-- Windows no longer occasionally loses track of the local data folder's identity while another VoiceStudio window is writing it (#4246)
+- Windows no longer occasionally loses track of the local data folder's identity while another smartoai.voicestudio window is writing it (#4246)
 - The backend reports the version its checkout declares instead of a stale installed-metadata cache, so a venv that was not re-synced after a bump can no longer make the app claim the old version (#4240) — thanks @DeryFerd!
 - Export history now records a bounded, control-free destination path and shows it only to loopback callers and administrator credentials, hiding it from trusted-network, PIN and anonymous principals (#4239) — thanks @DeryFerd!
 - A backend-only test run now pins the same two isolation guards as the root suite, so a deferred model preload or the host's GPU inventory can no longer leak into it, and a parity test keeps the two conftests in step (#4238) — thanks @DeryFerd!
@@ -1536,7 +1536,7 @@ metadata and the backend fallback mirror it.
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -1635,7 +1635,7 @@ metadata and the backend fallback mirror it.
 
 - Generate and the MCP generate_speech tool can add silence between paragraphs, trim engine edge silence, and understand [slow], [fast], [emphasis] and [spell] (#4254) — thanks @velixio!
 - Windows and Linux x64 PCs whose NVIDIA cards are all GTX 900/1000-series (compute capability 5.0 to 6.x, driver 525 or newer) now run on the GPU with a CUDA 12.6 PyTorch build, a one-time ~3 GB download on the next launch; voices, projects and models are kept (#4242)
-- Settings → General can keep VoiceStudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
+- Settings → General can keep smartoai.voicestudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
 - Stories can merge adjacent lines with the same speaker and compatible voice/speed settings while preserving text and inline directions — thanks [cvak on Discord](https://discord.com/channels/1497926884707799144/1497926886020354102/1566929293853073429)! (#4161)
 - Added separately opted-in failure reporting through Supermetry app intake across desktop, mobile and server installs, with private metadata and consent-controlled retries (#4137)
 - Dubbing exports the selected transcript as plain UTF-8 TXT, including edited text before generating a dub, with native Save As and paired phone sharing. (#4155) — thanks @shivamdhiman999111-source!
@@ -1648,7 +1648,7 @@ metadata and the backend fallback mirror it.
 
 ### Docs
 
-- The README says the Pro Commercial License covers VoiceStudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
+- The README says the Pro Commercial License covers smartoai.voicestudio's code, not model weights, and that the default OmniVoice weights are non-commercial (#4282, #4267)
 - The localization contract no longer exempts the removed legacy shared i18n catalog, which pointed reviewers at a path that does not exist (#4186) — thanks @DeryFerd!
 - Document the enforced up-to-date merge gate while the repository cannot use GitHub merge queues (#4165)
 - Track the unresolved VoxCPM2 installation report separately from GPU fallback fixes, reported by [vinhson](https://discord.com/users/1025270992882376704) (#4154)
@@ -1694,7 +1694,7 @@ metadata and the backend fallback mirror it.
 - Subtitle imports skip and count overlong timestamp millisecond fields instead of truncating them (#4259) — thanks @isnaenihidayat!
 - The built-in browser accepts bare hostnames with explicit ports in its address bar (#4258) — thanks @isnaenihidayat!
 - Export filenames repair Windows device names containing superscript digits (#4248) — thanks @isnaenihidayat!
-- Windows no longer occasionally loses track of the local data folder's identity while another VoiceStudio window is writing it (#4246)
+- Windows no longer occasionally loses track of the local data folder's identity while another smartoai.voicestudio window is writing it (#4246)
 - The backend reports the version its checkout declares instead of a stale installed-metadata cache, so a venv that was not re-synced after a bump can no longer make the app claim the old version (#4240) — thanks @DeryFerd!
 - Export history now records a bounded, control-free destination path and shows it only to loopback callers and administrator credentials, hiding it from trusted-network, PIN and anonymous principals (#4239) — thanks @DeryFerd!
 - A backend-only test run now pins the same two isolation guards as the root suite, so a deferred model preload or the host's GPU inventory can no longer leak into it, and a parity test keeps the two conftests in step (#4238) — thanks @DeryFerd!
@@ -1779,7 +1779,7 @@ metadata and the backend fallback mirror it.
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -1868,7 +1868,7 @@ metadata and the backend fallback mirror it.
 ### Added
 
 - Windows and Linux x64 PCs whose NVIDIA cards are all GTX 900/1000-series (compute capability 5.0 to 6.x, driver 525 or newer) now run on the GPU with a CUDA 12.6 PyTorch build, a one-time ~3 GB download on the next launch; voices, projects and models are kept (#4242)
-- Settings → General can keep VoiceStudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
+- Settings → General can keep smartoai.voicestudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
 - Stories can merge adjacent lines with the same speaker and compatible voice/speed settings while preserving text and inline directions — thanks [cvak on Discord](https://discord.com/channels/1497926884707799144/1497926886020354102/1566929293853073429)! (#4161)
 - Added separately opted-in failure reporting through Supermetry app intake across desktop, mobile and server installs, with private metadata and consent-controlled retries (#4137)
 - Dubbing exports the selected transcript as plain UTF-8 TXT, including edited text before generating a dub, with native Save As and paired phone sharing. (#4155) — thanks @shivamdhiman999111-source!
@@ -1899,7 +1899,7 @@ metadata and the backend fallback mirror it.
 - Subtitle imports skip and count overlong timestamp millisecond fields instead of truncating them (#4259) — thanks @isnaenihidayat!
 - The built-in browser accepts bare hostnames with explicit ports in its address bar (#4258) — thanks @isnaenihidayat!
 - Export filenames repair Windows device names containing superscript digits (#4248) — thanks @isnaenihidayat!
-- Windows no longer occasionally loses track of the local data folder's identity while another VoiceStudio window is writing it (#4246)
+- Windows no longer occasionally loses track of the local data folder's identity while another smartoai.voicestudio window is writing it (#4246)
 - The backend reports the version its checkout declares instead of a stale installed-metadata cache, so a venv that was not re-synced after a bump can no longer make the app claim the old version (#4240) — thanks @DeryFerd!
 - Export history now records a bounded, control-free destination path and shows it only to loopback callers and administrator credentials, hiding it from trusted-network, PIN and anonymous principals (#4239) — thanks @DeryFerd!
 - A backend-only test run now pins the same two isolation guards as the root suite, so a deferred model preload or the host's GPU inventory can no longer leak into it, and a parity test keeps the two conftests in step (#4238) — thanks @DeryFerd!
@@ -1984,7 +1984,7 @@ metadata and the backend fallback mirror it.
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -2033,7 +2033,7 @@ metadata and the backend fallback mirror it.
 **Highlights**
 
 - GTX 900/1000-series NVIDIA cards run on the GPU again with a CUDA 12.6 PyTorch build (#4242)
-- Close to tray: keep VoiceStudio and its jobs running when you close the window (#4174)
+- Close to tray: keep smartoai.voicestudio and its jobs running when you close the window (#4174)
 - Download buttons work in the Docker/web build (#4224)
 - Faster-feeling starts: no more "first run" hint on every launch, and slow cold loads are no longer killed after 300 s (#4228)
 - Security hardening across file actions, HTTP errors and CI, plus clearer Windows setup errors (#4173–#4188, #4213, #4230)
@@ -2061,7 +2061,7 @@ metadata and the backend fallback mirror it.
 ### Added
 
 - Windows and Linux x64 PCs whose NVIDIA cards are all GTX 900/1000-series (compute capability 5.0 to 6.x, driver 525 or newer) now run on the GPU with a CUDA 12.6 PyTorch build, a one-time ~3 GB download on the next launch; voices, projects and models are kept (#4242)
-- Settings → General can keep VoiceStudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
+- Settings → General can keep smartoai.voicestudio and its running jobs alive in the tray when you close the window, instead of quitting (#4174)
 - Stories can merge adjacent lines with the same speaker and compatible voice/speed settings while preserving text and inline directions — thanks [cvak on Discord](https://discord.com/channels/1497926884707799144/1497926886020354102/1566929293853073429)! (#4161)
 - Added separately opted-in failure reporting through Supermetry app intake across desktop, mobile and server installs, with private metadata and consent-controlled retries (#4137)
 - Dubbing exports the selected transcript as plain UTF-8 TXT, including edited text before generating a dub, with native Save As and paired phone sharing. (#4155) — thanks @shivamdhiman999111-source!
@@ -2158,7 +2158,7 @@ metadata and the backend fallback mirror it.
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -2303,7 +2303,7 @@ This beta adds separately opted-in automatic error reports, so failures can reac
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -2505,7 +2505,7 @@ Setup and model downloads recover more reliably after interrupted transfers, low
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -2565,7 +2565,7 @@ Setup and model downloads recover more reliably after interrupted transfers, low
 - Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy (#4069) — thanks @hkarmoush!
 - Turning on LAN sharing no longer crashes the backend with an Internal Server Error (#4059) — thanks @blutuxyz!
 - The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing (#4053) — thanks @b84330808!
-- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), VoiceStudio retries twice and then says to restart the computer (#4039)
+- When the operating system times out starting the engine (`spawn ETIMEDOUT`, seen on macOS), smartoai.voicestudio retries twice and then says to restart the computer (#4039)
 - Settings → Updates lists only your channel's releases, and Beta suggests switching to Stable when a newer stable is out (#4038)
 - SSML `[spell]` keeps flag, ZWJ-joined and skin-tone emoji whole instead of splitting them (#4020) — thanks @kevin9327!
 
@@ -2585,11 +2585,11 @@ Setup and model downloads recover more reliably after interrupted transfers, low
 - dots.tts voice cloning runs on Windows through audio.cpp, with no Python setup
 - Convert can keep your delivery and takes video; Dubbing exports subtitles first and moves lines between speakers
 
-**OmniVoice now uses your AMD, Intel or NVIDIA GPU, and VoiceStudio gets much harder to break.** OmniVoice GGUF runs on any Vulkan GPU on Windows and Linux, sizes its model to your card and can stay loaded between requests (opt-in, Settings → Performance), and Intel Arc GPUs run OmniVoice too. When something goes wrong, the app now keeps going: setup offers a much smaller CPU build when the PyTorch download keeps failing, retries stalled downloads, and VoiceStudio moves to the CPU with a notice when the GPU fails. On Windows, models load one file at a time to avoid a crash on first launch, and an engine crash names the library behind it and offers Restart on CPU.
+**OmniVoice now uses your AMD, Intel or NVIDIA GPU, and smartoai.voicestudio gets much harder to break.** OmniVoice GGUF runs on any Vulkan GPU on Windows and Linux, sizes its model to your card and can stay loaded between requests (opt-in, Settings → Performance), and Intel Arc GPUs run OmniVoice too. When something goes wrong, the app now keeps going: setup offers a much smaller CPU build when the PyTorch download keeps failing, retries stalled downloads, and smartoai.voicestudio moves to the CPU with a notice when the GPU fails. On Windows, models load one file at a time to avoid a crash on first launch, and an engine crash names the library behind it and offers Restart on CPU.
 
 This release also brings dots.tts voice cloning to Windows with no Python setup, Convert that keeps your delivery and takes video, dubbing that exports subtitles first and moves lines between speakers, a `voicestudio` terminal command, background updates, a new macOS installer window, and hundreds of fixes to dubbing, setup, audiobooks and the phone apps.
 
-![The new macOS installer window: drag VoiceStudio to Applications (preview built from the installer's own background and icons)](https://raw.githubusercontent.com/debpalash/VoiceStudio/main/docs/assets/releases/0.5.8-beta.5-macos-installer.png)
+![The new macOS installer window: drag smartoai.voicestudio to Applications (preview built from the installer's own background and icons)](https://raw.githubusercontent.com/debpalash/VoiceStudio/main/docs/assets/releases/0.5.8-beta.5-macos-installer.png)
 
 *The new macOS installer window (#4001).*
 
@@ -2605,15 +2605,15 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - The macOS installer window has a new branded background, larger icons and a clean volume name without the processor suffix (#4001)
 - The backend starts lighter and faster: speech-recognition engines are checked in a short-lived helper process instead of being loaded at startup, while broken installs are still reported as unavailable (#3924, #3946)
 - The app opens with less code to load: the audio and video players load with the first clip played and returning users skip the first-run setup screens, cutting the startup bundle by about 6%, and a new offline benchmark with a CI check on bundle growth tracks startup, memory, CPU and bundle size (#3924, #3940, #3943)
-- Settings → VoiceStudio account lists what to sync and your devices as compact, aligned rows with icons, a Pro badge with one Get Pro link for locked items, and device rows that show OS and when each was last active (#3937)
+- Settings → smartoai.voicestudio account lists what to sync and your devices as compact, aligned rows with icons, a Pro badge with one Get Pro link for locked items, and device rows that show OS and when each was last active (#3937)
 - The runtime setup screen fits one window: one status line, the install folder with free space, one main action (or the exact fix, such as choosing another folder when the drive is full), with language, region, Python and remote options under Options and recovery tools under More fixes (#3934)
 - OmniVoice GGUF can keep its runtime loaded between requests to skip the reload before each generation, as an opt-in under Settings → Performance (#3965, #3654)
 - The audio.cpp runtime updates to v0.9.4; installed Breeze-TTS-2, dots.tts and Sortformer models keep working without a re-download, and the previous runtime keeps running them until you install the update (#3129)
 - Updates now download in the background and install when you quit, with a compact title-bar pill for progress, Restart and Retry, clearer error messages and a restart prompt when work is running (#3928)
 - The top bar is more compact: the account button is just your profile photo, or a person icon when signed out, and the GitHub star count is shortened (#3922)
 - Product analytics moved from PostHog to Supermetry, still only after a yes at the first-run prompt, and now also records which engine ran each generation and transcription (#3902)
-- Restyled Settings → VoiceStudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0% (#3885)
-- Account sign-in is available in every build, still off until you turn it on, and now starts on the VoiceStudio dashboard with a separate Sign up option (#3850)
+- Restyled Settings → smartoai.voicestudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0% (#3885)
+- Account sign-in is available in every build, still off until you turn it on, and now starts on the smartoai.voicestudio dashboard with a separate Sign up option (#3850)
 - The Pro page in the app now shows the correct $199 Lifetime price (#3831)
 - Mac releases use an Apple API key for notarization instead of an account password (#3775) — thanks @velixio!
 - Source development now prepares the local API environment before launching Electron (#3637)
@@ -2631,9 +2631,9 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Qwen Base can deliver audio during generation on the speech WebSocket (#3992) — thanks @kellerkind84!
 - OpenAI-compatible PCM speech can stream during synthesis, with native Qwen3-TTS Base support on Apple Silicon and provisioned NVIDIA systems (#3976) — thanks @kellerkind84!
 - The account menu in the window corner shows your profile photo, email, plan and cloud storage, with a Manage plan link (#3955)
-- The VoiceStudio account card has a larger avatar that opens your profile page to change the photo, an inline display-name editor, a plan badge with icon, an iconized storage meter, and icon buttons for refresh and sign out (#3948)
+- The smartoai.voicestudio account card has a larger avatar that opens your profile page to change the photo, an inline display-name editor, a plan badge with icon, an iconized storage meter, and icon buttons for refresh and sign out (#3948)
 - Pronunciation dictionaries can now belong to a single voice: switch the pronunciation settings to This voice and its entries win over the language dictionary whenever that voice speaks (#3873)
-- New `voicestudio` terminal command: use voices, speech, transcription, dubbing and models from your terminal, with VoiceStudio starting in the background when needed, plus Tab completion (#3828) — thanks @mostafa-ismail-2004!
+- New `voicestudio` terminal command: use voices, speech, transcription, dubbing and models from your terminal, with smartoai.voicestudio starting in the background when needed, plus Tab completion (#3828) — thanks @mostafa-ismail-2004!
 - An OpenAI-compatible LLM provider with an API key can now use plain HTTP on a trusted LAN IP address, through a new per-provider opt-in that is off by default (#3811)
 - Ming-3.0-tts, an opt-in 0.5B voice-cloning engine for Chinese, English, Japanese, Korean, French, German and Spanish on NVIDIA GPUs, installs in its own environment from Model Catalogue (#3793)
 - Convert voice takes a video: its voice is swapped with Keep my delivery and you get the video back, keeping picture and background when they can be preserved, otherwise the converted audio with a message (#3750)
@@ -2656,7 +2656,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Audiobook and Stories scripts take a per-line `[emotion:...]` direction (one line scared, the next excited) on IndexTTS2, CosyVoice 3 and VoxCPM2; other engines and the phone apps skip the tag instead of reading it aloud (#3664) — thanks @sidmax7!
 - Settings → Account has a Refresh button that reloads your profile and plan (#3850)
 - When the large PyTorch download keeps failing, setup now offers a much smaller CPU version so you still get a working app (#3846)
-- VoiceStudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
+- smartoai.voicestudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
 - Crash reports now show what was running and how much memory was free, so out-of-memory crashes are easy to spot (#3844)
 - Install and startup failures now name a cause, show the fix first and fill in their own bug report; setup warns about Smart App Control and tests Python before the large download (#3810)
 - Add an Arch Linux development source package with package-managed updates (#3771)
@@ -2668,7 +2668,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Opt-in Settings switch fills [pause] markers and audiobook gaps with the take's own room tone instead of digital silence (#3615, #3611) — thanks @carmoe-prog for the idea!
 - OmniVoice GGUF uses AMD, Intel and NVIDIA GPUs through Vulkan on Windows and Linux, sizes its model to the GPU, adds a model quant picker with Download, and offers a one-time Use GPU prompt when PyTorch has no GPU (#3615, #3599) — thanks @dutch2005!
 - Galician (Galego) is now available as an app language on desktop and mobile (#3594) — thanks @B1NAR10!
-- Supermetry joins as VoiceStudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
+- Supermetry joins as smartoai.voicestudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
 - dots.tts now runs on Windows too: the new audio.cpp dots.tts engine clones voices in many languages with no Python setup, and Model Catalogue installs and removes each audio.cpp model on its own (#3574, #2665) — thanks @HuntingSuccubus!
 - Convert can now keep your delivery: turn on Keep my delivery to change only the voice while your timing, pauses and intonation stay as recorded (needs CosyVoice 3) (#3573, #3421)
 - A transcribed video can be exported before dubbing: subtitles of the edited transcript, or the original video with burned-in subtitles (#3555, #3393) — thanks @EntityinArray!
@@ -2678,7 +2678,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Transcribe adds an Identify speakers switch in accurate mode, with speaker labels in segments and exports (#3535) — thanks @adrianchen91!
 - Dubbing can jump between flagged transcript segments, including offscreen rows, with Previous and Next issue controls (#3535) — thanks @Thakay!
 - Voice Cloning's Emotion button is always on the composer and adapts to the engine — sliders on IndexTTS2, a written direction on CosyVoice 3 and VoxCPM2, and a clear explanation elsewhere; Insert menus gray out tags the engine would read aloud (#3422)
-- Nix / NixOS users can build and run VoiceStudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
+- Nix / NixOS users can build and run smartoai.voicestudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
 - Opper is available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2668) — thanks @Felixkw12!
 - API Route is now available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2596) — thanks @DennyHo0917!
 
@@ -2688,7 +2688,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - README sponsor credits link strategic sponsors to their repositories, add Spicrawl as a special sponsor, align and space the logos, and direct inquiries to sponsor@voicestudio.sh; the star celebration is removed (#3674, #3717, #3721, #3862, #3975)
 - Added an install issue tracker that lists known problems by severity and fix status (#3838)
 - The READMEs showcase community video tutorials, including Nafay 3D's (#3735, #3809)
-- The README has a compact header with flat badges, the Trendshift badge, Discord, Pro and Cloud links and tidy language links, a larger headline describing VoiceStudio as an AI voice studio for every device, clear download actions and illustrated feature guides (#3653, #3658, #3659, #3660, #3676, #3677, #3691, #3693, #3796, #3797, #3798, #3799, #3800, #3807, #3808)
+- The README has a compact header with flat badges, the Trendshift badge, Discord, Pro and Cloud links and tidy language links, a larger headline describing smartoai.voicestudio as an AI voice studio for every device, clear download actions and illustrated feature guides (#3653, #3658, #3659, #3660, #3676, #3677, #3691, #3693, #3796, #3797, #3798, #3799, #3800, #3807, #3808)
 - Expanded the README to 20 languages with consistent installation commands, guides and language navigation (#3791)
 - Celebrated 100,000 GitHub stars and thanked the community in all five READMEs (#3790)
 - Organize platform install methods, add Homebrew and keep Docker data on its volume (#3774)
@@ -2697,10 +2697,10 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Feature OpenGTM, Opal and Supermetry as strategic sponsors and introduce their open-source projects in the README (#3687)
 - Refresh the README and store screenshots with the default dark theme, a framed feature tour and lighter galleries (#3665)
 - README download tables have flat platform icons, group the Snap Store badge with Linux, and fit phone and tablet widths without sideways scrolling (#3661, #3662, #3663)
-- The README and Linux install guide link straight to VoiceStudio on the Snap Store (#3649)
+- The README and Linux install guide link straight to smartoai.voicestudio on the Snap Store (#3649)
 - The project structure guide counts the current number of backend service modules (#3610)
 - Translated READMEs (Chinese, Japanese, Korean, Russian) follow the new layout (#3604)
-- README rewritten: what VoiceStudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
+- README rewritten: what smartoai.voicestudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
 - Troubleshooting explains why Windows Smart App Control can block engine DLLs even in a signed app, and what you can do about it (#3571, #3209) — thanks @ark2006aug13-byte!
 - Install docs say every Apple Silicon Mac is supported, not only M1–M5, and explain the "not supported on this Mac" message from the Intel download (#3557, #3074) — thanks @dahaideweiba!
 - New step-by-step guide to dubbing a video with several characters, with a Hindi worked example (#3555, #3424)
@@ -2743,7 +2743,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - The desktop helper no longer wakes every 8 ms while a dictation shortcut is set, so the installed app stays idle in the background (#3924, #3945)
 - Updates no longer leave a second copy of the installed update (about 270 MB) in the updater cache; a downloaded newer update is kept (#3939)
 - Sidebar tabs such as Design and Saved no longer cut off to a single letter next to the macOS window buttons (#3926)
-- MCP tools now say why VoiceStudio refused a request, such as a model licence to accept, instead of a bare HTTP status, with secrets and home paths removed (#3916) — thanks @meosbrand!
+- MCP tools now say why smartoai.voicestudio refused a request, such as a model licence to accept, instead of a bare HTTP status, with secrets and home paths removed (#3916) — thanks @meosbrand!
 - The Windows uninstaller now offers (default No) to also delete the downloaded runtime and models, keeping your voices and projects (#3911)
 - Generate Dub and Batch no longer stop with "Choose a supported language" for Chinese (Simplified) or Chinese (Traditional) on engines that speak Chinese (#3685, #3883) — thanks @victorberinde2-debug!
 - The Snap now starts under XWayland by default instead of crashing on native Wayland (set `VOICESTUDIO_SNAP_OZONE_PLATFORM=wayland` to opt back in), and its dictation shortcut helper loads again (#3878, #3879)
@@ -2797,15 +2797,15 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Keep native Vulkan GPU discovery working when hidden Windows full reports hang, and require the Windows Vulkan release payload (#3648) — thanks @dutch2005!
 - Diarisation models that need licence acceptance, such as Sortformer, now show the licence button so you can accept it (#3642, #3647) — thanks @hkarmoush!
 - Source startup now explains when Node.js is too old and how to upgrade before setup or Electron downloads (#3854) — thanks @velixio!
-- Signing out of your VoiceStudio account always forgets it on this device, even offline (#3850)
+- Signing out of your smartoai.voicestudio account always forgets it on this device, even offline (#3850)
 - Setup keeps the install folder you choose, even if it already holds files, instead of going back to the system drive (#3847)
 - AMD cards that need a remap now work on Linux from the first run, and a ROCm install stays selected across launches and updates (#3843)
 - Dubbing no longer turns an unlisted language tag into a different language: Filipino stays Filipino, Estonian stays Estonian, and unknown tags stay unknown instead of becoming Finnish or Spanish (#3834) — thanks @teehihi!
-- Creating workflows and other content no longer fails when VoiceStudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
+- Creating workflows and other content no longer fails when smartoai.voicestudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
 - Setup detects stalled downloads, offers diagnostic logs and support links, and allows more time for large package downloads (#3785)
 - Android voice cloning shows progress and keeps Cancel visible while protecting the selected recording (#3782)
 - Backend launch tests model supported hosts explicitly so Intel Mac packaging can finish its checks (#3754)
-- Mac App Store packages use the bundle identifier registered for VoiceStudio Pro for Mac (#3753)
+- Mac App Store packages use the bundle identifier registered for smartoai.voicestudio Pro for Mac (#3753)
 - Phone model downloads resume with background transfers, parallel ranges, automatic retries, and visible percentage, speed and time remaining (#3752)
 - iOS store builds sign, export and upload: the Share extension, widget and App Group use their registered identifiers, and the required privacy declarations are bundled (#3742, #3743, #3744)
 - When the backend never answers and prints nothing, the error now quotes the backend's own log from that launch, so you can see where startup stalled (#3724) — thanks @meutex!
@@ -2843,7 +2843,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Dubbed lines now start on detected speech, so a sigh, breath or footstep before a line no longer makes it start early, and trailing breaths no longer pad its slot (#3573, #3419)
 - VoxCPM2 generates again on NVIDIA GPUs when it runs in the main engine, instead of failing every time with a CUDA graph assertion (#3571, #3567) — thanks @Fguarien!
 - The OmniVoice GGUF engine now works out of the box: Windows, Apple Silicon and Linux installers ship its native runtime (#3569, #2780) — thanks @DestinyQJY and @chiarorosa!
-- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and VoiceStudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
+- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and smartoai.voicestudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
 - First-run setup downloads large wheels such as the Windows CUDA `torch` over several connections and resumes them after Cancel or Retry, instead of crawling at about 1 MB/s on networks that limit each connection (#3557, #3411, #3060, #3202) — thanks @justcallme-A and @hadialshaer!
 - The app no longer crashes with an "insertBefore" error when browser page translation or an extension changes the page (#3555, #3168) — thanks @wwwfelipe29-ai!
 - An engine install that needs a C++ compiler, such as CosyVoice 3, now says which build tools to install instead of blaming the network (#3553, #3423)
@@ -2866,14 +2866,14 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Model packs preselect the largest pack that fits your free disk space instead of Max (#3546)
 - Settings → Storage shows one low-disk warning, and the disk bar turns amber or red when nearly full (#3546)
 - Settings search lists only matching pages and finds Theme by "dark" or "light" and model families by name (#3546)
-- Settings → Usage no longer says VoiceStudio has no analytics; optional analytics is controlled in Privacy (#3546)
+- Settings → Usage no longer says smartoai.voicestudio has no analytics; optional analytics is controlled in Privacy (#3546)
 - Settings → Updates "What's new" shows formatted release notes instead of raw markdown tables and links (#3546)
 - Job progress history repairs duplicate event numbers so replayed progress never skips or repeats a step (#3542) — thanks @sedatdagg!
 - Long transcriptions no longer repeat themselves, and the transcription model stays loaded between requests (#3542) — thanks @gifmac!
 - The OmniVoice GGUF runtime builds for every x86-64 CPU, and a runtime that hits an illegal instruction is reported clearly (#3542) — thanks @inteligencia66!
 - Streamed generations and long-form renders stay connected behind proxies such as Cloudflare while a slow chunk or chapter renders (#3542) — thanks @fouadSalkini!
 - `bun run start` and `bun run preview` launch the desktop app again on a fresh checkout (#3542) — thanks @inteligencia66!
-- Turning off Tailscale sharing removes only VoiceStudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
+- Turning off Tailscale sharing removes only smartoai.voicestudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
 - Saved Voice Design profiles preserve natural-language prompts across reopening, previewing, and portable export/import (#3541) — thanks @XiaoPuOuO!
 - Audiobook and Stories renders keep cached chapters during overlapping resumes, stay responsive while preparing the cache, and remove incomplete outputs when assembly fails or is cancelled (#3540) — thanks @Bortlesboat!
 - GPU acceleration report names a card the installed PyTorch build has no kernels for, instead of reporting a CUDA start that would work and pointing at a driver update that cannot add them (#3540) — thanks @Faisal-Fayaz!
@@ -2965,7 +2965,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Four renderer smoke tests run in CI again after a test-helper move hid them from the smoke inventory (#3600)
 - The broken-link check covers CHANGELOG.md and SPONSORS.md, so a rotted link on a repository-root page fails the suite instead of going unnoticed (#3572) — thanks @AliAladraj!
 - The Linux GGUF runtime build no longer runs out of memory on CI runners (#3569, #2780)
-- Snapcraft Builds can package VoiceStudio from the published release (#3545)
+- Snapcraft Builds can package smartoai.voicestudio from the published release (#3545)
 - The iOS Home UI test reliably opens every Home card again instead of flicking cards out of view (#3543)
 - The Python test suite no longer aborts on Windows when bun was installed through npm (#3534) — thanks @shubhankarkanase90-byte!
 - Pull requests with a changelog fragment pass the changelog check again after a release (#3517)
@@ -3016,7 +3016,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 
 **Testing wanted:** these get their first real-hardware test in this beta, so reports are welcome: OmniVoice GGUF resident mode with the bundled `tts-server`, Intel Arc (XPU) GPUs, Restart on CPU after a graphics driver crash, the new Windows default of loading model weights one at a time, and the new macOS DMG window.
 
-![The new macOS installer window: drag VoiceStudio to Applications (preview built from the installer's own background and icons)](https://raw.githubusercontent.com/debpalash/VoiceStudio/main/docs/assets/releases/0.5.8-beta.5-macos-installer.png)
+![The new macOS installer window: drag smartoai.voicestudio to Applications (preview built from the installer's own background and icons)](https://raw.githubusercontent.com/debpalash/VoiceStudio/main/docs/assets/releases/0.5.8-beta.5-macos-installer.png)
 
 **Thanks:** @mrnitrox (Intel Arc support, #4022) and @khawajaJunaid (Intel Mac Radeon docs, #4014) for code; @tera-png (#3980), @Imammahmuda1804 (#3767), @oryx-system (#3772), @pimeNtex (#4024) and @Patrix9999 (#2818) for bug reports.
 
@@ -3024,13 +3024,13 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/VoiceStudio-0.5.8-beta.5-win-x64.exe) |
-| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/VoiceStudio-0.5.8-beta.5-win-arm64.exe) |
-| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/VoiceStudio-0.5.8-beta.5-mac-arm64.dmg) |
-| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/VoiceStudio-0.5.8-beta.5-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/VoiceStudio-0.5.8-beta.5-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/VoiceStudio-0.5.8-beta.5-linux-x64.deb) |
-| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/VoiceStudio-0.5.8-beta.5-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/VoiceStudio-0.5.8-beta.5-android.aab) |
-| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/VoiceStudio-0.5.8-beta.5-ios-unsigned.ipa) (sideload with your own Apple ID) |
+| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/smartoai.voicestudio-0.5.8-beta.5-win-x64.exe) |
+| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/smartoai.voicestudio-0.5.8-beta.5-win-arm64.exe) |
+| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/smartoai.voicestudio-0.5.8-beta.5-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/smartoai.voicestudio-0.5.8-beta.5-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/smartoai.voicestudio-0.5.8-beta.5-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/smartoai.voicestudio-0.5.8-beta.5-linux-x64.deb) |
+| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/smartoai.voicestudio-0.5.8-beta.5-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/smartoai.voicestudio-0.5.8-beta.5-android.aab) |
+| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.5/smartoai.voicestudio-0.5.8-beta.5-ios-unsigned.ipa) (sideload with your own Apple ID) |
 
 **Upgrading:** Install over your existing app; voices, projects and settings are kept.
 
@@ -3049,15 +3049,15 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - The macOS installer window has a new branded background, larger icons and a clean volume name without the processor suffix (#4001)
 - The backend starts lighter and faster: speech-recognition engines are checked in a short-lived helper process instead of being loaded at startup, while broken installs are still reported as unavailable (#3924, #3946)
 - The app opens with less code to load: the audio and video players load with the first clip played and returning users skip the first-run setup screens, cutting the startup bundle by about 6%, and a new offline benchmark with a CI check on bundle growth tracks startup, memory, CPU and bundle size (#3924, #3940, #3943)
-- Settings → VoiceStudio account lists what to sync and your devices as compact, aligned rows with icons, a Pro badge with one Get Pro link for locked items, and device rows that show OS and when each was last active (#3937)
+- Settings → smartoai.voicestudio account lists what to sync and your devices as compact, aligned rows with icons, a Pro badge with one Get Pro link for locked items, and device rows that show OS and when each was last active (#3937)
 - The runtime setup screen fits one window: one status line, the install folder with free space, one main action (or the exact fix, such as choosing another folder when the drive is full), with language, region, Python and remote options under Options and recovery tools under More fixes (#3934)
 - OmniVoice GGUF can keep its runtime loaded between requests to skip the reload before each generation, as an opt-in under Settings → Performance (#3965, #3654)
 - The audio.cpp runtime updates to v0.9.4; installed Breeze-TTS-2, dots.tts and Sortformer models keep working without a re-download, and the previous runtime keeps running them until you install the update (#3129)
 - Updates now download in the background and install when you quit, with a compact title-bar pill for progress, Restart and Retry, clearer error messages and a restart prompt when work is running (#3928)
 - The top bar is more compact: the account button is just your profile photo, or a person icon when signed out, and the GitHub star count is shortened (#3922).
 - Product analytics moved from PostHog to Supermetry, still only after a yes at the first-run prompt, and now also records which engine ran each generation and transcription. (#3902)
-- Restyled Settings → VoiceStudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0%. (#3885)
-- Account sign-in is available in every build, still off until you turn it on, and now starts on the VoiceStudio dashboard with a separate Sign up option (#3850)
+- Restyled Settings → smartoai.voicestudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0%. (#3885)
+- Account sign-in is available in every build, still off until you turn it on, and now starts on the smartoai.voicestudio dashboard with a separate Sign up option (#3850)
 - The Pro page in the app now shows the correct $199 Lifetime price (#3831)
 - Mac releases use an Apple API key for notarization instead of an account password. (#3775) — thanks @velixio!
 - Source development now prepares the local API environment before launching Electron (#3637)
@@ -3074,9 +3074,9 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Qwen Base can deliver audio during generation on the speech WebSocket (#3992) — thanks @kellerkind84!
 - OpenAI-compatible PCM speech can stream during synthesis, with native Qwen3-TTS Base support on Apple Silicon and provisioned NVIDIA systems (#3976) — thanks @kellerkind84!
 - The account menu in the window corner shows your profile photo, email, plan and cloud storage, with a Manage plan link (#3955)
-- The VoiceStudio account card has a larger avatar that opens your profile page to change the photo, an inline display-name editor, a plan badge with icon, an iconized storage meter, and icon buttons for refresh and sign out (#3948)
+- The smartoai.voicestudio account card has a larger avatar that opens your profile page to change the photo, an inline display-name editor, a plan badge with icon, an iconized storage meter, and icon buttons for refresh and sign out (#3948)
 - Pronunciation dictionaries can now belong to a single voice: switch the pronunciation settings to This voice and its entries win over the language dictionary whenever that voice speaks (#3873)
-- New `voicestudio` terminal command: use voices, speech, transcription, dubbing and models from your terminal, with VoiceStudio starting in the background when needed, plus Tab completion (#3828) — thanks @mostafa-ismail-2004!
+- New `voicestudio` terminal command: use voices, speech, transcription, dubbing and models from your terminal, with smartoai.voicestudio starting in the background when needed, plus Tab completion (#3828) — thanks @mostafa-ismail-2004!
 - An OpenAI-compatible LLM provider with an API key can now use plain HTTP on a trusted LAN IP address, through a new per-provider opt-in that is off by default (#3811)
 - Ming-3.0-tts, an opt-in 0.5B voice-cloning engine for Chinese, English, Japanese, Korean, French, German and Spanish on NVIDIA GPUs, installs in its own environment from Model Catalogue (#3793)
 - Convert voice takes a video: its voice is swapped with Keep my delivery and you get the video back, keeping picture and background when they can be preserved, otherwise the converted audio with a message (#3750)
@@ -3099,7 +3099,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Audiobook and Stories scripts take a per-line `[emotion:...]` direction (one line scared, the next excited) on IndexTTS2, CosyVoice 3 and VoxCPM2; other engines and the phone apps skip the tag instead of reading it aloud (#3664) — thanks @sidmax7!
 - Settings → Account has a Refresh button that reloads your profile and plan (#3850)
 - When the large PyTorch download keeps failing, setup now offers a much smaller CPU version so you still get a working app (#3846)
-- VoiceStudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
+- smartoai.voicestudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
 - Crash reports now show what was running and how much memory was free, so out-of-memory crashes are easy to spot (#3844)
 - Install and startup failures now name a cause, show the fix first and fill in their own bug report; setup warns about Smart App Control and tests Python before the large download (#3810)
 - Add an Arch Linux development source package with package-managed updates (#3771)
@@ -3111,7 +3111,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Opt-in Settings switch fills [pause] markers and audiobook gaps with the take's own room tone instead of digital silence (#3615, #3611) — thanks @carmoe-prog for the idea!
 - OmniVoice GGUF uses AMD, Intel and NVIDIA GPUs through Vulkan on Windows and Linux, sizes its model to the GPU, adds a model quant picker with Download, and offers a one-time Use GPU prompt when PyTorch has no GPU (#3615, #3599) — thanks @dutch2005!
 - Galician (Galego) is now available as an app language on desktop and mobile (#3594) — thanks @B1NAR10!
-- Supermetry joins as VoiceStudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
+- Supermetry joins as smartoai.voicestudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
 - dots.tts now runs on Windows too: the new audio.cpp dots.tts engine clones voices in many languages with no Python setup, and Model Catalogue installs and removes each audio.cpp model on its own (#3574, #2665) — thanks @HuntingSuccubus!
 - Convert can now keep your delivery: turn on Keep my delivery to change only the voice while your timing, pauses and intonation stay as recorded (needs CosyVoice 3) (#3573, #3421)
 - A transcribed video can be exported before dubbing: subtitles of the edited transcript, or the original video with burned-in subtitles (#3555, #3393) — thanks @EntityinArray!
@@ -3121,7 +3121,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Transcribe adds an Identify speakers switch in accurate mode, with speaker labels in segments and exports (#3535) — thanks @adrianchen91!
 - Dubbing can jump between flagged transcript segments, including offscreen rows, with Previous and Next issue controls (#3535) — thanks @Thakay!
 - Voice Cloning's Emotion button is always on the composer and adapts to the engine — sliders on IndexTTS2, a written direction on CosyVoice 3 and VoxCPM2, and a clear explanation elsewhere; Insert menus gray out tags the engine would read aloud (#3422)
-- Nix / NixOS users can build and run VoiceStudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
+- Nix / NixOS users can build and run smartoai.voicestudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
 - Opper is available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2668) — thanks @Felixkw12!
 - API Route is now available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2596) — thanks @DennyHo0917!
 
@@ -3144,10 +3144,10 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Organize platform install methods, add Homebrew and keep Docker data on its volume (#3774)
 - Add AUR downloads and yay/pacman installation instructions to all READMEs (#3773)
 - Remove superseded implementation plans and index current guides, roadmap and retained design references (#3768)
-- Link to Nafay 3D's community VoiceStudio video tutorial at the bottom of the English and translated READMEs. (#3735)
+- Link to Nafay 3D's community smartoai.voicestudio video tutorial at the bottom of the English and translated READMEs. (#3735)
 - Aligned the special-sponsor logo with the centered README sponsor credits. (#3721)
 - Linked strategic-sponsor logos to their GitHub repositories and added Spicrawl as a special sponsor. (#3717)
-- Align the README header icon vertically with the VoiceStudio title (#3693)
+- Align the README header icon vertically with the smartoai.voicestudio title (#3693)
 - Enlarge the README headline, feature summary and device summary with a descending type hierarchy (#3691)
 - Feature OpenGTM, Opal and Supermetry as strategic sponsors and introduce their open-source projects in the README (#3687)
 - Place language links after the main navigation in all README headers (#3677)
@@ -3158,13 +3158,13 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Add flat rose platform icons to the README download tables (#3662)
 - Group the Snap Store badge with Linux downloads under Platforms in the READMEs (#3661)
 - List laptops, desktops, servers, phones and tablets in the README device line (#3660)
-- Describe VoiceStudio as an AI voice studio in the README headlines (#3659)
+- Describe smartoai.voicestudio as an AI voice studio in the README headlines (#3659)
 - Restore the official Trendshift ranking badge in the README headers (#3658)
 - Refresh the README with a compact header, flat badges, clear download actions and illustrated feature guides (#3653)
-- The README and Linux install guide link straight to VoiceStudio on the Snap Store (#3649)
+- The README and Linux install guide link straight to smartoai.voicestudio on the Snap Store (#3649)
 - The project structure guide counts the current number of backend service modules (#3610)
 - Translated READMEs (Chinese, Japanese, Korean, Russian) follow the new layout (#3604)
-- README rewritten: what VoiceStudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
+- README rewritten: what smartoai.voicestudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
 - Troubleshooting explains why Windows Smart App Control can block engine DLLs even in a signed app, and what you can do about it (#3571, #3209) — thanks @ark2006aug13-byte!
 - Install docs say every Apple Silicon Mac is supported, not only M1–M5, and explain the "not supported on this Mac" message from the Intel download (#3557, #3074) — thanks @dahaideweiba!
 - New step-by-step guide to dubbing a video with several characters, with a Hindi worked example (#3555, #3424)
@@ -3207,7 +3207,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - The desktop helper no longer wakes every 8 ms while a dictation shortcut is set, so the installed app stays idle in the background (#3924, #3945)
 - Updates no longer leave a second copy of the installed update (about 270 MB) in the updater cache; a downloaded newer update is kept (#3939)
 - Sidebar tabs such as Design and Saved no longer cut off to a single letter next to the macOS window buttons (#3926)
-- MCP tools now say why VoiceStudio refused a request, such as a model licence to accept, instead of a bare HTTP status, with secrets and home paths removed (#3916) — thanks @meosbrand!
+- MCP tools now say why smartoai.voicestudio refused a request, such as a model licence to accept, instead of a bare HTTP status, with secrets and home paths removed (#3916) — thanks @meosbrand!
 - The Windows uninstaller now offers (default No) to also delete the downloaded runtime and models, keeping your voices and projects. (#3911)
 - Generate Dub and Batch no longer stop with "Choose a supported language" for Chinese (Simplified) or Chinese (Traditional) on engines that speak Chinese (#3685, #3883) — thanks @victorberinde2-debug!
 - The Snap now starts under XWayland by default instead of crashing on native Wayland (set `VOICESTUDIO_SNAP_OZONE_PLATFORM=wayland` to opt back in), and its dictation shortcut helper loads again (#3878, #3879)
@@ -3262,15 +3262,15 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Keep native Vulkan GPU discovery working when hidden Windows full reports hang, and require the Windows Vulkan release payload. (#3648) — thanks @dutch2005!
 - Diarisation models that need licence acceptance, such as Sortformer, now show the licence button so you can accept it (#3642, #3647) — thanks @hkarmoush!
 - Source startup now explains when Node.js is too old and how to upgrade before setup or Electron downloads (#3854) — thanks @velixio!
-- Signing out of your VoiceStudio account always forgets it on this device, even offline (#3850)
+- Signing out of your smartoai.voicestudio account always forgets it on this device, even offline (#3850)
 - Setup keeps the install folder you choose, even if it already holds files, instead of going back to the system drive (#3847)
 - AMD cards that need a remap now work on Linux from the first run, and a ROCm install stays selected across launches and updates (#3843)
 - Dubbing no longer turns an unlisted language tag into a different language: Filipino stays Filipino, Estonian stays Estonian, and unknown tags stay unknown instead of becoming Finnish or Spanish (#3834) — thanks @teehihi!
-- Creating workflows and other content no longer fails when VoiceStudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
+- Creating workflows and other content no longer fails when smartoai.voicestudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
 - Setup detects stalled downloads, offers diagnostic logs and support links, and allows more time for large package downloads. (#3785)
 - Android voice cloning shows progress and keeps Cancel visible while protecting the selected recording (#3782)
 - Backend launch tests model supported hosts explicitly so Intel Mac packaging can finish its checks (#3754)
-- Mac App Store packages use the bundle identifier registered for VoiceStudio Pro for Mac (#3753)
+- Mac App Store packages use the bundle identifier registered for smartoai.voicestudio Pro for Mac (#3753)
 - Phone model downloads resume with background transfers, parallel ranges, automatic retries, and visible percentage, speed and time remaining (#3752)
 - Fix iOS store upload by using a Share extension identifier accepted by App Store validation. (#3744)
 - Fix iOS store export by signing the workspace widget with its registered App ID. (#3743)
@@ -3311,7 +3311,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - VoxCPM2 generates again on NVIDIA GPUs when it runs in the main engine, instead of failing every time with a CUDA graph assertion (#3571, #3567) — thanks @Fguarien!
 - The OmniVoice GGUF engine now works out of the box: Windows, Apple Silicon and Linux installers ship its native runtime (#3569, #2780) — thanks @DestinyQJY and @chiarorosa!
 - OmniVoice on an older NVIDIA GPU that the installed PyTorch has no kernels for now shows as running on the CPU and gets the CPU time allowance, so slow renders are not cut short (#3565, #3067)
-- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and VoiceStudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
+- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and smartoai.voicestudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
 - First-run setup downloads large wheels such as the Windows CUDA `torch` over several connections and resumes them after Cancel or Retry, instead of crawling at about 1 MB/s on networks that limit each connection (#3557, #3411, #3060, #3202) — thanks @justcallme-A and @hadialshaer!
 - The app no longer crashes with an "insertBefore" error when browser page translation or an extension changes the page (#3555, #3168) — thanks @wwwfelipe29-ai!
 - An engine install that needs a C++ compiler, such as CosyVoice 3, now says which build tools to install instead of blaming the network (#3553, #3423)
@@ -3334,14 +3334,14 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Model packs preselect the largest pack that fits your free disk space instead of Max (#3546)
 - Settings → Storage shows one low-disk warning, and the disk bar turns amber or red when nearly full (#3546)
 - Settings search lists only matching pages and finds Theme by "dark" or "light" and model families by name (#3546)
-- Settings → Usage no longer says VoiceStudio has no analytics; optional analytics is controlled in Privacy (#3546)
+- Settings → Usage no longer says smartoai.voicestudio has no analytics; optional analytics is controlled in Privacy (#3546)
 - Settings → Updates "What's new" shows formatted release notes instead of raw markdown tables and links (#3546)
 - Job progress history repairs duplicate event numbers so replayed progress never skips or repeats a step (#3542) — thanks @sedatdagg!
 - Long transcriptions no longer repeat themselves, and the transcription model stays loaded between requests (#3542) — thanks @gifmac!
 - The OmniVoice GGUF runtime builds for every x86-64 CPU, and a runtime that hits an illegal instruction is reported clearly (#3542) — thanks @inteligencia66!
 - Streamed generations and long-form renders stay connected behind proxies such as Cloudflare while a slow chunk or chapter renders (#3542) — thanks @fouadSalkini!
 - `bun run start` and `bun run preview` launch the desktop app again on a fresh checkout (#3542) — thanks @inteligencia66!
-- Turning off Tailscale sharing removes only VoiceStudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
+- Turning off Tailscale sharing removes only smartoai.voicestudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
 - Saved Voice Design profiles preserve natural-language prompts across reopening, previewing, and portable export/import (#3541) — thanks @XiaoPuOuO!
 - Audiobook and Stories renders keep cached chapters during overlapping resumes, stay responsive while preparing the cache, and remove incomplete outputs when assembly fails or is cancelled (#3540) — thanks @Bortlesboat!
 - GPU acceleration report names a card the installed PyTorch build has no kernels for, instead of reporting a CUDA start that would work and pointing at a driver update that cannot add them (#3540) — thanks @Faisal-Fayaz!
@@ -3438,7 +3438,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Four renderer smoke tests run in CI again after a test-helper move hid them from the smoke inventory (#3600)
 - The broken-link check covers CHANGELOG.md and SPONSORS.md, so a rotted link on a repository-root page fails the suite instead of going unnoticed (#3572) — thanks @AliAladraj!
 - The Linux GGUF runtime build no longer runs out of memory on CI runners (#3569, #2780)
-- Snapcraft Builds can package VoiceStudio from the published release (#3545)
+- Snapcraft Builds can package smartoai.voicestudio from the published release (#3545)
 - The iOS Home UI test reliably opens every Home card again instead of flicking cards out of view (#3543)
 - The Python test suite no longer aborts on Windows when bun was installed through npm (#3534) — thanks @shubhankarkanase90-byte!
 - Pull requests with a changelog fragment pass the changelog check again after a release (#3517)
@@ -3459,13 +3459,13 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/VoiceStudio-0.5.8-beta.4-win-x64.exe) |
-| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/VoiceStudio-0.5.8-beta.4-win-arm64.exe) |
-| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/VoiceStudio-0.5.8-beta.4-mac-arm64.dmg) |
-| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/VoiceStudio-0.5.8-beta.4-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/VoiceStudio-0.5.8-beta.4-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/VoiceStudio-0.5.8-beta.4-linux-x64.deb) |
-| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/VoiceStudio-0.5.8-beta.4-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/VoiceStudio-0.5.8-beta.4-android.aab) |
-| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/VoiceStudio-0.5.8-beta.4-ios-unsigned.ipa) (sideload with your own Apple ID) |
+| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/smartoai.voicestudio-0.5.8-beta.4-win-x64.exe) |
+| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/smartoai.voicestudio-0.5.8-beta.4-win-arm64.exe) |
+| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/smartoai.voicestudio-0.5.8-beta.4-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/smartoai.voicestudio-0.5.8-beta.4-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/smartoai.voicestudio-0.5.8-beta.4-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/smartoai.voicestudio-0.5.8-beta.4-linux-x64.deb) |
+| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/smartoai.voicestudio-0.5.8-beta.4-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/smartoai.voicestudio-0.5.8-beta.4-android.aab) |
+| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.4/smartoai.voicestudio-0.5.8-beta.4-ios-unsigned.ipa) (sideload with your own Apple ID) |
 
 **Upgrading:** Install over your existing app; voices, projects and settings are kept.
 
@@ -3482,15 +3482,15 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 
 - The backend starts lighter and faster: speech-recognition engines are checked in a short-lived helper process instead of being loaded at startup, while broken installs are still reported as unavailable (#3924, #3946)
 - The app opens with less code to load: the audio and video players load with the first clip played and returning users skip the first-run setup screens, cutting the startup bundle by about 6%, and a new offline benchmark with a CI check on bundle growth tracks startup, memory, CPU and bundle size (#3924, #3940, #3943)
-- Settings → VoiceStudio account lists what to sync and your devices as compact, aligned rows with icons, a Pro badge with one Get Pro link for locked items, and device rows that show OS and when each was last active (#3937)
+- Settings → smartoai.voicestudio account lists what to sync and your devices as compact, aligned rows with icons, a Pro badge with one Get Pro link for locked items, and device rows that show OS and when each was last active (#3937)
 - The runtime setup screen fits one window: one status line, the install folder with free space, one main action (or the exact fix, such as choosing another folder when the drive is full), with language, region, Python and remote options under Options and recovery tools under More fixes (#3934)
 - OmniVoice GGUF can keep its runtime loaded between requests to skip the reload before each generation, as an opt-in under Settings → Performance; it stays inactive until a build ships omnivoice.cpp's `tts-server`, so nothing changes today (#3965, #3654)
 - The audio.cpp runtime updates to v0.9.4; installed Breeze-TTS-2, dots.tts and Sortformer models keep working without a re-download, and the previous runtime keeps running them until you install the update (#3129)
 - Updates now download in the background and install when you quit, with a compact title-bar pill for progress, Restart and Retry, clearer error messages and a restart prompt when work is running (#3928)
 - The top bar is more compact: the account button is just your profile photo, or a person icon when signed out, and the GitHub star count is shortened (#3922).
 - Product analytics moved from PostHog to Supermetry, still only after a yes at the first-run prompt, and now also records which engine ran each generation and transcription. (#3902)
-- Restyled Settings → VoiceStudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0%. (#3885)
-- Account sign-in is available in every build, still off until you turn it on, and now starts on the VoiceStudio dashboard with a separate Sign up option (#3850)
+- Restyled Settings → smartoai.voicestudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0%. (#3885)
+- Account sign-in is available in every build, still off until you turn it on, and now starts on the smartoai.voicestudio dashboard with a separate Sign up option (#3850)
 - The Pro page in the app now shows the correct $199 Lifetime price (#3831)
 - Mac releases use an Apple API key for notarization instead of an account password. (#3775) — thanks @velixio!
 - Source development now prepares the local API environment before launching Electron (#3637)
@@ -3506,9 +3506,9 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Qwen Base can deliver audio during generation on the speech WebSocket (#3992) — thanks @kellerkind84!
 - OpenAI-compatible PCM speech can stream during synthesis, with native Qwen3-TTS Base support on Apple Silicon and provisioned NVIDIA systems (#3976) — thanks @kellerkind84!
 - The account menu in the window corner shows your profile photo, email, plan and cloud storage, with a Manage plan link (#3955)
-- The VoiceStudio account card has a larger avatar that opens your profile page to change the photo, an inline display-name editor, a plan badge with icon, an iconized storage meter, and icon buttons for refresh and sign out (#3948)
+- The smartoai.voicestudio account card has a larger avatar that opens your profile page to change the photo, an inline display-name editor, a plan badge with icon, an iconized storage meter, and icon buttons for refresh and sign out (#3948)
 - Pronunciation dictionaries can now belong to a single voice: switch the pronunciation settings to This voice and its entries win over the language dictionary whenever that voice speaks (#3873)
-- New `voicestudio` terminal command: use voices, speech, transcription, dubbing and models from your terminal, with VoiceStudio starting in the background when needed, plus Tab completion (#3828) — thanks @mostafa-ismail-2004!
+- New `voicestudio` terminal command: use voices, speech, transcription, dubbing and models from your terminal, with smartoai.voicestudio starting in the background when needed, plus Tab completion (#3828) — thanks @mostafa-ismail-2004!
 - An OpenAI-compatible LLM provider with an API key can now use plain HTTP on a trusted LAN IP address, through a new per-provider opt-in that is off by default (#3811)
 - Ming-3.0-tts, an opt-in 0.5B voice-cloning engine for Chinese, English, Japanese, Korean, French, German and Spanish on NVIDIA GPUs, installs in its own environment from Model Catalogue (#3793)
 - Convert voice takes a video: its voice is swapped with Keep my delivery and you get the video back, keeping picture and background when they can be preserved, otherwise the converted audio with a message (#3750)
@@ -3531,7 +3531,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Audiobook and Stories scripts take a per-line `[emotion:...]` direction (one line scared, the next excited) on IndexTTS2, CosyVoice 3 and VoxCPM2; other engines and the phone apps skip the tag instead of reading it aloud (#3664) — thanks @sidmax7!
 - Settings → Account has a Refresh button that reloads your profile and plan (#3850)
 - When the large PyTorch download keeps failing, setup now offers a much smaller CPU version so you still get a working app (#3846)
-- VoiceStudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
+- smartoai.voicestudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
 - Crash reports now show what was running and how much memory was free, so out-of-memory crashes are easy to spot (#3844)
 - Install and startup failures now name a cause, show the fix first and fill in their own bug report; setup warns about Smart App Control and tests Python before the large download (#3810)
 - Add an Arch Linux development source package with package-managed updates (#3771)
@@ -3543,7 +3543,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Opt-in Settings switch fills [pause] markers and audiobook gaps with the take's own room tone instead of digital silence (#3615, #3611) — thanks @carmoe-prog for the idea!
 - OmniVoice GGUF uses AMD, Intel and NVIDIA GPUs through Vulkan on Windows and Linux, sizes its model to the GPU, adds a model quant picker with Download, and offers a one-time Use GPU prompt when PyTorch has no GPU (#3615, #3599) — thanks @dutch2005!
 - Galician (Galego) is now available as an app language on desktop and mobile (#3594) — thanks @B1NAR10!
-- Supermetry joins as VoiceStudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
+- Supermetry joins as smartoai.voicestudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
 - dots.tts now runs on Windows too: the new audio.cpp dots.tts engine clones voices in many languages with no Python setup, and Model Catalogue installs and removes each audio.cpp model on its own (#3574, #2665) — thanks @HuntingSuccubus!
 - Convert can now keep your delivery: turn on Keep my delivery to change only the voice while your timing, pauses and intonation stay as recorded (needs CosyVoice 3) (#3573, #3421)
 - A transcribed video can be exported before dubbing: subtitles of the edited transcript, or the original video with burned-in subtitles (#3555, #3393) — thanks @EntityinArray!
@@ -3553,7 +3553,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Transcribe adds an Identify speakers switch in accurate mode, with speaker labels in segments and exports (#3535) — thanks @adrianchen91!
 - Dubbing can jump between flagged transcript segments, including offscreen rows, with Previous and Next issue controls (#3535) — thanks @Thakay!
 - Voice Cloning's Emotion button is always on the composer and adapts to the engine — sliders on IndexTTS2, a written direction on CosyVoice 3 and VoxCPM2, and a clear explanation elsewhere; Insert menus gray out tags the engine would read aloud (#3422)
-- Nix / NixOS users can build and run VoiceStudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
+- Nix / NixOS users can build and run smartoai.voicestudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
 - Opper is available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2668) — thanks @Felixkw12!
 - API Route is now available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2596) — thanks @DennyHo0917!
 
@@ -3575,10 +3575,10 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Organize platform install methods, add Homebrew and keep Docker data on its volume (#3774)
 - Add AUR downloads and yay/pacman installation instructions to all READMEs (#3773)
 - Remove superseded implementation plans and index current guides, roadmap and retained design references (#3768)
-- Link to Nafay 3D's community VoiceStudio video tutorial at the bottom of the English and translated READMEs. (#3735)
+- Link to Nafay 3D's community smartoai.voicestudio video tutorial at the bottom of the English and translated READMEs. (#3735)
 - Aligned the special-sponsor logo with the centered README sponsor credits. (#3721)
 - Linked strategic-sponsor logos to their GitHub repositories and added Spicrawl as a special sponsor. (#3717)
-- Align the README header icon vertically with the VoiceStudio title (#3693)
+- Align the README header icon vertically with the smartoai.voicestudio title (#3693)
 - Enlarge the README headline, feature summary and device summary with a descending type hierarchy (#3691)
 - Feature OpenGTM, Opal and Supermetry as strategic sponsors and introduce their open-source projects in the README (#3687)
 - Place language links after the main navigation in all README headers (#3677)
@@ -3589,13 +3589,13 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Add flat rose platform icons to the README download tables (#3662)
 - Group the Snap Store badge with Linux downloads under Platforms in the READMEs (#3661)
 - List laptops, desktops, servers, phones and tablets in the README device line (#3660)
-- Describe VoiceStudio as an AI voice studio in the README headlines (#3659)
+- Describe smartoai.voicestudio as an AI voice studio in the README headlines (#3659)
 - Restore the official Trendshift ranking badge in the README headers (#3658)
 - Refresh the README with a compact header, flat badges, clear download actions and illustrated feature guides (#3653)
-- The README and Linux install guide link straight to VoiceStudio on the Snap Store (#3649)
+- The README and Linux install guide link straight to smartoai.voicestudio on the Snap Store (#3649)
 - The project structure guide counts the current number of backend service modules (#3610)
 - Translated READMEs (Chinese, Japanese, Korean, Russian) follow the new layout (#3604)
-- README rewritten: what VoiceStudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
+- README rewritten: what smartoai.voicestudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
 - Troubleshooting explains why Windows Smart App Control can block engine DLLs even in a signed app, and what you can do about it (#3571, #3209) — thanks @ark2006aug13-byte!
 - Install docs say every Apple Silicon Mac is supported, not only M1–M5, and explain the "not supported on this Mac" message from the Intel download (#3557, #3074) — thanks @dahaideweiba!
 - New step-by-step guide to dubbing a video with several characters, with a Hindi worked example (#3555, #3424)
@@ -3631,7 +3631,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - The desktop helper no longer wakes every 8 ms while a dictation shortcut is set, so the installed app stays idle in the background (#3924, #3945)
 - Updates no longer leave a second copy of the installed update (about 270 MB) in the updater cache; a downloaded newer update is kept (#3939)
 - Sidebar tabs such as Design and Saved no longer cut off to a single letter next to the macOS window buttons (#3926)
-- MCP tools now say why VoiceStudio refused a request, such as a model licence to accept, instead of a bare HTTP status, with secrets and home paths removed (#3916) — thanks @meosbrand!
+- MCP tools now say why smartoai.voicestudio refused a request, such as a model licence to accept, instead of a bare HTTP status, with secrets and home paths removed (#3916) — thanks @meosbrand!
 - The Windows uninstaller now offers (default No) to also delete the downloaded runtime and models, keeping your voices and projects. (#3911)
 - Generate Dub and Batch no longer stop with "Choose a supported language" for Chinese (Simplified) or Chinese (Traditional) on engines that speak Chinese (#3685, #3883) — thanks @victorberinde2-debug!
 - The Snap now starts under XWayland by default instead of crashing on native Wayland (set `VOICESTUDIO_SNAP_OZONE_PLATFORM=wayland` to opt back in), and its dictation shortcut helper loads again (#3878, #3879)
@@ -3686,15 +3686,15 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Keep native Vulkan GPU discovery working when hidden Windows full reports hang, and require the Windows Vulkan release payload. (#3648) — thanks @dutch2005!
 - Diarisation models that need licence acceptance, such as Sortformer, now show the licence button so you can accept it (#3642, #3647) — thanks @hkarmoush!
 - Source startup now explains when Node.js is too old and how to upgrade before setup or Electron downloads (#3854) — thanks @velixio!
-- Signing out of your VoiceStudio account always forgets it on this device, even offline (#3850)
+- Signing out of your smartoai.voicestudio account always forgets it on this device, even offline (#3850)
 - Setup keeps the install folder you choose, even if it already holds files, instead of going back to the system drive (#3847)
 - AMD cards that need a remap now work on Linux from the first run, and a ROCm install stays selected across launches and updates (#3843)
 - Dubbing no longer turns an unlisted language tag into a different language: Filipino stays Filipino, Estonian stays Estonian, and unknown tags stay unknown instead of becoming Finnish or Spanish (#3834) — thanks @teehihi!
-- Creating workflows and other content no longer fails when VoiceStudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
+- Creating workflows and other content no longer fails when smartoai.voicestudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
 - Setup detects stalled downloads, offers diagnostic logs and support links, and allows more time for large package downloads. (#3785)
 - Android voice cloning shows progress and keeps Cancel visible while protecting the selected recording (#3782)
 - Backend launch tests model supported hosts explicitly so Intel Mac packaging can finish its checks (#3754)
-- Mac App Store packages use the bundle identifier registered for VoiceStudio Pro for Mac (#3753)
+- Mac App Store packages use the bundle identifier registered for smartoai.voicestudio Pro for Mac (#3753)
 - Phone model downloads resume with background transfers, parallel ranges, automatic retries, and visible percentage, speed and time remaining (#3752)
 - Fix iOS store upload by using a Share extension identifier accepted by App Store validation. (#3744)
 - Fix iOS store export by signing the workspace widget with its registered App ID. (#3743)
@@ -3735,7 +3735,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - VoxCPM2 generates again on NVIDIA GPUs when it runs in the main engine, instead of failing every time with a CUDA graph assertion (#3571, #3567) — thanks @Fguarien!
 - The OmniVoice GGUF engine now works out of the box: Windows, Apple Silicon and Linux installers ship its native runtime (#3569, #2780) — thanks @DestinyQJY and @chiarorosa!
 - OmniVoice on an older NVIDIA GPU that the installed PyTorch has no kernels for now shows as running on the CPU and gets the CPU time allowance, so slow renders are not cut short (#3565, #3067)
-- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and VoiceStudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
+- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and smartoai.voicestudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
 - First-run setup downloads large wheels such as the Windows CUDA `torch` over several connections and resumes them after Cancel or Retry, instead of crawling at about 1 MB/s on networks that limit each connection (#3557, #3411, #3060, #3202) — thanks @justcallme-A and @hadialshaer!
 - The app no longer crashes with an "insertBefore" error when browser page translation or an extension changes the page (#3555, #3168) — thanks @wwwfelipe29-ai!
 - An engine install that needs a C++ compiler, such as CosyVoice 3, now says which build tools to install instead of blaming the network (#3553, #3423)
@@ -3758,14 +3758,14 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Model packs preselect the largest pack that fits your free disk space instead of Max (#3546)
 - Settings → Storage shows one low-disk warning, and the disk bar turns amber or red when nearly full (#3546)
 - Settings search lists only matching pages and finds Theme by "dark" or "light" and model families by name (#3546)
-- Settings → Usage no longer says VoiceStudio has no analytics; optional analytics is controlled in Privacy (#3546)
+- Settings → Usage no longer says smartoai.voicestudio has no analytics; optional analytics is controlled in Privacy (#3546)
 - Settings → Updates "What's new" shows formatted release notes instead of raw markdown tables and links (#3546)
 - Job progress history repairs duplicate event numbers so replayed progress never skips or repeats a step (#3542) — thanks @sedatdagg!
 - Long transcriptions no longer repeat themselves, and the transcription model stays loaded between requests (#3542) — thanks @gifmac!
 - The OmniVoice GGUF runtime builds for every x86-64 CPU, and a runtime that hits an illegal instruction is reported clearly (#3542) — thanks @inteligencia66!
 - Streamed generations and long-form renders stay connected behind proxies such as Cloudflare while a slow chunk or chapter renders (#3542) — thanks @fouadSalkini!
 - `bun run start` and `bun run preview` launch the desktop app again on a fresh checkout (#3542) — thanks @inteligencia66!
-- Turning off Tailscale sharing removes only VoiceStudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
+- Turning off Tailscale sharing removes only smartoai.voicestudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
 - Saved Voice Design profiles preserve natural-language prompts across reopening, previewing, and portable export/import (#3541) — thanks @XiaoPuOuO!
 - Audiobook and Stories renders keep cached chapters during overlapping resumes, stay responsive while preparing the cache, and remove incomplete outputs when assembly fails or is cancelled (#3540) — thanks @Bortlesboat!
 - GPU acceleration report names a card the installed PyTorch build has no kernels for, instead of reporting a CUDA start that would work and pointing at a driver update that cannot add them (#3540) — thanks @Faisal-Fayaz!
@@ -3857,7 +3857,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Four renderer smoke tests run in CI again after a test-helper move hid them from the smoke inventory (#3600)
 - The broken-link check covers CHANGELOG.md and SPONSORS.md, so a rotted link on a repository-root page fails the suite instead of going unnoticed (#3572) — thanks @AliAladraj!
 - The Linux GGUF runtime build no longer runs out of memory on CI runners (#3569, #2780)
-- Snapcraft Builds can package VoiceStudio from the published release (#3545)
+- Snapcraft Builds can package smartoai.voicestudio from the published release (#3545)
 - The iOS Home UI test reliably opens every Home card again instead of flicking cards out of view (#3543)
 - The Python test suite no longer aborts on Windows when bun was installed through npm (#3534) — thanks @shubhankarkanase90-byte!
 - Pull requests with a changelog fragment pass the changelog check again after a release (#3517)
@@ -3870,19 +3870,19 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 
 **AMD and Intel GPUs now speed up OmniVoice, and setup gets far more forgiving.** OmniVoice GGUF runs on AMD, Intel and NVIDIA GPUs through Vulkan on Windows and Linux, dots.tts arrives on Windows with no Python setup, and a failing PyTorch download or a broken GPU no longer leaves you without a working app.
 
-**New since beta.2:** updates now download in the background and install when you quit, with a title-bar pill for progress, Restart and Retry; Clone and Design render at best quality by default and offer faster settings only when a take is measured to be slow; you can run VoiceStudio on a Python you already have; model licence warnings clear once you accept the terms; and a more compact top bar.
+**New since beta.2:** updates now download in the background and install when you quit, with a title-bar pill for progress, Restart and Retry; Clone and Design render at best quality by default and offer faster settings only when a take is measured to be slow; you can run smartoai.voicestudio on a Python you already have; model licence warnings clear once you accept the terms; and a more compact top bar.
 
 **Download**
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/VoiceStudio-0.5.8-beta.3-win-x64.exe) |
-| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/VoiceStudio-0.5.8-beta.3-win-arm64.exe) |
-| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/VoiceStudio-0.5.8-beta.3-mac-arm64.dmg) |
-| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/VoiceStudio-0.5.8-beta.3-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/VoiceStudio-0.5.8-beta.3-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/VoiceStudio-0.5.8-beta.3-linux-x64.deb) |
-| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/VoiceStudio-0.5.8-beta.3-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/VoiceStudio-0.5.8-beta.3-android.aab) |
-| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/VoiceStudio-0.5.8-beta.3-ios-unsigned.ipa) (sideload with your own Apple ID) |
+| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/smartoai.voicestudio-0.5.8-beta.3-win-x64.exe) |
+| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/smartoai.voicestudio-0.5.8-beta.3-win-arm64.exe) |
+| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/smartoai.voicestudio-0.5.8-beta.3-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/smartoai.voicestudio-0.5.8-beta.3-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/smartoai.voicestudio-0.5.8-beta.3-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/smartoai.voicestudio-0.5.8-beta.3-linux-x64.deb) |
+| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/smartoai.voicestudio-0.5.8-beta.3-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/smartoai.voicestudio-0.5.8-beta.3-android.aab) |
+| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.3/smartoai.voicestudio-0.5.8-beta.3-ios-unsigned.ipa) (sideload with your own Apple ID) |
 
 **Upgrading:** Install over your existing app; voices, projects and settings are kept.
 
@@ -3900,8 +3900,8 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Updates now download in the background and install when you quit, with a compact title-bar pill for progress, Restart and Retry, clearer error messages and a restart prompt when work is running (#3928)
 - The top bar is more compact: the account button is just your profile photo, or a person icon when signed out, and the GitHub star count is shortened (#3922).
 - Product analytics moved from PostHog to Supermetry, still only after a yes at the first-run prompt, and now also records which engine ran each generation and transcription. (#3902)
-- Restyled Settings → VoiceStudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0%. (#3885)
-- Account sign-in is available in every build, still off until you turn it on, and now starts on the VoiceStudio dashboard with a separate Sign up option (#3850)
+- Restyled Settings → smartoai.voicestudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0%. (#3885)
+- Account sign-in is available in every build, still off until you turn it on, and now starts on the smartoai.voicestudio dashboard with a separate Sign up option (#3850)
 - The Pro page in the app now shows the correct $199 Lifetime price (#3831)
 - Mac releases use an Apple API key for notarization instead of an account password. (#3775) — thanks @velixio!
 - Source development now prepares the local API environment before launching Electron (#3637)
@@ -3927,7 +3927,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Audiobook and Stories scripts take a per-line `[emotion:...]` direction (one line scared, the next excited) on IndexTTS2, CosyVoice 3 and VoxCPM2; other engines and the phone apps skip the tag instead of reading it aloud (#3664) — thanks @sidmax7!
 - Settings → Account has a Refresh button that reloads your profile and plan (#3850)
 - When the large PyTorch download keeps failing, setup now offers a much smaller CPU version so you still get a working app (#3846)
-- VoiceStudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
+- smartoai.voicestudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
 - Crash reports now show what was running and how much memory was free, so out-of-memory crashes are easy to spot (#3844)
 - Install and startup failures now name a cause, show the fix first and fill in their own bug report; setup warns about Smart App Control and tests Python before the large download (#3810)
 - Add an Arch Linux development source package with package-managed updates (#3771)
@@ -3939,7 +3939,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Opt-in Settings switch fills [pause] markers and audiobook gaps with the take's own room tone instead of digital silence (#3615, #3611) — thanks @carmoe-prog for the idea!
 - OmniVoice GGUF uses AMD, Intel and NVIDIA GPUs through Vulkan on Windows and Linux, sizes its model to the GPU, adds a model quant picker with Download, and offers a one-time Use GPU prompt when PyTorch has no GPU (#3615, #3599) — thanks @dutch2005!
 - Galician (Galego) is now available as an app language on desktop and mobile (#3594) — thanks @B1NAR10!
-- Supermetry joins as VoiceStudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
+- Supermetry joins as smartoai.voicestudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
 - dots.tts now runs on Windows too: the new audio.cpp dots.tts engine clones voices in many languages with no Python setup, and Model Catalogue installs and removes each audio.cpp model on its own (#3574, #2665) — thanks @HuntingSuccubus!
 - Convert can now keep your delivery: turn on Keep my delivery to change only the voice while your timing, pauses and intonation stay as recorded (needs CosyVoice 3) (#3573, #3421)
 - A transcribed video can be exported before dubbing: subtitles of the edited transcript, or the original video with burned-in subtitles (#3555, #3393) — thanks @EntityinArray!
@@ -3949,7 +3949,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Transcribe adds an Identify speakers switch in accurate mode, with speaker labels in segments and exports (#3535) — thanks @adrianchen91!
 - Dubbing can jump between flagged transcript segments, including offscreen rows, with Previous and Next issue controls (#3535) — thanks @Thakay!
 - Voice Cloning's Emotion button is always on the composer and adapts to the engine — sliders on IndexTTS2, a written direction on CosyVoice 3 and VoxCPM2, and a clear explanation elsewhere; Insert menus gray out tags the engine would read aloud (#3422)
-- Nix / NixOS users can build and run VoiceStudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
+- Nix / NixOS users can build and run smartoai.voicestudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
 - Opper is available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2668) — thanks @Felixkw12!
 - API Route is now available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2596) — thanks @DennyHo0917!
 
@@ -3970,10 +3970,10 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Organize platform install methods, add Homebrew and keep Docker data on its volume (#3774)
 - Add AUR downloads and yay/pacman installation instructions to all READMEs (#3773)
 - Remove superseded implementation plans and index current guides, roadmap and retained design references (#3768)
-- Link to Nafay 3D's community VoiceStudio video tutorial at the bottom of the English and translated READMEs. (#3735)
+- Link to Nafay 3D's community smartoai.voicestudio video tutorial at the bottom of the English and translated READMEs. (#3735)
 - Aligned the special-sponsor logo with the centered README sponsor credits. (#3721)
 - Linked strategic-sponsor logos to their GitHub repositories and added Spicrawl as a special sponsor. (#3717)
-- Align the README header icon vertically with the VoiceStudio title (#3693)
+- Align the README header icon vertically with the smartoai.voicestudio title (#3693)
 - Enlarge the README headline, feature summary and device summary with a descending type hierarchy (#3691)
 - Feature OpenGTM, Opal and Supermetry as strategic sponsors and introduce their open-source projects in the README (#3687)
 - Place language links after the main navigation in all README headers (#3677)
@@ -3984,13 +3984,13 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Add flat rose platform icons to the README download tables (#3662)
 - Group the Snap Store badge with Linux downloads under Platforms in the READMEs (#3661)
 - List laptops, desktops, servers, phones and tablets in the README device line (#3660)
-- Describe VoiceStudio as an AI voice studio in the README headlines (#3659)
+- Describe smartoai.voicestudio as an AI voice studio in the README headlines (#3659)
 - Restore the official Trendshift ranking badge in the README headers (#3658)
 - Refresh the README with a compact header, flat badges, clear download actions and illustrated feature guides (#3653)
-- The README and Linux install guide link straight to VoiceStudio on the Snap Store (#3649)
+- The README and Linux install guide link straight to smartoai.voicestudio on the Snap Store (#3649)
 - The project structure guide counts the current number of backend service modules (#3610)
 - Translated READMEs (Chinese, Japanese, Korean, Russian) follow the new layout (#3604)
-- README rewritten: what VoiceStudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
+- README rewritten: what smartoai.voicestudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
 - Troubleshooting explains why Windows Smart App Control can block engine DLLs even in a signed app, and what you can do about it (#3571, #3209) — thanks @ark2006aug13-byte!
 - Install docs say every Apple Silicon Mac is supported, not only M1–M5, and explain the "not supported on this Mac" message from the Intel download (#3557, #3074) — thanks @dahaideweiba!
 - New step-by-step guide to dubbing a video with several characters, with a Hindi worked example (#3555, #3424)
@@ -4047,15 +4047,15 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Keep native Vulkan GPU discovery working when hidden Windows full reports hang, and require the Windows Vulkan release payload. (#3648) — thanks @dutch2005!
 - Diarisation models that need licence acceptance, such as Sortformer, now show the licence button so you can accept it (#3642, #3647) — thanks @hkarmoush!
 - Source startup now explains when Node.js is too old and how to upgrade before setup or Electron downloads (#3854) — thanks @velixio!
-- Signing out of your VoiceStudio account always forgets it on this device, even offline (#3850)
+- Signing out of your smartoai.voicestudio account always forgets it on this device, even offline (#3850)
 - Setup keeps the install folder you choose, even if it already holds files, instead of going back to the system drive (#3847)
 - AMD cards that need a remap now work on Linux from the first run, and a ROCm install stays selected across launches and updates (#3843)
 - Dubbing no longer turns an unlisted language tag into a different language: Filipino stays Filipino, Estonian stays Estonian, and unknown tags stay unknown instead of becoming Finnish or Spanish (#3834) — thanks @teehihi!
-- Creating workflows and other content no longer fails when VoiceStudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
+- Creating workflows and other content no longer fails when smartoai.voicestudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
 - Setup detects stalled downloads, offers diagnostic logs and support links, and allows more time for large package downloads. (#3785)
 - Android voice cloning shows progress and keeps Cancel visible while protecting the selected recording (#3782)
 - Backend launch tests model supported hosts explicitly so Intel Mac packaging can finish its checks (#3754)
-- Mac App Store packages use the bundle identifier registered for VoiceStudio Pro for Mac (#3753)
+- Mac App Store packages use the bundle identifier registered for smartoai.voicestudio Pro for Mac (#3753)
 - Phone model downloads resume with background transfers, parallel ranges, automatic retries, and visible percentage, speed and time remaining (#3752)
 - Fix iOS store upload by using a Share extension identifier accepted by App Store validation. (#3744)
 - Fix iOS store export by signing the workspace widget with its registered App ID. (#3743)
@@ -4096,7 +4096,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - VoxCPM2 generates again on NVIDIA GPUs when it runs in the main engine, instead of failing every time with a CUDA graph assertion (#3571, #3567) — thanks @Fguarien!
 - The OmniVoice GGUF engine now works out of the box: Windows, Apple Silicon and Linux installers ship its native runtime (#3569, #2780) — thanks @DestinyQJY and @chiarorosa!
 - OmniVoice on an older NVIDIA GPU that the installed PyTorch has no kernels for now shows as running on the CPU and gets the CPU time allowance, so slow renders are not cut short (#3565, #3067)
-- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and VoiceStudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
+- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and smartoai.voicestudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
 - First-run setup downloads large wheels such as the Windows CUDA `torch` over several connections and resumes them after Cancel or Retry, instead of crawling at about 1 MB/s on networks that limit each connection (#3557, #3411, #3060, #3202) — thanks @justcallme-A and @hadialshaer!
 - The app no longer crashes with an "insertBefore" error when browser page translation or an extension changes the page (#3555, #3168) — thanks @wwwfelipe29-ai!
 - An engine install that needs a C++ compiler, such as CosyVoice 3, now says which build tools to install instead of blaming the network (#3553, #3423)
@@ -4119,14 +4119,14 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Model packs preselect the largest pack that fits your free disk space instead of Max (#3546)
 - Settings → Storage shows one low-disk warning, and the disk bar turns amber or red when nearly full (#3546)
 - Settings search lists only matching pages and finds Theme by "dark" or "light" and model families by name (#3546)
-- Settings → Usage no longer says VoiceStudio has no analytics; optional analytics is controlled in Privacy (#3546)
+- Settings → Usage no longer says smartoai.voicestudio has no analytics; optional analytics is controlled in Privacy (#3546)
 - Settings → Updates "What's new" shows formatted release notes instead of raw markdown tables and links (#3546)
 - Job progress history repairs duplicate event numbers so replayed progress never skips or repeats a step (#3542) — thanks @sedatdagg!
 - Long transcriptions no longer repeat themselves, and the transcription model stays loaded between requests (#3542) — thanks @gifmac!
 - The OmniVoice GGUF runtime builds for every x86-64 CPU, and a runtime that hits an illegal instruction is reported clearly (#3542) — thanks @inteligencia66!
 - Streamed generations and long-form renders stay connected behind proxies such as Cloudflare while a slow chunk or chapter renders (#3542) — thanks @fouadSalkini!
 - `bun run start` and `bun run preview` launch the desktop app again on a fresh checkout (#3542) — thanks @inteligencia66!
-- Turning off Tailscale sharing removes only VoiceStudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
+- Turning off Tailscale sharing removes only smartoai.voicestudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
 - Saved Voice Design profiles preserve natural-language prompts across reopening, previewing, and portable export/import (#3541) — thanks @XiaoPuOuO!
 - Audiobook and Stories renders keep cached chapters during overlapping resumes, stay responsive while preparing the cache, and remove incomplete outputs when assembly fails or is cancelled (#3540) — thanks @Bortlesboat!
 - GPU acceleration report names a card the installed PyTorch build has no kernels for, instead of reporting a CUDA start that would work and pointing at a driver update that cannot add them (#3540) — thanks @Faisal-Fayaz!
@@ -4214,7 +4214,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Four renderer smoke tests run in CI again after a test-helper move hid them from the smoke inventory (#3600)
 - The broken-link check covers CHANGELOG.md and SPONSORS.md, so a rotted link on a repository-root page fails the suite instead of going unnoticed (#3572) — thanks @AliAladraj!
 - The Linux GGUF runtime build no longer runs out of memory on CI runners (#3569, #2780)
-- Snapcraft Builds can package VoiceStudio from the published release (#3545)
+- Snapcraft Builds can package smartoai.voicestudio from the published release (#3545)
 - The iOS Home UI test reliably opens every Home card again instead of flicking cards out of view (#3543)
 - The Python test suite no longer aborts on Windows when bun was installed through npm (#3534) — thanks @shubhankarkanase90-byte!
 - Pull requests with a changelog fragment pass the changelog check again after a release (#3517)
@@ -4233,13 +4233,13 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/VoiceStudio-0.5.8-beta.2-win-x64.exe) |
-| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/VoiceStudio-0.5.8-beta.2-win-arm64.exe) |
-| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/VoiceStudio-0.5.8-beta.2-mac-arm64.dmg) |
-| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/VoiceStudio-0.5.8-beta.2-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/VoiceStudio-0.5.8-beta.2-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/VoiceStudio-0.5.8-beta.2-linux-x64.deb) |
-| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/VoiceStudio-0.5.8-beta.2-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/VoiceStudio-0.5.8-beta.2-android.aab) |
-| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/VoiceStudio-0.5.8-beta.2-ios-unsigned.ipa) (sideload with your own Apple ID) |
+| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/smartoai.voicestudio-0.5.8-beta.2-win-x64.exe) |
+| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/smartoai.voicestudio-0.5.8-beta.2-win-arm64.exe) |
+| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/smartoai.voicestudio-0.5.8-beta.2-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/smartoai.voicestudio-0.5.8-beta.2-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/smartoai.voicestudio-0.5.8-beta.2-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/smartoai.voicestudio-0.5.8-beta.2-linux-x64.deb) |
+| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/smartoai.voicestudio-0.5.8-beta.2-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/smartoai.voicestudio-0.5.8-beta.2-android.aab) |
+| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.2/smartoai.voicestudio-0.5.8-beta.2-ios-unsigned.ipa) (sideload with your own Apple ID) |
 
 **Upgrading:** Install over your existing app; voices, projects and settings are kept.
 
@@ -4255,8 +4255,8 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 ### Changed
 
 - Product analytics moved from PostHog to Supermetry, still only after a yes at the first-run prompt, and now also records which engine ran each generation and transcription. (#3902)
-- Restyled Settings → VoiceStudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0%. (#3885)
-- Account sign-in is available in every build, still off until you turn it on, and now starts on the VoiceStudio dashboard with a separate Sign up option (#3850)
+- Restyled Settings → smartoai.voicestudio account to match the home page: one account card with your plan and storage, the email shown once, and a storage bar visible at 0%. (#3885)
+- Account sign-in is available in every build, still off until you turn it on, and now starts on the smartoai.voicestudio dashboard with a separate Sign up option (#3850)
 - The Pro page in the app now shows the correct $199 Lifetime price (#3831)
 - Mac releases use an Apple API key for notarization instead of an account password. (#3775) — thanks @velixio!
 - Source development now prepares the local API environment before launching Electron (#3637)
@@ -4280,7 +4280,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Audiobook and Stories scripts take a per-line `[emotion:...]` direction (one line scared, the next excited) on IndexTTS2, CosyVoice 3 and VoxCPM2; other engines and the phone apps skip the tag instead of reading it aloud (#3664) — thanks @sidmax7!
 - Settings → Account has a Refresh button that reloads your profile and plan (#3850)
 - When the large PyTorch download keeps failing, setup now offers a much smaller CPU version so you still get a working app (#3846)
-- VoiceStudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
+- smartoai.voicestudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
 - Crash reports now show what was running and how much memory was free, so out-of-memory crashes are easy to spot (#3844)
 - Install and startup failures now name a cause, show the fix first and fill in their own bug report; setup warns about Smart App Control and tests Python before the large download (#3810)
 - Add an Arch Linux development source package with package-managed updates (#3771)
@@ -4292,7 +4292,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Opt-in Settings switch fills [pause] markers and audiobook gaps with the take's own room tone instead of digital silence (#3615, #3611) — thanks @carmoe-prog for the idea!
 - OmniVoice GGUF uses AMD, Intel and NVIDIA GPUs through Vulkan on Windows and Linux, sizes its model to the GPU, adds a model quant picker with Download, and offers a one-time Use GPU prompt when PyTorch has no GPU (#3615, #3599) — thanks @dutch2005!
 - Galician (Galego) is now available as an app language on desktop and mobile (#3594) — thanks @B1NAR10!
-- Supermetry joins as VoiceStudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
+- Supermetry joins as smartoai.voicestudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
 - dots.tts now runs on Windows too: the new audio.cpp dots.tts engine clones voices in many languages with no Python setup, and Model Catalogue installs and removes each audio.cpp model on its own (#3574, #2665) — thanks @HuntingSuccubus!
 - Convert can now keep your delivery: turn on Keep my delivery to change only the voice while your timing, pauses and intonation stay as recorded (needs CosyVoice 3) (#3573, #3421)
 - A transcribed video can be exported before dubbing: subtitles of the edited transcript, or the original video with burned-in subtitles (#3555, #3393) — thanks @EntityinArray!
@@ -4302,7 +4302,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Transcribe adds an Identify speakers switch in accurate mode, with speaker labels in segments and exports (#3535) — thanks @adrianchen91!
 - Dubbing can jump between flagged transcript segments, including offscreen rows, with Previous and Next issue controls (#3535) — thanks @Thakay!
 - Voice Cloning's Emotion button is always on the composer and adapts to the engine — sliders on IndexTTS2, a written direction on CosyVoice 3 and VoxCPM2, and a clear explanation elsewhere; Insert menus gray out tags the engine would read aloud (#3422)
-- Nix / NixOS users can build and run VoiceStudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
+- Nix / NixOS users can build and run smartoai.voicestudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
 - Opper is available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2668) — thanks @Felixkw12!
 - API Route is now available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2596) — thanks @DennyHo0917!
 
@@ -4323,10 +4323,10 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Organize platform install methods, add Homebrew and keep Docker data on its volume (#3774)
 - Add AUR downloads and yay/pacman installation instructions to all READMEs (#3773)
 - Remove superseded implementation plans and index current guides, roadmap and retained design references (#3768)
-- Link to Nafay 3D's community VoiceStudio video tutorial at the bottom of the English and translated READMEs. (#3735)
+- Link to Nafay 3D's community smartoai.voicestudio video tutorial at the bottom of the English and translated READMEs. (#3735)
 - Aligned the special-sponsor logo with the centered README sponsor credits. (#3721)
 - Linked strategic-sponsor logos to their GitHub repositories and added Spicrawl as a special sponsor. (#3717)
-- Align the README header icon vertically with the VoiceStudio title (#3693)
+- Align the README header icon vertically with the smartoai.voicestudio title (#3693)
 - Enlarge the README headline, feature summary and device summary with a descending type hierarchy (#3691)
 - Feature OpenGTM, Opal and Supermetry as strategic sponsors and introduce their open-source projects in the README (#3687)
 - Place language links after the main navigation in all README headers (#3677)
@@ -4337,13 +4337,13 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Add flat rose platform icons to the README download tables (#3662)
 - Group the Snap Store badge with Linux downloads under Platforms in the READMEs (#3661)
 - List laptops, desktops, servers, phones and tablets in the README device line (#3660)
-- Describe VoiceStudio as an AI voice studio in the README headlines (#3659)
+- Describe smartoai.voicestudio as an AI voice studio in the README headlines (#3659)
 - Restore the official Trendshift ranking badge in the README headers (#3658)
 - Refresh the README with a compact header, flat badges, clear download actions and illustrated feature guides (#3653)
-- The README and Linux install guide link straight to VoiceStudio on the Snap Store (#3649)
+- The README and Linux install guide link straight to smartoai.voicestudio on the Snap Store (#3649)
 - The project structure guide counts the current number of backend service modules (#3610)
 - Translated READMEs (Chinese, Japanese, Korean, Russian) follow the new layout (#3604)
-- README rewritten: what VoiceStudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
+- README rewritten: what smartoai.voicestudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
 - Troubleshooting explains why Windows Smart App Control can block engine DLLs even in a signed app, and what you can do about it (#3571, #3209) — thanks @ark2006aug13-byte!
 - Install docs say every Apple Silicon Mac is supported, not only M1–M5, and explain the "not supported on this Mac" message from the Intel download (#3557, #3074) — thanks @dahaideweiba!
 - New step-by-step guide to dubbing a video with several characters, with a Hindi worked example (#3555, #3424)
@@ -4399,15 +4399,15 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Keep native Vulkan GPU discovery working when hidden Windows full reports hang, and require the Windows Vulkan release payload. (#3648) — thanks @dutch2005!
 - Diarisation models that need licence acceptance, such as Sortformer, now show the licence button so you can accept it (#3642, #3647) — thanks @hkarmoush!
 - Source startup now explains when Node.js is too old and how to upgrade before setup or Electron downloads (#3854) — thanks @velixio!
-- Signing out of your VoiceStudio account always forgets it on this device, even offline (#3850)
+- Signing out of your smartoai.voicestudio account always forgets it on this device, even offline (#3850)
 - Setup keeps the install folder you choose, even if it already holds files, instead of going back to the system drive (#3847)
 - AMD cards that need a remap now work on Linux from the first run, and a ROCm install stays selected across launches and updates (#3843)
 - Dubbing no longer turns an unlisted language tag into a different language: Filipino stays Filipino, Estonian stays Estonian, and unknown tags stay unknown instead of becoming Finnish or Spanish (#3834) — thanks @teehihi!
-- Creating workflows and other content no longer fails when VoiceStudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
+- Creating workflows and other content no longer fails when smartoai.voicestudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
 - Setup detects stalled downloads, offers diagnostic logs and support links, and allows more time for large package downloads. (#3785)
 - Android voice cloning shows progress and keeps Cancel visible while protecting the selected recording (#3782)
 - Backend launch tests model supported hosts explicitly so Intel Mac packaging can finish its checks (#3754)
-- Mac App Store packages use the bundle identifier registered for VoiceStudio Pro for Mac (#3753)
+- Mac App Store packages use the bundle identifier registered for smartoai.voicestudio Pro for Mac (#3753)
 - Phone model downloads resume with background transfers, parallel ranges, automatic retries, and visible percentage, speed and time remaining (#3752)
 - Fix iOS store upload by using a Share extension identifier accepted by App Store validation. (#3744)
 - Fix iOS store export by signing the workspace widget with its registered App ID. (#3743)
@@ -4448,7 +4448,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - VoxCPM2 generates again on NVIDIA GPUs when it runs in the main engine, instead of failing every time with a CUDA graph assertion (#3571, #3567) — thanks @Fguarien!
 - The OmniVoice GGUF engine now works out of the box: Windows, Apple Silicon and Linux installers ship its native runtime (#3569, #2780) — thanks @DestinyQJY and @chiarorosa!
 - OmniVoice on an older NVIDIA GPU that the installed PyTorch has no kernels for now shows as running on the CPU and gets the CPU time allowance, so slow renders are not cut short (#3565, #3067)
-- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and VoiceStudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
+- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and smartoai.voicestudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
 - First-run setup downloads large wheels such as the Windows CUDA `torch` over several connections and resumes them after Cancel or Retry, instead of crawling at about 1 MB/s on networks that limit each connection (#3557, #3411, #3060, #3202) — thanks @justcallme-A and @hadialshaer!
 - The app no longer crashes with an "insertBefore" error when browser page translation or an extension changes the page (#3555, #3168) — thanks @wwwfelipe29-ai!
 - An engine install that needs a C++ compiler, such as CosyVoice 3, now says which build tools to install instead of blaming the network (#3553, #3423)
@@ -4471,14 +4471,14 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Model packs preselect the largest pack that fits your free disk space instead of Max (#3546)
 - Settings → Storage shows one low-disk warning, and the disk bar turns amber or red when nearly full (#3546)
 - Settings search lists only matching pages and finds Theme by "dark" or "light" and model families by name (#3546)
-- Settings → Usage no longer says VoiceStudio has no analytics; optional analytics is controlled in Privacy (#3546)
+- Settings → Usage no longer says smartoai.voicestudio has no analytics; optional analytics is controlled in Privacy (#3546)
 - Settings → Updates "What's new" shows formatted release notes instead of raw markdown tables and links (#3546)
 - Job progress history repairs duplicate event numbers so replayed progress never skips or repeats a step (#3542) — thanks @sedatdagg!
 - Long transcriptions no longer repeat themselves, and the transcription model stays loaded between requests (#3542) — thanks @gifmac!
 - The OmniVoice GGUF runtime builds for every x86-64 CPU, and a runtime that hits an illegal instruction is reported clearly (#3542) — thanks @inteligencia66!
 - Streamed generations and long-form renders stay connected behind proxies such as Cloudflare while a slow chunk or chapter renders (#3542) — thanks @fouadSalkini!
 - `bun run start` and `bun run preview` launch the desktop app again on a fresh checkout (#3542) — thanks @inteligencia66!
-- Turning off Tailscale sharing removes only VoiceStudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
+- Turning off Tailscale sharing removes only smartoai.voicestudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
 - Saved Voice Design profiles preserve natural-language prompts across reopening, previewing, and portable export/import (#3541) — thanks @XiaoPuOuO!
 - Audiobook and Stories renders keep cached chapters during overlapping resumes, stay responsive while preparing the cache, and remove incomplete outputs when assembly fails or is cancelled (#3540) — thanks @Bortlesboat!
 - GPU acceleration report names a card the installed PyTorch build has no kernels for, instead of reporting a CUDA start that would work and pointing at a driver update that cannot add them (#3540) — thanks @Faisal-Fayaz!
@@ -4565,7 +4565,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Four renderer smoke tests run in CI again after a test-helper move hid them from the smoke inventory (#3600)
 - The broken-link check covers CHANGELOG.md and SPONSORS.md, so a rotted link on a repository-root page fails the suite instead of going unnoticed (#3572) — thanks @AliAladraj!
 - The Linux GGUF runtime build no longer runs out of memory on CI runners (#3569, #2780)
-- Snapcraft Builds can package VoiceStudio from the published release (#3545)
+- Snapcraft Builds can package smartoai.voicestudio from the published release (#3545)
 - The iOS Home UI test reliably opens every Home card again instead of flicking cards out of view (#3543)
 - The Python test suite no longer aborts on Windows when bun was installed through npm (#3534) — thanks @shubhankarkanase90-byte!
 - Pull requests with a changelog fragment pass the changelog check again after a release (#3517)
@@ -4582,13 +4582,13 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/VoiceStudio-0.5.8-beta.1-win-x64.exe) |
-| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/VoiceStudio-0.5.8-beta.1-win-arm64.exe) |
-| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/VoiceStudio-0.5.8-beta.1-mac-arm64.dmg) |
-| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/VoiceStudio-0.5.8-beta.1-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/VoiceStudio-0.5.8-beta.1-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/VoiceStudio-0.5.8-beta.1-linux-x64.deb) |
-| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/VoiceStudio-0.5.8-beta.1-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/VoiceStudio-0.5.8-beta.1-android.aab) |
-| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/VoiceStudio-0.5.8-beta.1-ios-unsigned.ipa) (sideload with your own Apple ID) |
+| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/smartoai.voicestudio-0.5.8-beta.1-win-x64.exe) |
+| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/smartoai.voicestudio-0.5.8-beta.1-win-arm64.exe) |
+| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/smartoai.voicestudio-0.5.8-beta.1-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/smartoai.voicestudio-0.5.8-beta.1-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/smartoai.voicestudio-0.5.8-beta.1-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/smartoai.voicestudio-0.5.8-beta.1-linux-x64.deb) |
+| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/smartoai.voicestudio-0.5.8-beta.1-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/smartoai.voicestudio-0.5.8-beta.1-android.aab) |
+| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.8-beta.1/smartoai.voicestudio-0.5.8-beta.1-ios-unsigned.ipa) (sideload with your own Apple ID) |
 
 **Upgrading:** Install over your existing app; voices, projects and settings are kept.
 
@@ -4603,7 +4603,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 
 ### Changed
 
-- Account sign-in is available in every build, still off until you turn it on, and now starts on the VoiceStudio dashboard with a separate Sign up option (#3850)
+- Account sign-in is available in every build, still off until you turn it on, and now starts on the smartoai.voicestudio dashboard with a separate Sign up option (#3850)
 - The Pro page in the app now shows the correct $199 Lifetime price (#3831)
 - Mac releases use an Apple API key for notarization instead of an account password. (#3775) — thanks @velixio!
 - Source development now prepares the local API environment before launching Electron (#3637)
@@ -4622,7 +4622,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Audiobook and Stories scripts take a per-line `[emotion:...]` direction (one line scared, the next excited) on IndexTTS2, CosyVoice 3 and VoxCPM2; other engines and the phone apps skip the tag instead of reading it aloud (#3664) — thanks @sidmax7!
 - Settings → Account has a Refresh button that reloads your profile and plan (#3850)
 - When the large PyTorch download keeps failing, setup now offers a much smaller CPU version so you still get a working app (#3846)
-- VoiceStudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
+- smartoai.voicestudio now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
 - Crash reports now show what was running and how much memory was free, so out-of-memory crashes are easy to spot (#3844)
 - Install and startup failures now name a cause, show the fix first and fill in their own bug report; setup warns about Smart App Control and tests Python before the large download (#3810)
 - Add an Arch Linux development source package with package-managed updates (#3771)
@@ -4634,7 +4634,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Opt-in Settings switch fills [pause] markers and audiobook gaps with the take's own room tone instead of digital silence (#3615, #3611) — thanks @carmoe-prog for the idea!
 - OmniVoice GGUF uses AMD, Intel and NVIDIA GPUs through Vulkan on Windows and Linux, sizes its model to the GPU, adds a model quant picker with Download, and offers a one-time Use GPU prompt when PyTorch has no GPU (#3615, #3599) — thanks @dutch2005!
 - Galician (Galego) is now available as an app language on desktop and mobile (#3594) — thanks @B1NAR10!
-- Supermetry joins as VoiceStudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
+- Supermetry joins as smartoai.voicestudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
 - dots.tts now runs on Windows too: the new audio.cpp dots.tts engine clones voices in many languages with no Python setup, and Model Catalogue installs and removes each audio.cpp model on its own (#3574, #2665) — thanks @HuntingSuccubus!
 - Convert can now keep your delivery: turn on Keep my delivery to change only the voice while your timing, pauses and intonation stay as recorded (needs CosyVoice 3) (#3573, #3421)
 - A transcribed video can be exported before dubbing: subtitles of the edited transcript, or the original video with burned-in subtitles (#3555, #3393) — thanks @EntityinArray!
@@ -4644,7 +4644,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Transcribe adds an Identify speakers switch in accurate mode, with speaker labels in segments and exports (#3535) — thanks @adrianchen91!
 - Dubbing can jump between flagged transcript segments, including offscreen rows, with Previous and Next issue controls (#3535) — thanks @Thakay!
 - Voice Cloning's Emotion button is always on the composer and adapts to the engine — sliders on IndexTTS2, a written direction on CosyVoice 3 and VoxCPM2, and a clear explanation elsewhere; Insert menus gray out tags the engine would read aloud (#3422)
-- Nix / NixOS users can build and run VoiceStudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
+- Nix / NixOS users can build and run smartoai.voicestudio from source with the new community-maintained flake (#2961) — thanks @shamil2!
 - Opper is available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2668) — thanks @Felixkw12!
 - API Route is now available as a named LLM provider for translation and rewriting, used only after you select it and add a key (#2596) — thanks @DennyHo0917!
 
@@ -4665,10 +4665,10 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Organize platform install methods, add Homebrew and keep Docker data on its volume (#3774)
 - Add AUR downloads and yay/pacman installation instructions to all READMEs (#3773)
 - Remove superseded implementation plans and index current guides, roadmap and retained design references (#3768)
-- Link to Nafay 3D's community VoiceStudio video tutorial at the bottom of the English and translated READMEs. (#3735)
+- Link to Nafay 3D's community smartoai.voicestudio video tutorial at the bottom of the English and translated READMEs. (#3735)
 - Aligned the special-sponsor logo with the centered README sponsor credits. (#3721)
 - Linked strategic-sponsor logos to their GitHub repositories and added Spicrawl as a special sponsor. (#3717)
-- Align the README header icon vertically with the VoiceStudio title (#3693)
+- Align the README header icon vertically with the smartoai.voicestudio title (#3693)
 - Enlarge the README headline, feature summary and device summary with a descending type hierarchy (#3691)
 - Feature OpenGTM, Opal and Supermetry as strategic sponsors and introduce their open-source projects in the README (#3687)
 - Place language links after the main navigation in all README headers (#3677)
@@ -4679,13 +4679,13 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Add flat rose platform icons to the README download tables (#3662)
 - Group the Snap Store badge with Linux downloads under Platforms in the READMEs (#3661)
 - List laptops, desktops, servers, phones and tablets in the README device line (#3660)
-- Describe VoiceStudio as an AI voice studio in the README headlines (#3659)
+- Describe smartoai.voicestudio as an AI voice studio in the README headlines (#3659)
 - Restore the official Trendshift ranking badge in the README headers (#3658)
 - Refresh the README with a compact header, flat badges, clear download actions and illustrated feature guides (#3653)
-- The README and Linux install guide link straight to VoiceStudio on the Snap Store (#3649)
+- The README and Linux install guide link straight to smartoai.voicestudio on the Snap Store (#3649)
 - The project structure guide counts the current number of backend service modules (#3610)
 - Translated READMEs (Chinese, Japanese, Korean, Russian) follow the new layout (#3604)
-- README rewritten: what VoiceStudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
+- README rewritten: what smartoai.voicestudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
 - Troubleshooting explains why Windows Smart App Control can block engine DLLs even in a signed app, and what you can do about it (#3571, #3209) — thanks @ark2006aug13-byte!
 - Install docs say every Apple Silicon Mac is supported, not only M1–M5, and explain the "not supported on this Mac" message from the Intel download (#3557, #3074) — thanks @dahaideweiba!
 - New step-by-step guide to dubbing a video with several characters, with a Hindi worked example (#3555, #3424)
@@ -4733,15 +4733,15 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Keep native Vulkan GPU discovery working when hidden Windows full reports hang, and require the Windows Vulkan release payload. (#3648) — thanks @dutch2005!
 - Diarisation models that need licence acceptance, such as Sortformer, now show the licence button so you can accept it (#3642, #3647) — thanks @hkarmoush!
 - Source startup now explains when Node.js is too old and how to upgrade before setup or Electron downloads (#3854) — thanks @velixio!
-- Signing out of your VoiceStudio account always forgets it on this device, even offline (#3850)
+- Signing out of your smartoai.voicestudio account always forgets it on this device, even offline (#3850)
 - Setup keeps the install folder you choose, even if it already holds files, instead of going back to the system drive (#3847)
 - AMD cards that need a remap now work on Linux from the first run, and a ROCm install stays selected across launches and updates (#3843)
 - Dubbing no longer turns an unlisted language tag into a different language: Filipino stays Filipino, Estonian stays Estonian, and unknown tags stay unknown instead of becoming Finnish or Spanish (#3834) — thanks @teehihi!
-- Creating workflows and other content no longer fails when VoiceStudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
+- Creating workflows and other content no longer fails when smartoai.voicestudio is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
 - Setup detects stalled downloads, offers diagnostic logs and support links, and allows more time for large package downloads. (#3785)
 - Android voice cloning shows progress and keeps Cancel visible while protecting the selected recording (#3782)
 - Backend launch tests model supported hosts explicitly so Intel Mac packaging can finish its checks (#3754)
-- Mac App Store packages use the bundle identifier registered for VoiceStudio Pro for Mac (#3753)
+- Mac App Store packages use the bundle identifier registered for smartoai.voicestudio Pro for Mac (#3753)
 - Phone model downloads resume with background transfers, parallel ranges, automatic retries, and visible percentage, speed and time remaining (#3752)
 - Fix iOS store upload by using a Share extension identifier accepted by App Store validation. (#3744)
 - Fix iOS store export by signing the workspace widget with its registered App ID. (#3743)
@@ -4782,7 +4782,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - VoxCPM2 generates again on NVIDIA GPUs when it runs in the main engine, instead of failing every time with a CUDA graph assertion (#3571, #3567) — thanks @Fguarien!
 - The OmniVoice GGUF engine now works out of the box: Windows, Apple Silicon and Linux installers ship its native runtime (#3569, #2780) — thanks @DestinyQJY and @chiarorosa!
 - OmniVoice on an older NVIDIA GPU that the installed PyTorch has no kernels for now shows as running on the CPU and gets the CPU time allowance, so slow renders are not cut short (#3565, #3067)
-- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and VoiceStudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
+- When Windows Smart App Control, an application control policy or an antivirus blocks one of the engine's files, the error names the blocker and smartoai.voicestudio no longer re-downloads the runtime (#3557, #3209, #3224) — thanks @ark2006aug13-byte and @pauloerv-sketch!
 - First-run setup downloads large wheels such as the Windows CUDA `torch` over several connections and resumes them after Cancel or Retry, instead of crawling at about 1 MB/s on networks that limit each connection (#3557, #3411, #3060, #3202) — thanks @justcallme-A and @hadialshaer!
 - The app no longer crashes with an "insertBefore" error when browser page translation or an extension changes the page (#3555, #3168) — thanks @wwwfelipe29-ai!
 - An engine install that needs a C++ compiler, such as CosyVoice 3, now says which build tools to install instead of blaming the network (#3553, #3423)
@@ -4805,14 +4805,14 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Model packs preselect the largest pack that fits your free disk space instead of Max (#3546)
 - Settings → Storage shows one low-disk warning, and the disk bar turns amber or red when nearly full (#3546)
 - Settings search lists only matching pages and finds Theme by "dark" or "light" and model families by name (#3546)
-- Settings → Usage no longer says VoiceStudio has no analytics; optional analytics is controlled in Privacy (#3546)
+- Settings → Usage no longer says smartoai.voicestudio has no analytics; optional analytics is controlled in Privacy (#3546)
 - Settings → Updates "What's new" shows formatted release notes instead of raw markdown tables and links (#3546)
 - Job progress history repairs duplicate event numbers so replayed progress never skips or repeats a step (#3542) — thanks @sedatdagg!
 - Long transcriptions no longer repeat themselves, and the transcription model stays loaded between requests (#3542) — thanks @gifmac!
 - The OmniVoice GGUF runtime builds for every x86-64 CPU, and a runtime that hits an illegal instruction is reported clearly (#3542) — thanks @inteligencia66!
 - Streamed generations and long-form renders stay connected behind proxies such as Cloudflare while a slow chunk or chapter renders (#3542) — thanks @fouadSalkini!
 - `bun run start` and `bun run preview` launch the desktop app again on a fresh checkout (#3542) — thanks @inteligencia66!
-- Turning off Tailscale sharing removes only VoiceStudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
+- Turning off Tailscale sharing removes only smartoai.voicestudio's own share and never resets other apps' Tailscale serve settings (#3542) — thanks @hiiqbiz-wq!
 - Saved Voice Design profiles preserve natural-language prompts across reopening, previewing, and portable export/import (#3541) — thanks @XiaoPuOuO!
 - Audiobook and Stories renders keep cached chapters during overlapping resumes, stay responsive while preparing the cache, and remove incomplete outputs when assembly fails or is cancelled (#3540) — thanks @Bortlesboat!
 - GPU acceleration report names a card the installed PyTorch build has no kernels for, instead of reporting a CUDA start that would work and pointing at a driver update that cannot add them (#3540) — thanks @Faisal-Fayaz!
@@ -4896,7 +4896,7 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 - Four renderer smoke tests run in CI again after a test-helper move hid them from the smoke inventory (#3600)
 - The broken-link check covers CHANGELOG.md and SPONSORS.md, so a rotted link on a repository-root page fails the suite instead of going unnoticed (#3572) — thanks @AliAladraj!
 - The Linux GGUF runtime build no longer runs out of memory on CI runners (#3569, #2780)
-- Snapcraft Builds can package VoiceStudio from the published release (#3545)
+- Snapcraft Builds can package smartoai.voicestudio from the published release (#3545)
 - The iOS Home UI test reliably opens every Home card again instead of flicking cards out of view (#3543)
 - The Python test suite no longer aborts on Windows when bun was installed through npm (#3534) — thanks @shubhankarkanase90-byte!
 - Pull requests with a changelog fragment pass the changelog check again after a release (#3517)
@@ -4909,27 +4909,27 @@ This release also brings dots.tts voice cloning to Windows with no Python setup,
 
 **First, an apology.** This release took much longer than it should have. Urgent family matters kept me away for a while, and I'm sorry for the wait and for the issues that sat unanswered meanwhile. Thank you for your patience and for every report, fix and kind word in the meantime.
 
-**Welcome Shimul Debnath ([@velixio](https://github.com/velixio)) to the core team.** Shimul now helps maintain VoiceStudio — reviewing pull requests, triaging issues and keeping releases moving — so the project no longer waits on one person.
+**Welcome Shimul Debnath ([@velixio](https://github.com/velixio)) to the core team.** Shimul now helps maintain smartoai.voicestudio — reviewing pull requests, triaging issues and keeping releases moving — so the project no longer waits on one person.
 
-**VoiceStudio now runs on your phone and on PCs without a GPU, and the whole app is calmer.** Preview iOS and Android apps run models on the phone itself, GPU-less computers get the small CPU PyTorch build, and the sidebar, Models, Dubbing, Stories and Workflows pages were redesigned around fewer, clearer controls.
+**smartoai.voicestudio now runs on your phone and on PCs without a GPU, and the whole app is calmer.** Preview iOS and Android apps run models on the phone itself, GPU-less computers get the small CPU PyTorch build, and the sidebar, Models, Dubbing, Stories and Workflows pages were redesigned around fewer, clearer controls.
 
-This release also adds an opt-in Beta update channel, a bottom player for takes, a GPU acceleration panel with honest Radeon reporting and the Ask VoiceStudio Agent, plus hundreds of fixes to cloning, dubbing, audiobooks, downloads and dictation.
+This release also adds an opt-in Beta update channel, a bottom player for takes, a GPU acceleration panel with honest Radeon reporting and the Ask smartoai.voicestudio Agent, plus hundreds of fixes to cloning, dubbing, audiobooks, downloads and dictation.
 
 **Download**
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/VoiceStudio-0.5.7-win-x64.exe) |
-| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/VoiceStudio-0.5.7-win-arm64.exe) |
-| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/VoiceStudio-0.5.7-mac-arm64.dmg) |
-| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/VoiceStudio-0.5.7-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/VoiceStudio-0.5.7-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/VoiceStudio-0.5.7-linux-x64.deb) |
-| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/VoiceStudio-0.5.7-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/VoiceStudio-0.5.7-android.aab) |
-| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/VoiceStudio-0.5.7-ios-unsigned.ipa) (sideload with your own Apple ID) |
+| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/smartoai.voicestudio-0.5.7-win-x64.exe) |
+| Windows ARM64 (experimental) | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/smartoai.voicestudio-0.5.7-win-arm64.exe) |
+| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/smartoai.voicestudio-0.5.7-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/smartoai.voicestudio-0.5.7-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/smartoai.voicestudio-0.5.7-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/smartoai.voicestudio-0.5.7-linux-x64.deb) |
+| Android | [APK](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/smartoai.voicestudio-0.5.7-android.apk) · [AAB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/smartoai.voicestudio-0.5.7-android.aab) |
+| iPhone | [Unsigned IPA](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7/smartoai.voicestudio-0.5.7-ios-unsigned.ipa) (sideload with your own Apple ID) |
 
 **Upgrading:** Install over your existing Electron app; voices, projects and settings are kept. If setup asks, choose **Install local runtime** to refresh its dependencies.
 
-- Remote compute devices, remote workers and GPU sharing moved to VoiceStudio Pro and are no longer in the open-source app; saved projects, voices and settings are unaffected (#2748)
+- Remote compute devices, remote workers and GPU sharing moved to smartoai.voicestudio Pro and are no longer in the open-source app; saved projects, voices and settings are unaffected (#2748)
 - Models without a plainly commercial licence, including the default OmniVoice model, ask you to accept their licence once in Model Catalogue; until then, API and MCP requests that use them return a licence error (#2689)
 - Docker, LAN or reverse-proxy access by a host name, without an API key or session, needs that name in `OMNIVOICE_ALLOWED_HOSTS`; IP addresses, `localhost`, `*.ts.net` and `host.docker.internal` work as before.
 - URL imports from servers on your own network need `OMNIVOICE_ALLOW_PRIVATE_URL_IMPORTS=1`.
@@ -4941,7 +4941,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 
 **Highlights**
 
-- Preview iOS and Android apps that run VoiceStudio on your phone, offline once the models are downloaded
+- Preview iOS and Android apps that run smartoai.voicestudio on your phone, offline once the models are downloaded
 - A calmer app: redesigned sidebar, one Models list per family, cleaner Dubbing, Stories and Workflows pages, and a bottom player for takes
 - PCs without a dedicated GPU install the small CPU PyTorch build and run; Windows on ARM gets an experimental native installer (#2500, #2611)
 - Voice cloning finds the speech-to-text model you installed from Model Catalogue and explains clips that are too long (#2442, #2498) — thanks @drakeo338, @Bad-ptr!
@@ -4949,7 +4949,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 
 ### Changed
 
-- Desktop downloads are now named `VoiceStudio-<version>-<platform>-<arch>` (no "Electron"); the install scripts still find older releases' files (#3504)
+- Desktop downloads are now named `smartoai.voicestudio-<version>-<platform>-<arch>` (no "Electron"); the install scripts still find older releases' files (#3504)
 - Every collapsible section uses the same chevron, labels like Target languages and Cast are no longer shouted in capitals (with several bad translations fixed), and Home's contributor avatars no longer leave a gap above the cards (#3497)
 - Calmer screens: header links sit beside search instead of looking like page titles, Transcribe and Stories stop repeating the same hint, "1 chapter" reads correctly, and the Directorial AI tool is described in plain words (#3493)
 - Dubbing is calmer: one-row source with a File actions menu, a preview of the loaded file, files without sound shown as a note instead of an error, and a tidier Dub into panel (#3465)
@@ -4966,7 +4966,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - The demo voice is called Demo Voice, and the library tabs read Saved and Recents (#3397)
 - The second sidebar has one clean, flat background with outlined sections (#3396)
 - The sidebar's device and speed/quality block is calmer and aligned, with a ticked slider (#3390)
-- The collapsed sidebar shows the VoiceStudio logo, which turns into the expand icon on hover (#3381)
+- The collapsed sidebar shows the smartoai.voicestudio logo, which turns into the expand icon on hover (#3381)
 - Stories has a calmer script editor: lines size to their text, chapter titles show as headings, each line gets one row of speaker, voice and tone chips, and the setup pane uses tidy collapsible sections (#3374)
 - Core team cards on Home show full names in a friendlier card that follows the app theme (#3372)
 - Velixio's core team card links their website (#3362)
@@ -4992,12 +4992,12 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Model licence review on iOS and Android opens with a plain summary, rights rows and licence links; the raw terms move under Exact terms (#2969)
 - Phone apps now use the app ID `sh.voicestudio.mobile`; a preview build installed before installs alongside as a new app, so pair it again and remove the old one (#3194)
 - The sponsor footer is gone from the app; sponsored integrations keep a Featured badge on their card in Integrations (#3031)
-- The expanded sidebar shows the installed app version beneath VoiceStudio and clearly marks development builds (#2894)
+- The expanded sidebar shows the installed app version beneath smartoai.voicestudio and clearly marks development builds (#2894)
 - The Pro page lists only what Pro adds; recipes, watch folders and voice cloning stay free (#2587)
 - App identity and backend, browser and Electron development ports now come from one validated configuration file (#2759)
 - Keep synthesis controls anchored at the bottom when the latest take appears (#2759)
 - Using a Gallery design voice opens its workspace immediately and defers model loading until audio is requested (#2759)
-- Models without a plainly commercial licence, including the default OmniVoice model, must have their licence accepted once before use; VoiceStudio is not the licensor and cannot grant model rights (#2689)
+- Models without a plainly commercial licence, including the default OmniVoice model, must have their licence accepted once before use; smartoai.voicestudio is not the licensor and cannot grant model rights (#2689)
 - The model licence dialog gives a plain summary, what the licence allows and collapsible details; acceptance records the date and exact terms, and changed terms ask again (#2689, #2755)
 - Pro, export and enterprise text, in all 21 languages, makes clear that the app licence doesn't grant rights to models or generated audio (#2587)
 - Desktop installers include the app's licence notices (#2587)
@@ -5023,10 +5023,10 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - OmniVoice sidecars reuse installed speech recognition for short references without transcripts, matching in-process cloning (#2320) — thanks @ewh1tman!
 - Electron recovers from OS-denied default backend ports without changing explicitly configured ports (#2358) — thanks @rishi2288!
 - Home opens directly on project actions, and Integrations lists only connectors with completed in-app setup (#2351)
-- Multi-GPU NVIDIA hosts can choose which physical CUDA adapter VoiceStudio and its engine subprocesses use (#2346) — thanks @z0tedd!
+- Multi-GPU NVIDIA hosts can choose which physical CUDA adapter smartoai.voicestudio and its engine subprocesses use (#2346) — thanks @z0tedd!
 - MCP clients on another machine can connect through PIN-gated Local network sharing, which admits LAN hosts only while sharing is enabled (#2347) — thanks @z0tedd!
 - Docker, web setup, and documentation now use the canonical `ghcr.io/debpalash/voicestudio` image while the old GHCR path remains compatible (#2350)
-- GHCR publishes the VoiceStudio container coordinate alongside the existing path, with a release-tag backfill for a safe migration (#2348)
+- GHCR publishes the smartoai.voicestudio container coordinate alongside the existing path, with a release-tag backfill for a safe migration (#2348)
 - Electron is now the only desktop and web UI, with native helpers, packaging, setup, Docker and Network Sharing owned by maintained Electron paths (#2343)
 - Docker, `build:web`, and `dev:web` now build the maintained Electron renderer instead of the archived browser interface (#2341)
 - Twilio setup is a guided checklist: account, tunnel, phone number and voice steps with live status, exact tunnel commands for your OS and gateway port, copyable webhook URL, a readiness panel and clear reasons when an action is unavailable (#2304)
@@ -5061,15 +5061,15 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - OmniVoice GGUF can run on Vulkan GPUs on Windows and Linux, with CPU fallback, a native device choice, reuse of already-installed weights and checksum-verified runtime libraries (#3042) — thanks @dutch2005!
 - Bug reports and Settings → Diagnostics now show the build commit next to the version, so beta and preview builds of one version can be told apart (#3293)
 - The backend and Docker images report their build commit in `/system/info` and in bug reports (#3293)
-- The phone apps have a Report action on every generated result: pick a reason, add an optional note, and it reaches the VoiceStudio team only when you tap Send (#3268, #3276, #3281)
+- The phone apps have a Report action on every generated result: pick a reason, add an optional note, and it reaches the smartoai.voicestudio team only when you tap Send (#3268, #3276, #3281)
 - The phone apps run speech, dictation, voice cloning and dubbing on the phone itself, offline once you download the models; pairing a computer is optional ([guide](docs/mobile.md)) (#2969)
 - Beta update channel: choose Stable or Beta under Settings → Updates; betas are `-beta.N` prereleases that never reach Stable users, and Docker gets matching `:beta` tags ([guide](docs/update-channels.md)) (#3175)
-- Preview iOS and Android companion apps: drive your own VoiceStudio from your phone (speak, voices and cloning, dubbing, dictation) after pairing by QR code; build from source for now ([guide](docs/mobile.md)) (#2965)
+- Preview iOS and Android companion apps: drive your own smartoai.voicestudio from your phone (speak, voices and cloning, dubbing, dictation) after pairing by QR code; build from source for now ([guide](docs/mobile.md)) (#2965)
 - Smart Fit speed limits: set the fastest and slowest speed dubbing may apply to a line, from the Timing section (#3026) — thanks @MoonDragon-MD!
-- GitHub Sponsors is now the lead way to support VoiceStudio — on the Support page, the footer support menu, the repository Sponsor button, and SPONSORS.md (#2918)
+- GitHub Sponsors is now the lead way to support smartoai.voicestudio — on the Support page, the footer support menu, the repository Sponsor button, and SPONSORS.md (#2918)
 - The OpenAI-compatible speech API accepts a voice-profile name as `voice`, and the voice list shows which names work (#2617) — thanks @HuntingSuccubus!
 - New opt-in setting moves the voice model to system RAM after generation, freeing GPU memory for other apps such as a local LLM (#2618) — thanks @HuntingSuccubus!
-- Settings → About credits the speech models VoiceStudio can install, with links to their upstream terms and the required Higgs Audio and Llama notices (#2587)
+- Settings → About credits the speech models smartoai.voicestudio can install, with links to their upstream terms and the required Higgs Audio and Llama notices (#2587)
 - Settings → Performance → GPU acceleration lists your GPUs, the installed PyTorch build and which engines use the GPU or run on CPU and why, in all 21 languages (#2468) — thanks @Pates2004!
 - iFLYTEK Astron MaaS as a named LLM provider (#2421) — thanks @FenjuFu!
 - Prosody Mirror directs each dub line from the source speaker's pitch, loudness, pace and voicing (#2417) — thanks @JoshuaWIls!
@@ -5094,7 +5094,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Top bar adds a GitHub Star shortcut beside Get Pro with an exact count refreshed every 20 minutes (#2407)
 - Footer adds one X button with follow cards for @idebpalash and @voicestudiosh plus a compact support-links menu beside Pro (#2407)
 - Manage Projects with confirmed individual and bulk deletion, retry failed items, and keep exported files and render audio (#2333)
-- Footer shows Integrations, Become a Sponsor, and a VoiceStudio Pro shortcut (#2302)
+- Footer shows Integrations, Become a Sponsor, and a smartoai.voicestudio Pro shortcut (#2302)
 - Pro keeps core generation unlimited and presents ten production benefits with $99/user yearly, $299/user lifetime, and Enterprise contact options, including quantity totals, commercial work, remote devices, workers, and GPU sharing (#2302)
 - MCP speech files and URLs can deliver Ogg/Opus instead of WAV; Ogg saves preserve int16 audio levels (#2321) — thanks @tracyndoan!
 - Model cards show model-source notices, a coloured icon for each licence category (commercial, with conditions, personal/research only, or unknown) and an optional exact-file review preview; ordinary downloads are unchanged (#2689)
@@ -5102,7 +5102,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 ### Removed
 
 - The unused licence-key client and its Lemon Squeezy network call are gone from the open-source app (#2812)
-- Remote compute devices, remote workers and GPU sharing moved to VoiceStudio Pro; legacy worker database records are kept and ignored (#2748)
+- Remote compute devices, remote workers and GPU sharing moved to smartoai.voicestudio Pro; legacy worker database records are kept and ignored (#2748)
 - Licence activation is no longer part of the open-source Pro page (#2762)
 
 ### Docs
@@ -5110,7 +5110,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Contributor and agent guidance: every change starts from the latest main (#3408)
 - The README has a Team section crediting the core team and contributors (#3375)
 - Chinese and Japanese READMEs now live in docs/readme/ (#3302)
-- `funding.json` at the repository root publishes how to fund VoiceStudio in the [funding.json](https://fundingjson.org) format, matching the tiers in SPONSORS.md (#3294)
+- `funding.json` at the repository root publishes how to fund smartoai.voicestudio in the [funding.json](https://fundingjson.org) format, matching the tiers in SPONSORS.md (#3294)
 - Google Play store listing, graphics and Play Console answers for the Android app are ready for the owner to submit (#3257, #3258)
 - `SPONSORS.md` now states what each sponsorship tier gives, when recognition starts, and what sponsorship does not buy, and the README and inquiry form point to it (#3172)
 - OmniVoice GGUF docs state that the installers do not ship its native binary yet (#3026) — thanks @DestinyQJY!
@@ -5187,10 +5187,10 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Collapsed sidebars are cleaner: the library column keeps clear of the macOS traffic lights and shows one expand control, and the rail's footer icons sit in one column (#3352)
 - The macOS sidebar logo and version no longer collide with the window traffic lights: both now share one layout constant, so future macOS or layout changes cannot reintroduce the overlap (#3348)
 - Choose another folder now works after a failed engine start, env failures are named correctly, and the bug-report dialog's privacy text and title truncation are fixed (#3347)
-- Signing in to VoiceStudio Cloud from the desktop app no longer fails with "Sign-in was cancelled or failed" (#3345)
+- Signing in to smartoai.voicestudio Cloud from the desktop app no longer fails with "Sign-in was cancelled or failed" (#3345)
 - Dubbing transcript rows show start times as clock time (1:00.0) instead of raw seconds (60.0s) (#3333)
-- Account links open VoiceStudio Cloud's dashboard at its new paths (#3327)
-- Account sign-in works again after VoiceStudio Cloud moved to its new sign-in service, and Settings → Account links to managing your profile and plan (#3323)
+- Account links open smartoai.voicestudio Cloud's dashboard at its new paths (#3327)
+- Account sign-in works again after smartoai.voicestudio Cloud moved to its new sign-in service, and Settings → Account links to managing your profile and plan (#3323)
 - Windows Smart App Control is now named when it blocks the local engine (a bare `spawn UNKNOWN` before), with the real options: turn it off or use an engine on another computer, since antivirus exclusions cannot help (#3224, #3321)
 - The renderer smoke server defines the build commit, fixing the Diagnostics settings crash that failed CI on main (#3303)
 - The Hugging Face token field shows an `hf_…` placeholder, and the docs name the Credentials page where it lives (#3266) — thanks @bercedev!
@@ -5260,7 +5260,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - A "Generation failed" log line now says where it was raised and which error caused it, and the out-of-memory advice mentions picking another GPU, so these reports can be told apart (#2895, #2684, #2666, #2626, #2622, #2580, #3034)
 - Cloning without a transcript no longer dead-ends when speech-to-text is missing: the transcript preview reuses any installed model, and the Clone page offers a one-click install of the recommended one (#3036)
 - Dubbing can replace an uploaded source with a link without removing it first (#2944) — thanks @mvanhorn!
-- Open WebUI lists VoiceStudio voice profiles: each voice from `/v1/audio/voices` also carries the `id` field it reads (#2934) — thanks @chiarorosa!
+- Open WebUI lists smartoai.voicestudio voice profiles: each voice from `/v1/audio/voices` also carries the `id` field it reads (#2934) — thanks @chiarorosa!
 - Renders no longer wait out a network timeout each time the AudioSeal watermark checkpoint can't be fetched; a failed load is retried after 10 minutes (#2933) — thanks @chiarorosa!
 - First-run setup installs into the selected runtime folder when it already exists but is empty (#2766) — thanks @emreisik95!
 - CPU and ROCm runtime setup avoids an unnecessary native CUDA probe that can crash before installation finishes (#2942)
@@ -5270,7 +5270,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - MOSS-TTS-v1.5 loads its model and codec from separate pinned snapshots and repairs older audio-decoder installs (#2702) — thanks @BichengWang!
 - Dubbing accepts crash-isolated Faster-Whisper transcripts instead of reporting no segments (#2789) — thanks @vincentfranstyo!
 - "Text-to-speech is not ready" → Fix now downloads the model chosen for the selected engine instead of doing nothing and leaving the warning up (#2918)
-- Integrations show official logos for Cursor, Claude Code, Codex CLI, OpenAI Agents, Docker and the VoiceStudio API instead of a generic placeholder or a GitHub avatar (#2918)
+- Integrations show official logos for Cursor, Claude Code, Codex CLI, OpenAI Agents, Docker and the smartoai.voicestudio API instead of a generic placeholder or a GitHub avatar (#2918)
 - Tools → Convert includes saved Voice Design profiles and clones with locked reference audio in the target voice picker (#2899)
 - Preview voice buttons no longer freeze or stick on a warning: loading can be cancelled, errors retry on click, and repeat clicks share one render (#2915)
 - Snap packages follow Canonical’s strict-confinement approach to launch without manual Chromium sandbox setup (#2893) — thanks @velixio!
@@ -5361,7 +5361,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Saving a cloned voice works offline: installed speech-to-text models load from disk and save-time transcription is time-limited (#2583) — thanks @simoncheese!
 - Apple Silicon Macs running the Intel build are pointed to the Apple Silicon download instead of failing setup on PyTorch (#2598) — thanks @igiteam!
 - Source checkouts that cannot start the backend say whether `.venv` is missing or which Python import failed (#2555) — thanks @spvn81!
-- Native backend crashes name the faulting frame and report the VoiceStudio frames and other threads that were running (#2382, #2250, #2187) — thanks @quan0pek and @geogjaime!
+- Native backend crashes name the faulting frame and report the smartoai.voicestudio frames and other threads that were running (#2382, #2250, #2187) — thanks @quan0pek and @geogjaime!
 - Streaming previews play the last chunk to its end and resume at full volume after a generation pause (#2518) — thanks @rudycelekli!
 - Remote backend checks and WebSocket sign-in time out when a server stalls mid-response instead of waiting forever (#2527) — thanks @rudycelekli!
 - Remote backends served under a reverse-proxy path prefix keep that prefix for dictation, events and speech WebSockets (#2537) — thanks @rudycelekli!
@@ -5393,7 +5393,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Gallery, dubbing, voice-profile and batch uploads accept audio and video files only and refuse playlists named like media, and ffmpeg reads only local files
 - Model downloads keep every file inside the model cache, mirrors never receive your Hugging Face token (gated models install from Hugging Face even when Auto picked a mirror), mirror URLs must use HTTPS, and voice bundle imports and GGUF checksum checks are stricter
 - The local API refuses requests sent by other websites or addressed by unrecognized host names; `host.docker.internal` and requests carrying a valid API key or session still work, `OMNIVOICE_ALLOWED_HOSTS` adds other names, and a UI on an allowed origin still loads video previews and downloads
-- The desktop app attaches only to a local backend that identifies itself as VoiceStudio, not to any service on its port
+- The desktop app attaches only to a local backend that identifies itself as smartoai.voicestudio, not to any service on its port
 - Dubbing and batch jobs accept only plain language codes when naming their output files
 - Saved voice, gallery and call-recording files are read only from inside their data folders, and uploads need a plain file extension
 - Engine install folders can no longer be set to a typed path over the HTTP API; they can still be cleared
@@ -5437,7 +5437,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Remote administrator sessions survive reloads and new tabs without storing the master API key (#2352) — thanks @brunobarrientos!
 - Dub extraction shows ffmpeg's actual error instead of its Homebrew version banner (#2353) — thanks @lyrenth!
 - Main-source installs use the built app version even when platform tooling has its own `Version` variable (#2343)
-- The macOS application menu says VoiceStudio instead of Electron in development launches (#2342)
+- The macOS application menu says smartoai.voicestudio instead of Electron in development launches (#2342)
 - Engine health checks recognize one-click TTS engines such as VoxCPM2 and MOSS-TTS-Nano in their isolated environments (#2339)
 - Privacy controls stay expanded during first-run installation instead of hiding behind Advanced (#2337)
 - Preserve large workflow libraries and keyboard moves, secure library deletion and license storage, and keep analytics opt-out authoritative during startup (#2333)
@@ -5445,7 +5445,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Numbers grouped with a period in German, Spanish, French and the other comma-decimal languages, such as "10.000", keep their digits instead of being spoken as ten (#2334) — thanks @kevin9327!
 - Integration pages show each integration's own category and summary instead of borrowed labels such as "Dubbing" for Twilio (#2304)
 - Clone Import script reads Windows-1252 and BOM-tagged UTF-16 text the same way Stories and Dub paste already do (#2313) — thanks @kevin9327!
-- Integration and featured logos open their page in VoiceStudio; the vendor website opens only from the page's Website card (#2304)
+- Integration and featured logos open their page in smartoai.voicestudio; the vendor website opens only from the page's Website card (#2304)
 - Stories caption imports drop the WebVTT header, NOTE/STYLE/REGION blocks and cue identifiers, keep `&` from `&amp;`, accept `.vtt`, and read CR-only files (#2310) — thanks @kevin9327!
 - Pickers show readable labels instead of raw values such as `__default__`, `auto` or language codes before they are opened (#2304)
 - Pure Dub timeline moves keep both millisecond cue times without unintended playback-speed changes (#2309) — thanks @kevin9327!
@@ -5532,7 +5532,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 
 **Highlights**
 
-- Preview iOS and Android apps that run VoiceStudio on your phone, offline after downloading the models
+- Preview iOS and Android apps that run smartoai.voicestudio on your phone, offline after downloading the models
 - Opt-in Beta update channel: get fixes early from Settings → Updates, and roll onto the next stable release automatically
 
 ### Changed
@@ -5550,7 +5550,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - The demo voice is called Demo Voice, and the library tabs read Saved and Recents (#3397)
 - The second sidebar has one clean, flat background with outlined sections (#3396)
 - The sidebar's device and speed/quality block is calmer and aligned, with a ticked slider (#3390)
-- The collapsed sidebar shows the VoiceStudio logo, which turns into the expand icon on hover (#3381)
+- The collapsed sidebar shows the smartoai.voicestudio logo, which turns into the expand icon on hover (#3381)
 - Stories has a calmer script editor: lines size to their text, chapter titles show as headings, each line gets one row of speaker, voice and tone chips, and the setup pane uses tidy collapsible sections (#3374)
 - Core team cards on Home show full names in a friendlier card that follows the app theme (#3372)
 - Velixio's core team card links their website (#3362)
@@ -5596,11 +5596,11 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - OmniVoice GGUF can run on Vulkan GPUs on Windows and Linux, with CPU fallback, a native device choice, reuse of already-installed weights and checksum-verified runtime libraries (#3042) — thanks @dutch2005!
 - Bug reports and Settings → Diagnostics now show the build commit next to the version, so beta and preview builds of one version can be told apart (#3293)
 - The backend and Docker images report their build commit in `/system/info` and in bug reports (#3293)
-- The phone apps have a Report action on every generated result: pick a reason, add an optional note, and it reaches the VoiceStudio team only when you tap Send (#3268, #3276, #3281)
+- The phone apps have a Report action on every generated result: pick a reason, add an optional note, and it reaches the smartoai.voicestudio team only when you tap Send (#3268, #3276, #3281)
 - The phone apps run speech, dictation, voice cloning and dubbing on the phone itself, offline once you download the models; pairing a computer is optional ([guide](docs/mobile.md)) (#2969)
 - Beta update channel: choose Stable or Beta under Settings → Updates; betas are `-beta.N` prereleases that never reach Stable users, and Docker gets matching `:beta` tags ([guide](docs/update-channels.md)) (#3175)
 
-- Preview iOS and Android companion apps: drive your own VoiceStudio from your phone (speak, voices and cloning, dubbing, dictation) after pairing by QR code; build from source for now ([guide](docs/mobile.md)) (#2965)
+- Preview iOS and Android companion apps: drive your own smartoai.voicestudio from your phone (speak, voices and cloning, dubbing, dictation) after pairing by QR code; build from source for now ([guide](docs/mobile.md)) (#2965)
 - Smart Fit speed limits: set the fastest and slowest speed dubbing may apply to a line, from the Timing section (#3026) — thanks @MoonDragon-MD!
 
 ### Fixed
@@ -5647,10 +5647,10 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Collapsed sidebars are cleaner: the library column keeps clear of the macOS traffic lights and shows one expand control, and the rail's footer icons sit in one column (#3352)
 - The macOS sidebar logo and version no longer collide with the window traffic lights: both now share one layout constant, so future macOS or layout changes cannot reintroduce the overlap (#3348)
 - Choose another folder now works after a failed engine start, env failures are named correctly, and the bug-report dialog's privacy text and title truncation are fixed (#3347)
-- Signing in to VoiceStudio Cloud from the desktop app no longer fails with "Sign-in was cancelled or failed" (#3345)
+- Signing in to smartoai.voicestudio Cloud from the desktop app no longer fails with "Sign-in was cancelled or failed" (#3345)
 - Dubbing transcript rows show start times as clock time (1:00.0) instead of raw seconds (60.0s) (#3333)
-- Account links open VoiceStudio Cloud's dashboard at its new paths (#3327)
-- Account sign-in works again after VoiceStudio Cloud moved to its new sign-in service, and Settings → Account links to managing your profile and plan (#3323)
+- Account links open smartoai.voicestudio Cloud's dashboard at its new paths (#3327)
+- Account sign-in works again after smartoai.voicestudio Cloud moved to its new sign-in service, and Settings → Account links to managing your profile and plan (#3323)
 - Windows Smart App Control is now named when it blocks the local engine (a bare `spawn UNKNOWN` before), with the real options: turn it off or use an engine on another computer, since antivirus exclusions cannot help (#3224, #3321)
 - The renderer smoke server defines the build commit, fixing the Diagnostics settings crash that failed CI on main (#3303)
 - The Hugging Face token field shows an `hf_…` placeholder, and the docs name the Credentials page where it lives (#3266) — thanks @bercedev!
@@ -5742,7 +5742,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - Contributor and agent guidance: every change starts from the latest main (#3408)
 - The README has a Team section crediting the core team and contributors (#3375)
 - Chinese and Japanese READMEs now live in docs/readme/ (#3302)
-- `funding.json` at the repository root publishes how to fund VoiceStudio in the [funding.json](https://fundingjson.org) format, matching the tiers in SPONSORS.md (#3294)
+- `funding.json` at the repository root publishes how to fund smartoai.voicestudio in the [funding.json](https://fundingjson.org) format, matching the tiers in SPONSORS.md (#3294)
 - Google Play store listing, graphics and Play Console answers for the Android app are ready for the owner to submit (#3257, #3258)
 - `SPONSORS.md` now states what each sponsorship tier gives, when recognition starts, and what sponsorship does not buy, and the README and inquiry form point to it (#3172)
 - OmniVoice GGUF docs state that the installers do not ship its native binary yet (#3026) — thanks @DestinyQJY!
@@ -5797,7 +5797,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 
 **Highlights**
 
-- Preview iOS and Android apps that run VoiceStudio on your phone, offline after downloading the models
+- Preview iOS and Android apps that run smartoai.voicestudio on your phone, offline after downloading the models
 - Opt-in Beta update channel: get fixes early from Settings → Updates, and roll onto the next stable release automatically
 
 ### Changed
@@ -5818,7 +5818,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 - The phone apps run speech, dictation, voice cloning and dubbing on the phone itself, offline once you download the models; pairing a computer is optional ([guide](docs/mobile.md)) (#2969)
 - Beta update channel: choose Stable or Beta under Settings → Updates; betas are `-beta.N` prereleases that never reach Stable users, and Docker gets matching `:beta` tags ([guide](docs/update-channels.md)) (#3175)
 
-- Preview iOS and Android companion apps: drive your own VoiceStudio from your phone (speak, voices and cloning, dubbing, dictation) after pairing by QR code; build from source for now ([guide](docs/mobile.md)) (#2965)
+- Preview iOS and Android companion apps: drive your own smartoai.voicestudio from your phone (speak, voices and cloning, dubbing, dictation) after pairing by QR code; build from source for now ([guide](docs/mobile.md)) (#2965)
 - Smart Fit speed limits: set the fastest and slowest speed dubbing may apply to a line, from the Timing section (#3026) — thanks @MoonDragon-MD!
 
 ### Fixed
@@ -5920,7 +5920,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 
 **Highlights**
 
-- Preview iOS and Android companion apps for your own VoiceStudio
+- Preview iOS and Android companion apps for your own smartoai.voicestudio
 - MLX-Audio preserves supported voice settings and reports model failures instead of silently retrying with a default voice (#2739) — thanks @BichengWang!
 - Opt-in Beta update channel: get fixes early from Settings → Updates, and roll onto the next stable release automatically
 
@@ -5932,7 +5932,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 
 - Beta update channel: choose Stable or Beta under Settings → Updates; betas are `-beta.N` prereleases that never reach Stable users, and Docker gets matching `:beta` tags ([guide](docs/update-channels.md)) (#3175)
 
-- Preview iOS and Android companion apps: drive your own VoiceStudio from your phone (speak, voices and cloning, dubbing, dictation) after pairing by QR code; build from source for now ([guide](docs/mobile.md)) (#2965)
+- Preview iOS and Android companion apps: drive your own smartoai.voicestudio from your phone (speak, voices and cloning, dubbing, dictation) after pairing by QR code; build from source for now ([guide](docs/mobile.md)) (#2965)
 - Smart Fit speed limits: set the fastest and slowest speed dubbing may apply to a line, from the Timing section (#3026) — thanks @MoonDragon-MD!
 
 ### Fixed
@@ -6001,7 +6001,7 @@ This release also adds an opt-in Beta update channel, a bottom player for takes,
 
 ## [0.5.6] — 2026-09-23
 
-**VoiceStudio now talks to your other tools.** Answer Twilio phone calls in a saved voice, and connect Claude Code, Cursor, Codex CLI and the OpenAI Agents SDK to VoiceStudio with copyable setup that works, including in Docker, where MCP previously returned HTTP 405. Integration cards now say plainly which ones work with VoiceStudio and which are external links.
+**smartoai.voicestudio now talks to your other tools.** Answer Twilio phone calls in a saved voice, and connect Claude Code, Cursor, Codex CLI and the OpenAI Agents SDK to smartoai.voicestudio with copyable setup that works, including in Docker, where MCP previously returned HTTP 405. Integration cards now say plainly which ones work with smartoai.voicestudio and which are external links.
 
 This release also lets you replace a saved clone's reference sample, clones long reference clips on OmniVoice, finishes long audiobook chapters on 8 GB GPUs, and keeps rendered chapters through a power-off or data-folder move.
 
@@ -6009,10 +6009,10 @@ This release also lets you replace a saved clone's reference sample, clones long
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/VoiceStudio-Electron-0.5.6-win-x64.exe) |
-| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/VoiceStudio-Electron-0.5.6-mac-arm64.dmg) |
-| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/VoiceStudio-Electron-0.5.6-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/VoiceStudio-Electron-0.5.6-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/VoiceStudio-Electron-0.5.6-linux-x64.deb) |
+| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/smartoai.voicestudio-Electron-0.5.6-win-x64.exe) |
+| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/smartoai.voicestudio-Electron-0.5.6-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/smartoai.voicestudio-Electron-0.5.6-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/smartoai.voicestudio-Electron-0.5.6-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.6/smartoai.voicestudio-Electron-0.5.6-linux-x64.deb) |
 
 **Upgrading:** Install over your existing Electron app; voices, projects and settings are kept. If setup asks, choose **Install local runtime** to refresh its dependencies. MCP clients configured with `/mcp` keep working; new exports use `/mcp/`. OpenAI-compatible `/v1` clients now get OpenAI-format errors with HTTP 400 instead of 422, and `response_format="mp3"` returns real MP3.
 
@@ -6023,7 +6023,7 @@ This release also lets you replace a saved clone's reference sample, clones long
 **Highlights**
 
 - Answer Twilio phone calls with a greeting in a saved voice; off by default, with a local phone-quality test (#2291)
-- Claude Code, Cursor, Codex CLI and the OpenAI Agents SDK connect to VoiceStudio with working setup (#2289, #2290)
+- Claude Code, Cursor, Codex CLI and the OpenAI Agents SDK connect to smartoai.voicestudio with working setup (#2289, #2290)
 - Replace a saved clone's reference sample, and clone from references longer than 20 s on OmniVoice (#2282, #2281) — thanks @Cengokill!
 - Long audiobook chapters finish on 8 GB GPUs and survive a power-off or data-folder move (#2287, #2279) — thanks @Tran-Van-Hieu and @castlecreati!
 - Malayalam numbers, chapter cue sheets, and captions without spoken markup tags (#2280, #2278, #2295) — thanks @nikhilkilivayil, @shivsin25 and @kevin9327!
@@ -6038,11 +6038,11 @@ This release also lets you replace a saved clone's reference sample, clones long
 - Answer Twilio phone calls in a saved voice: off by default, signed webhooks and single-use stream tokens, with a local phone-quality test (#2291)
 - Malayalam numbers, percentages and decimals are now spoken as Malayalam words instead of raw digits (#2280) — thanks @nikhilkilivayil!
 - Download a TAB-separated chapter cue sheet after Stories or Audiobook renders, with M4B-matching timestamps that give MP3 files portable chapter markers (#2278) — thanks @shivsin25!
-- The OpenAI Agents integration page gives a copyable snippet that runs the Agents SDK voice pipeline on VoiceStudio (#2290)
+- The OpenAI Agents integration page gives a copyable snippet that runs the Agents SDK voice pipeline on smartoai.voicestudio (#2290)
 - The OpenAI-compatible API adds `GET /v1/models` and `POST /v1/audio/translations` (multilingual Whisper models; turbo models are refused) (#2290)
 - Speech requests accept `stream_format` (`audio` or `sse`) and OpenAI's `{"id": ...}` voice object (#2290)
 - Transcriptions pass `language`, `prompt` and `temperature` to Whisper engines and return `words` with `timestamp_granularities[]=word` (#2290)
-- Integrations: copyable setup for Codex CLI (`config.toml`), any MCP client (HTTP or stdio), the VoiceStudio API (`curl` and OpenAI SDK), and Docker/GHCR (#2289)
+- Integrations: copyable setup for Codex CLI (`config.toml`), any MCP client (HTTP or stdio), the smartoai.voicestudio API (`curl` and OpenAI SDK), and Docker/GHCR (#2289)
 
 ### Fixed
 
@@ -6061,7 +6061,7 @@ This release also lets you replace a saved clone's reference sample, clones long
 - An audiobook chapter-cache miss now logs which input changed since the cached render (#2279)
 - MCP clients pointed at `/mcp` connect on Docker and source builds instead of getting HTTP 405 (#2289)
 - MCP tools and `backend.speech_client` follow a backend moved with `OMNIVOICE_PORT` instead of assuming port 3900 (#2289)
-- Integration cards show real capabilities: "Works with VoiceStudio" only where a setup exists, "External link" everywhere else (#2289)
+- Integration cards show real capabilities: "Works with smartoai.voicestudio" only where a setup exists, "External link" everywhere else (#2289)
 
 ### Docs
 
@@ -6093,10 +6093,10 @@ This release also makes Electron installation easier to recover, fixes script-ed
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/VoiceStudio-Electron-0.5.5-win-x64.exe) |
-| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/VoiceStudio-Electron-0.5.5-mac-arm64.dmg) |
-| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/VoiceStudio-Electron-0.5.5-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/VoiceStudio-Electron-0.5.5-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/VoiceStudio-Electron-0.5.5-linux-x64.deb) |
+| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/smartoai.voicestudio-Electron-0.5.5-win-x64.exe) |
+| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/smartoai.voicestudio-Electron-0.5.5-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/smartoai.voicestudio-Electron-0.5.5-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/smartoai.voicestudio-Electron-0.5.5-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.5/smartoai.voicestudio-Electron-0.5.5-linux-x64.deb) |
 
 **Upgrading:** Install over your existing Electron app. If setup asks, choose **Install local runtime** to refresh its dependencies. The 0.5.4 → 0.5.5 upgrade was tested with a saved voice and settings.
 
@@ -6145,10 +6145,10 @@ This release also makes Electron installation easier to recover, fixes script-ed
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/VoiceStudio-Electron-0.5.4-win-x64.exe) |
-| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/VoiceStudio-Electron-0.5.4-mac-arm64.dmg) |
-| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/VoiceStudio-Electron-0.5.4-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/VoiceStudio-Electron-0.5.4-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/VoiceStudio-Electron-0.5.4-linux-x64.deb) |
+| Windows x64 | [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/smartoai.voicestudio-Electron-0.5.4-win-x64.exe) |
+| macOS Apple Silicon | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/smartoai.voicestudio-Electron-0.5.4-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/smartoai.voicestudio-Electron-0.5.4-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/smartoai.voicestudio-Electron-0.5.4-linux-x64.AppImage) · [deb](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.4/smartoai.voicestudio-Electron-0.5.4-linux-x64.deb) |
 
 Already using Electron? Install over your existing app and keep your data. If prompted, choose **Install local runtime** to refresh its dependencies. Moving from Tauri? Back up your data directory with the app closed, install Electron, then verify your voices and projects before removing Tauri. Follow the [migration guide](https://github.com/debpalash/VoiceStudio/blob/v0.5.4/docs/electron-migration.md). Tauri v0.5.3 remains the final Tauri release; its updater cannot install Electron.
 
@@ -6300,9 +6300,9 @@ Already using Electron? Install over your existing app and keep your data. If pr
 
 **A new look. A new desktop app. Still your voices, on your machine.**
 
-VoiceStudio moves to **Electron** with v0.5.3: a redesigned workspace for voice cloning, voice design, stories, dubbing, and transcription. Electron is now the primary desktop app on Windows, macOS, and Linux. Local voice creation still runs on your own hardware, without a required account or API key.
+smartoai.voicestudio moves to **Electron** with v0.5.3: a redesigned workspace for voice cloning, voice design, stories, dubbing, and transcription. Electron is now the primary desktop app on Windows, macOS, and Linux. Local voice creation still runs on your own hardware, without a required account or API key.
 
-![VoiceStudio's new Electron interface: voice cloning, saved voices, workspace navigation, and synthesis controls](https://raw.githubusercontent.com/debpalash/VoiceStudio/v0.5.3/docs/media/electron/voice-cloning.png)
+![smartoai.voicestudio's new Electron interface: voice cloning, saved voices, workspace navigation, and synthesis controls](https://raw.githubusercontent.com/debpalash/VoiceStudio/v0.5.3/docs/media/electron/voice-cloning.png)
 
 **Highlights**
 
@@ -6318,14 +6318,14 @@ VoiceStudio moves to **Electron** with v0.5.3: a redesigned workspace for voice 
 
 | Platform | Electron installer |
 | --- | --- |
-| Windows x64 | [Download EXE](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/VoiceStudio-Electron-0.5.3-win-x64.exe) |
-| macOS Apple Silicon | [Download DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/VoiceStudio-Electron-0.5.3-mac-arm64.dmg) |
-| macOS Intel | [Download DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/VoiceStudio-Electron-0.5.3-mac-x64.dmg) |
-| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/VoiceStudio-Electron-0.5.3-linux-x64.AppImage) · [DEB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/VoiceStudio-Electron-0.5.3-linux-x64.deb) |
+| Windows x64 | [Download EXE](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/smartoai.voicestudio-Electron-0.5.3-win-x64.exe) |
+| macOS Apple Silicon | [Download DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/smartoai.voicestudio-Electron-0.5.3-mac-arm64.dmg) |
+| macOS Intel | [Download DMG](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/smartoai.voicestudio-Electron-0.5.3-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/smartoai.voicestudio-Electron-0.5.3-linux-x64.AppImage) · [DEB](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.3/smartoai.voicestudio-Electron-0.5.3-linux-x64.deb) |
 
 **Moving from Tauri? Install Electron separately.**
 
-v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to Electron; choose a **VoiceStudio-Electron** installer above. Legacy Tauri assets remain available for existing installations.
+v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to Electron; choose a **smartoai.voicestudio-Electron** installer above. Legacy Tauri assets remain available for existing installations.
 
 1. Close Tauri and back up its entire data directory, plus any reference audio stored elsewhere.
 2. Install Electron and check its storage/backend configuration points to your existing data before generating. Never run both apps against that directory at once.
@@ -6420,7 +6420,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - Dictation on the Transcriptions page now wakes the desktop recorder, offers a single start action that fits the moment, and centres the microphone icon beside its label (#1902)
 - The OmniVoice picker on Apple Silicon has one entry, backed automatically by the isolated worker (#1913)
 - Unstable links no longer discard already-fetched model ranges between download attempts (#1940)
-- Windows development startup can reclaim VoiceStudio ports from its own abandoned processes (#1941)
+- Windows development startup can reclaim smartoai.voicestudio ports from its own abandoned processes (#1941)
 - Colab transcription and dubbing now include an explicit step to install the speech-to-text model, with clearer errors when it is missing (#1922) — thanks @nidhi-singh02!
 - Validate current-user Windows installers under a standard account on hosted runners (#1883)
 - The desktop app builds and opens from a fresh clone again (#1818) — thanks @flutterkage2k!
@@ -6495,13 +6495,13 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 
 ### Fixed
 
-- One-click engine installs no longer inherit VoiceStudio's own PyTorch pin, which made MOSS-TTS-v1.5 and Confucius4 impossible to install (#2024)
-- Uninstalling a translation engine no longer removes a package VoiceStudio or another engine still needs (#2019)
+- One-click engine installs no longer inherit smartoai.voicestudio's own PyTorch pin, which made MOSS-TTS-v1.5 and Confucius4 impossible to install (#2024)
+- Uninstalling a translation engine no longer removes a package smartoai.voicestudio or another engine still needs (#2019)
 - Closing the dictation pill on Windows removes it from the screen: an empty dark rectangle used to stay there, always on top, until the app was quit (#2009)
 - The dictation pill on Windows no longer sits inside a bordered card wider than the pill itself (#2009)
 - Dictation uses the model you picked instead of one remembered from before the backend started, so it stops reporting no speech-to-text model while one is installed — and when none is, the main window offers the download (#2012)
 - The remote-worker loop-responsiveness tests no longer turn a build red over milliseconds of scheduling noise on shared CI hardware (#1990)
-- Remote GPU workers work when the machine running VoiceStudio is on Windows: a staged input is now identified the same way on every operating system, instead of with a path only Windows can read (#2005)
+- Remote GPU workers work when the machine running smartoai.voicestudio is on Windows: a staged input is now identified the same way on every operating system, instead of with a path only Windows can read (#2005)
 - The pronunciation list badges an IPA or CMU entry as not applied yet, so you can see it without running a test (#1949) — thanks @utkarsha741!
 - A remote-worker test no longer fails at random on Windows CI: it waited for a background thread by spinning the event loop that thread's work needed (#1990)
 - The isolated backend test session passes on a stock Windows checkout, and CI now runs it there so it stays that way (#1990)
@@ -6515,7 +6515,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - The synthesis progress bar no longer invents a percentage from elapsed time; it stays indeterminate until the generation path reports real progress (#1907) — thanks @psiberfunk!
 - The Backend log tab keeps showing history across a log rollover, instead of going nearly empty until new lines arrive (#1920)
 - Clearing the logs now empties the rotated log files too, so it frees the space it appears to (#1920)
-- An error thrown by a browser extension no longer offers to file itself as a VoiceStudio bug (#1901)
+- An error thrown by a browser extension no longer offers to file itself as a smartoai.voicestudio bug (#1901)
 - Clearing the desktop logs no longer wipes the backend's stderr, which is the only record a native crash leaves behind and is meant to survive a respawn (#1510)
 - Audiobook chapter deadlines now account for both host speed and narration length (#1910) — thanks @psiberfunk!
 - The Audiobook tab can continue an interrupted book from completed chapters and reveal their storage folder (#1911) — thanks @psiberfunk!
@@ -6603,7 +6603,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - Source-mode development now restarts an isolated backend crash without tearing down the UI, while repeated crash loops still stop loudly with diagnostics (#1690)
 - Dubbing playback now keeps an audible companion source when a WebView can render the preview picture but cannot decode its audio (#1692)
 - Model Catalogue engine rows now use the available desktop width and keep identity, runtime state, and actions from crowding one another (#1689)
-- VoiceStudio now acts as a local speech platform: other apps can trigger its native dictation or connect through versioned HTTP, WebSocket, JSON-RPC, CLI, and MCP transports (#1646)
+- smartoai.voicestudio now acts as a local speech platform: other apps can trigger its native dictation or connect through versioned HTTP, WebSocket, JSON-RPC, CLI, and MCP transports (#1646)
 - A timed-out in-process dub transcription no longer starts a second WhisperX/CTranslate2 call over the abandoned native worker, preventing the overlapping access that preceded Windows `0xC0000005` exits (#1669)
 - Windows debugger termination code `0x40010004` is no longer misreported as a backend crash or charged against automatic restart recovery (#1663)
 - Studio now keeps one generation reservation across page changes, preventing a remount from stacking native jobs until the backend reports capacity busy or is killed under memory pressure (#1670)
@@ -6673,7 +6673,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - Dictation now ships Whisper Tiny as its one cross-platform default, avoiding Parakeet's measured empty decoding on Windows while keeping Parakeet selectable behind runtime fallback (#1175)
 - Re-mixing a dub no longer decodes, rewrites, and re-reads every cached segment — same-rate cached audio is reused directly (and rejected if truncated), switching timing modes can't reuse slot-truncated audio as natural-rate, and RVC respects natural-rate modes (#1594)
 - PocketTTS French works again — pocket-tts only ships a 24-layer French model and rejected the name the sidecar asked for, so every French request failed at model load; French now always loads `french_24l` (#1613) — thanks @paoloantinori!
-- Installing IndexTTS 2.5 no longer fails claiming an interrupted download — the weights repo ships `config.yaml` and VoiceStudio demanded a `config_v2_5.yaml` that exists in no upstream release; both names are accepted, so a hand-renamed checkout keeps working (#1611) — thanks @zuiaiyutu!
+- Installing IndexTTS 2.5 no longer fails claiming an interrupted download — the weights repo ships `config.yaml` and smartoai.voicestudio demanded a `config_v2_5.yaml` that exists in no upstream release; both names are accepted, so a hand-renamed checkout keeps working (#1611) — thanks @zuiaiyutu!
 - IndexTTS 2.5 no longer has long-text generation killed at 60 seconds — the sidecar now proves it is alive every 5 seconds while `infer()` runs, and its deadline rises to 900s (`OMNIVOICE_INDEXTTS_RECV_TIMEOUT_S`) (#1611) — thanks @zuiaiyutu!
 - The OpenAI-compatible `/v1/audio/speech` route now reuses the shared cached engine for explicit `model` ids instead of constructing a fresh engine — and its sidecar/model load, a ~28s floor per call for subprocess engines — on every request, with the same single-engine-resident discipline `/generate` applies (#1614) — thanks @paoloantinori!
 - The setup wizard's RAM check no longer blocks 8 GB machines whose OS reports ~7.8 GB usable — the thresholds now tolerate reserved memory, and `OMNIVOICE_RAM_PREFLIGHT=0` turns a genuine block into a warning for those who accept the OOM risk (#1618)
@@ -6705,13 +6705,13 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 
 **Highlights**
 
-- The app is now **VoiceStudio** (previously OmniVoice-Studio) — one waveform-and-spark identity across the app, docs and installers. Your data folder, settings and Docker image paths stay put.
+- The app is now **smartoai.voicestudio** (previously OmniVoice-Studio) — one waveform-and-spark identity across the app, docs and installers. Your data folder, settings and Docker image paths stay put.
 - **Model Catalogue** — engines and models in one workspace: every TTS, transcription and LLM engine with its device routing and install state, defaults picked there.
 - Switch TTS, ASR and LLM engines from the status bar or any workspace — ready-only choices, memory status, environment-pin protection, `Ctrl/Cmd+E`. (#1530)
 - Lend another machine's GPU with a join code and a QR scan — a Compute control in the status bar picks where jobs run, and several people can share one GPU box with revocable, certificate-pinned connections. (#1516, #1496)
 - Server mode is locked down: admin actions require an API key (#1525), and the remote UI exchanges it for short-lived sessions that never sit in browser storage or WebSocket URLs (#1528) — thanks @bultodepapas!
 - A faster, cleaner Dub workspace for multilingual production, with a production command bar and per-language cards. (#1489)
-- The demo audio and video the app always advertised now actually ship, rendered by VoiceStudio's own engine. (#1517)
+- The demo audio and video the app always advertised now actually ship, rendered by smartoai.voicestudio's own engine. (#1517)
 - Dictation works on Wayland now — the portal shortcut actually fires (#1490, #1526) — and the recording pill is back on every desktop.
 - The Launchpad wears the project's signal-field waveform artwork over a quieter, borderless layout. (#1533)
 - The catalogue reads as headroom, not breakage: available engines sort first, uninstalled ones say what they need (#1531), and the LLM row names the provider that actually answers (#1538).
@@ -6743,10 +6743,10 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - Voice, Stories, Audiobook, Gallery, Settings, profiles, and Launchpad now use compact, responsive layouts with accessible controls. (#1491)
 - Dubbing's Generate Dub, Verify, and Export actions now use a compact hierarchy with visible labels, responsive reflow, and motion-safe feedback. (#1493)
 - The Dub workspace now has a compact production command bar, responsive flag-based language cards, media previews in Dub History, and a narrower Projects rail. (#1489)
-- VoiceStudio now uses one waveform-and-spark mark across the title bar, About screen, README, browser favicon, and every desktop/platform icon. (#1487)
+- smartoai.voicestudio now uses one waveform-and-spark mark across the title bar, About screen, README, browser favicon, and every desktop/platform icon. (#1487)
 - PocketTTS now asks you to review its code license, model license and gated-access conditions before first use, and explains how to unlock the model instead of showing a raw download failure (#1442) — thanks @paoloantinori!
 - The repository moved to github.com/debpalash/VoiceStudio. Every link in the app, docs and scripts now points there; GitHub redirects the old URLs, and the Docker image paths, the app bundle identifier and your data folder are all deliberately unchanged. (#1394)
-- The app is now **VoiceStudio** (previously OmniVoice-Studio). Only the name you see changes — your data folder, settings and the Docker image paths stay put, so upgrading needs nothing from you. On Linux the .deb is now `voicestudio`; remove the old `omnivoice-studio` package once.
+- The app is now **smartoai.voicestudio** (previously OmniVoice-Studio). Only the name you see changes — your data folder, settings and the Docker image paths stay put, so upgrading needs nothing from you. On Linux the .deb is now `voicestudio`; remove the old `omnivoice-studio` package once.
 - macOS floor raised to 13.3 (Ventura) — the frontend has required Safari 16.4 for some time, so macOS 12 was a promise the stack could not keep (#1268)
 - The first-run setup screen no longer overpromises. It claimed "no account, no cloud, no telemetry" without qualification — untrue for anyone who opts into analytics — and now says what actually holds either way: your voices, recordings and projects never leave the machine, and no processing happens in the cloud.
 - Dictation no longer shows a floating pill. The hotkey records, transcribes and pastes with nothing on screen; the tray icon still marks recording, and anything needing your attention (Accessibility, microphone, a failed transcription) now arrives as a notification in the main window.
@@ -6755,7 +6755,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 
 - Gallery personas preview through the local backend, keep their full voice-design recipe, and open directly in Voice, Stories, or Audiobook — and can be saved as local profiles with validated audio references. (#1542)
 - The demo audio the app has always advertised now actually ships: previews for all seven voice-design presets, the three dictation replay clips, and the dubbing demo's source video plus four dubbed languages with subtitles. Every one of those was a dead link before — the tooling that renders them required macOS, so on Windows and Linux the files were never built. (#1517)
-- Demo assets are rendered by VoiceStudio's own engine, so the tooling runs wherever the app does, and the demos are made by the thing they demonstrate. (#1517)
+- Demo assets are rendered by smartoai.voicestudio's own engine, so the tooling runs wherever the app does, and the demos are made by the thing they demonstrate. (#1517)
 - A machine can now join a control plane from the app: Settings → System → Remote workers → **Lend this machine's GPU**, paste the join code, done — no environment variables and no restart. The address travels with the code, so the machine reconnects on its own afterwards. (#1516)
 - Join codes and connection strings are shown as a **QR code** alongside the text, with a live expiry countdown — scan it from the other machine instead of retyping forty characters. (#1516)
 - A **Compute** control in the status bar: pick local or a remote machine, turn remote workers on or off, and mint a join code without opening Settings. It appears only once you have opted in or enrolled a machine. (#1516)
@@ -6804,7 +6804,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - The AudioSeal watermark models are released after the same idle period as everything else, instead of staying in memory for the life of the app once anything was watermarked. (#1495)
 - Remote GPU workers now synthesize a dub's fresh segments as one coarse job with live progress and cancellation; fitting, assembly and RVC remain local. (#1478)
 - Gallery voice previews now fall back to a local render when a downloaded clip cannot be decoded, instead of failing silently. (#1478)
-- A second VoiceStudio instance can no longer silently share the remote-worker port; it keeps running locally and explains how to resolve the conflict. (#1478)
+- A second smartoai.voicestudio instance can no longer silently share the remote-worker port; it keeps running locally and explains how to resolve the conflict. (#1478)
 - Remote GPU jobs stay pinned to the selected worker across retries and restarts, stop when their caller leaves, and cannot return from cancellation as completed. (#1478)
 - Remote GPU model labels now survive registration, legacy blank model IDs share one capacity slot, long jobs retain bounded leases, and idle cleanup cannot evict a live local render. (#1478)
 - Remote GPU jobs now stop before dispatch when that worker lacks the model, offer the download there, and refresh scheduling as soon as it finishes. (#1478)
@@ -6825,11 +6825,11 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - GPT-SoVITS connections now stay on loopback or explicitly trusted networks and cannot escape through redirects or DNS rebinding. (#1463)
 - Engine discovery no longer exposes probe exceptions, local paths or credentials in API responses and logs. (#1460)
 - Failed gallery, batch-video, and desktop-log cleanup is now reported instead of silently claiming success, and diagnostic redaction fails closed if a scrubber breaks. (#1458)
-- Remote backends can no longer probe or overwrite arbitrary host files through native-only tools, and imported or persisted paths cannot escape their VoiceStudio data folders. (#1455)
+- Remote backends can no longer probe or overwrite arbitrary host files through native-only tools, and imported or persisted paths cannot escape their smartoai.voicestudio data folders. (#1455)
 - Linux releases now verify that the AppImage actually contains the compatibility launcher, instead of silently shipping Tauri's stock launcher and opening as a blank window on newer Mesa systems. (#1464)
-- Patched dependency releases now cover 35 Python and Rust security advisories without weakening VoiceStudio's GPU or offline-runtime compatibility. (#1456, #1472, #1473, #1474, #1475, #1476, #1477)
+- Patched dependency releases now cover 35 Python and Rust security advisories without weakening smartoai.voicestudio's GPU or offline-runtime compatibility. (#1456, #1472, #1473, #1474, #1475, #1476, #1477)
 - Curated models now install and repair from reviewed, immutable revisions; custom MOSS remote code requires an explicit safety opt-in. (#1453)
-- YouTube imports that require a signed-in session can now use an explicitly selected `cookies.txt` export for one import; VoiceStudio never reads browser cookies silently and makes two best-effort attempts to delete its temporary copy. (#1429, #1432) — thanks @dongqing1968-sudo and @phamvandu9595-tech!
+- YouTube imports that require a signed-in session can now use an explicitly selected `cookies.txt` export for one import; smartoai.voicestudio never reads browser cookies silently and makes two best-effort attempts to delete its temporary copy. (#1429, #1432) — thanks @dongqing1968-sudo and @phamvandu9595-tech!
 - First-run source builds no longer stop after uv was successfully downloaded just because its installer failed during a later shell-profile step; app-private uv installs no longer touch shell profiles at all. (#1438) — thanks @AdrianoCahete!
 - Model files damaged by an interrupted download now repair themselves instead of failing every generation, including invalid `config.json` files and corrupt weight headers. — thanks @overrunau and @zherunh! (#1406, #1437)
 - ROCm Docker now installs and starts the backend with the same Python whose AMD torch build was validated, instead of launching a second CUDA-only environment and silently running on CPU. (#1274) — thanks @simmessa and @spicchio72!
@@ -6845,7 +6845,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - A slow machine is no longer told its IndexTTS-2 install isn't there. The check that confirms an engine's virtualenv gave up after 10 seconds and counted that as a broken install, so a cold first run 500'd; it now waits longer and treats slow as unproven, not broken. (#1414) — thanks @OracleNightmare!
 - A broken Python environment now says so, instead of blaming the app's own install. A missing or mismatched torch/transformers surfaced as "omnivoice not importable" and sent people reinstalling the wrong thing. (#1415)
 - A model that fails to load at startup no longer leaves the app looking healthy while producing nothing — the failure and its remedy now show up in the model status. (#1415)
-- Generating with the default engine works again on everything built from `main` since the rename — source checkouts, preview builds and Docker `:latest` all run the same backend, whose model import had been rewritten to a class name the library doesn't export, failing every generation with "cannot import name 'VoiceStudio'". The class keeps its library name, and a guard test now pins it. (#1420)
+- Generating with the default engine works again on everything built from `main` since the rename — source checkouts, preview builds and Docker `:latest` all run the same backend, whose model import had been rewritten to a class name the library doesn't export, failing every generation with "cannot import name 'smartoai.voicestudio'". The class keeps its library name, and a guard test now pins it. (#1420)
 - Running from source no longer dies at startup when a database migration is pending. Alembic resolved the migrations folder relative to wherever the app was launched from — fine from the repo root, fatal from the desktop shell (`tauri dev`), which reported "Path doesn't exist: backend/migrations" and stopped. The path is now anchored to the repo, wherever you start it. (#1420)
 - The first generation after startup no longer stalls or 500s while the model is still loading. A cold load reached from a worker thread waited on a lock owned by a different event loop, which either errored outright or deadlocked until the job was abandoned. (#1417)
 - The voice-design model on Apple Silicon works again. Its description was being dropped before it reached the engine, so every generation failed with a raw 400 no matter what you typed. (#1405)
@@ -6861,7 +6861,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - A take that is missing part of your text now says so instead of coming back quietly short. When the engine renders a sentence to nothing, the app names the missing text and suggests re-generating — until now the only way to notice was to read along. (#1330)
 - A long render on modest hardware is no longer abandoned as "too heavy for the available compute" while it is visibly working. A generate that keeps finishing chunks now extends its own deadline (bounded), the way a model download already could; one that stops producing anything still fails on time. (#1338, #1348, #1391)
 - A backend that dies while loading its own Python dependencies is no longer reported as a memory problem. The crash notice now says the environment is incomplete and points at "Clean & Retry", instead of sending users to flush a model that had nothing to do with it. (#1282, #1376)
-- A UI whose API requests land on the wrong host — a rehosted frontend, or a reverse proxy with no API route — no longer echoes that host's raw 404 page as the error. It now says the responding server is not a VoiceStudio backend and points at the Backend URL setting and the proxy route. (#1385)
+- A UI whose API requests land on the wrong host — a rehosted frontend, or a reverse proxy with no API route — no longer echoes that host's raw 404 page as the error. It now says the responding server is not a smartoai.voicestudio backend and points at the Backend URL setting and the proxy route. (#1385)
 - Building the GGUF engine from source produced a binary that died on its very first spawn ("libggml.so.0: cannot open shared object file") — the build script deleted the shared libraries it had just linked against. It now ships them next to the binary on every platform, and the backend puts that folder on the loader path (#1348) — thanks @vanderlpp!
 - The GGUF engine's hard 120-second per-render kill switch — which was reaping legitimate CPU-only renders mid-synthesis — is now 600s, tunable via `OMNIVOICE_GGUF_GENERATE_TIMEOUT_S`, and the timeout error names that setting (#1348) — thanks @vanderlpp!
 - Every subprocess TTS engine would have turned a stereo render into noise: the mono downmix always averaged axis 0, which is time rather than channels for channels-last audio. Unreachable today since every engine returns mono, fixed in all five before it isn't. (#1328)
@@ -6870,7 +6870,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - ...and deleting a dub whose files an existing saved dub still renders from now keeps those files on disk (the history entry still disappears) — protecting dubs created before this fix, whose references already cross directories. (#1331)
 - An unclean previous shutdown is no longer announced as a crash: the notice says what it actually knows, names the benign causes (sleep, force-quit, a stopped VM), and the one-click bug report is only offered when there is evidence to put in it — an empty report helps nobody. (#1375)
 - A first-use generate no longer fails at 300s while its model is still downloading: the download's own progress heartbeats now extend the generation budget (bounded), so a slow connection isn't reported as too-slow hardware. A job that goes silent still dies at the original deadline. (#1367)
-- A generation that hits its time limit now says so, instead of "an error VoiceStudio doesn't recognize" followed by an empty `TimeoutError:`. It names the likely causes and the setting that raises the limit. (#1368)
+- A generation that hits its time limit now says so, instead of "an error smartoai.voicestudio doesn't recognize" followed by an empty `TimeoutError:`. It names the likely causes and the setting that raises the limit. (#1368)
 - The "transformers install is incomplete" advice now names torchvision — the package whose version mismatch actually produces that error — and points at the pinned reinstall that repairs it, instead of a reinstall that left the broken package untouched. (#1376, #1357)
 - A model download cut off mid-request is no longer reported as a broken transformers install — reinstalling could never have fixed a dropped connection. (#1347)
 - A TLS connection cut during generation is explained as the dropped download it is, instead of falling through as an unrecognized error carrying `_ssl.c:1016`. (#1335)
@@ -6899,7 +6899,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - Linux AppImage: recording failed with "No microphone found" on hosts whose GStreamer is newer than the build runner's, even with a verified-healthy audio stack — your own GStreamer now takes precedence, and the plugin cache is app-private so it can neither be confused by nor corrupt the one other apps use (#1333) — thanks @Kakuzen93!
 - Linux AppImage: that GStreamer preference actually takes effect — the check guarding it could never pass, so it had been silently doing nothing. (#1333)
 - A TTS job abandoned for exceeding its compute budget now records where it was actually stuck, so a hang stops being reported as a machine that is merely too slow. (#1338, #1329, #1348)
-- Translation through LM Studio works. The built-in model name was the placeholder `local-model`, which LM Studio rejects because it serves whatever you have loaded — VoiceStudio now asks it, and a 404 from a local server names the models that ARE loaded instead of telling you to check a URL that was fine (#1332) — thanks @biga73!
+- Translation through LM Studio works. The built-in model name was the placeholder `local-model`, which LM Studio rejects because it serves whatever you have loaded — smartoai.voicestudio now asks it, and a 404 from a local server names the models that ARE loaded instead of telling you to check a URL that was fine (#1332) — thanks @biga73!
 - Generation that silently dropped the end of the input now says so. When an engine returns no audio for part of the text the result sounds clean and is simply short, so the only way to notice was to read along; the backend log now names the sentences that produced nothing. (#1330)
 - Dubbing: a re-rendered line that quietly came back in a default voice instead of the cloned one now says why in the backend log — the clone clips are extracted per job and a saved dub outlives them, so regenerating after cleanup loses the reference with no error. (#1331)
 - RTX 40-series GPUs are used again instead of being sent to the CPU. (#1289)
@@ -6942,7 +6942,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 **Highlights**
 
 - AMD GPUs are used again — every ROCm host was silently running on the CPU
-- Two synth failures that used to say "an error VoiceStudio doesn't recognize" now say what actually went wrong
+- Two synth failures that used to say "an error smartoai.voicestudio doesn't recognize" now say what actually went wrong
 - A dub URL ingest that fails on a disk problem now says which folder and why
 - A broken audio dependency no longer takes the whole backend down at startup
 - A GPU too small for the chosen engine now says so up front, not after a five-minute wait
@@ -6976,7 +6976,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - Picking a language the active engine can't speak recited 23 codes without saying which engine refused or that switching engine was the fix (#1257) — thanks @pulananave!
 - A YouTube import that failed as "DRM protected" and then worked on a manual retry now escalates the player client automatically, and a genuinely undownloadable video says so (#1254) — thanks @gysahlgreene!
 - Exporting a voice profile, persona, dub, subtitle or stem whose name is Chinese, Japanese, Korean, Cyrillic, Greek, Hebrew or emoji failed with a `'latin-1' codec` 500 — every download endpoint now sends the name correctly, and browsers get the real one back (#1262) — thanks @zvxzdx!
-- A synth that failed because ffmpeg/ffprobe wasn't on the system path said "an error VoiceStudio doesn't recognize"; it now names the media engine and points at Settings → Audio tools, and the app's own copy is published on PATH so dependencies find it in the first place (#1256) — thanks @Heuvelsma!
+- A synth that failed because ffmpeg/ffprobe wasn't on the system path said "an error smartoai.voicestudio doesn't recognize"; it now names the media engine and points at Settings → Audio tools, and the app's own copy is published on PATH so dependencies find it in the first place (#1256) — thanks @Heuvelsma!
 - Windows "The paging file is too small" arrived as a bare 500; it now explains that this is a virtual-memory setting, not full RAM, and gives the steps to raise it (#1251) — thanks @trankeny545-sudo!
 - AMD/ROCm: every ROCm host was silently force-routed to the CPU — the compatibility gate compared a CUDA `sm_` tag against a ROCm build's `gfx` list, which can never match (#1228) — thanks @simmessa!
 - AMD/ROCm: `torch.compile` was disabled on all AMD hosts by the same mismatched comparison (#1228)
@@ -7037,7 +7037,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - First-run consent question for the existing opt-in analytics (two equal buttons, skip = no)
 - First run: when the app auto-opens in a non-English system language, a one-time, dismissible banner offers to switch the UI to English — shown only until you pick a language, never for English systems (#1215)
 - Source builds carry the publishable analytics token and get the same first-run consent ask as installers; opt-in events now note the install channel (installer / docker / source) (#1193) — thanks @agudmund!
-- Official Google Colab notebook (`notebooks/VoiceStudio_Studio_Colab.ipynb`) — full app + API feature tour on a free T4
+- Official Google Colab notebook (`notebooks/smartoai.voicestudio_Studio_Colab.ipynb`) — full app + API feature tour on a free T4
 - ROCm Docker image `ghcr.io/debpalash/omnivoice-studio:rocm` (+ `:stable-rocm`, `:X.Y.Z-rocm`) (#1165)
 - `OMNIVOICE_TRUSTED_NETWORKS` — comma-separated CIDRs exempted from the consumption auth gates (share PIN / API key / dictation WS); admin routes stay loopback-only (#1170)
 - Info/warn system notifications are dismissible and stay dismissed across restarts; error-level notices can't be dismissed, and the unclean-shutdown notice is now acknowledged server-side (#1192) — thanks @agudmund!
@@ -7067,7 +7067,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 - Voice-clone trimmer: the preview now plays exactly the selected region on variable-bitrate clips (it had drifted off on VBR/mis-reported-duration files by playing the original file on a different timeline) (#1210)
 - Screen readers now announce the hidden file-picker buttons (batch add, gallery import, stories import) (#1211)
 - Audiobook language selection now reaches the backend — the client had dropped the `language` field, and the tab's Markup reference now lists the reaction tags (`[laughter]`, `[sigh]`, …) that already work there (#1208)
-- A backend that fails to start now says why — exit code and error output, with actionable hints and a one-click report — instead of the evidence-free "Can't reach the local VoiceStudio backend" (#1177)
+- A backend that fails to start now says why — exit code and error output, with actionable hints and a one-click report — instead of the evidence-free "Can't reach the local smartoai.voicestudio backend" (#1177)
 - Generation no longer crawls on CPU after a cancelled or failed dub: the TTS model is moved back to the GPU on every exit path, and each generation now verifies its own placement (#1191)
 - A generation queued behind a busy one no longer spends its timeout waiting: the budget starts when a GPU worker picks the job up, so a queued request can't be failed as "too heavy for the available compute" without having run (#1190)
 - One request's timeout no longer cancels unrelated jobs already waiting in the GPU queue (#1190)
@@ -7131,11 +7131,11 @@ The dubbing release. Dubbed videos stop sounding like a compromise: the music ke
 
 - **In-app analytics is now wired end to end — and still off until you say yes.** The frontend analytics SDK is only ever started *after* you opt in (Settings → Privacy), never at app launch, so a default install still transmits nothing. Two of the SDK's defaults are explicitly disabled because they would be actively harmful here: **autocapture**, which sends the text content of whatever you click — in this app, the script you are about to synthesise, your voice names, your file names — and **session recording**, which records the screen. Events carry metadata only, filtered through the same allowlist as the backend, so no future change can leak your content by adding a field.
 
-- **Opt-in analytics — off by default, and it can't lie to you.** VoiceStudio still sends **nothing** out of the box: no accounts, no telemetry, no phone-home, and your text, audio, voices, and projects never leave your machine regardless of what you choose. There is now one toggle in **Settings → Privacy → "Help improve VoiceStudio"**, **off unless you turn it on**. If you do, it sends anonymous usage stats — which engine and language you used, how long a generation took, how many *characters* the text had (a number, not the text), and the *type* of any error. It never sends the text you type, your audio, your file names, your voice names, or anything identifying you. That isn't a promise in a policy: an **allowlist in the code** drops any property that isn't on it, so a future change can't leak content by accident, and crash tracebacks are deliberately **not** auto-captured (they can carry file paths and tokens). Turning it off stops everything immediately. Builds from source have no analytics destination at all and don't even show the toggle.
+- **Opt-in analytics — off by default, and it can't lie to you.** smartoai.voicestudio still sends **nothing** out of the box: no accounts, no telemetry, no phone-home, and your text, audio, voices, and projects never leave your machine regardless of what you choose. There is now one toggle in **Settings → Privacy → "Help improve smartoai.voicestudio"**, **off unless you turn it on**. If you do, it sends anonymous usage stats — which engine and language you used, how long a generation took, how many *characters* the text had (a number, not the text), and the *type* of any error. It never sends the text you type, your audio, your file names, your voice names, or anything identifying you. That isn't a promise in a policy: an **allowlist in the code** drops any property that isn't on it, so a future change can't leak content by accident, and crash tracebacks are deliberately **not** auto-captured (they can carry file paths and tokens). Turning it off stops everything immediately. Builds from source have no analytics destination at all and don't even show the toggle.
 
 - **Settings → Usage: see what you've made, counted entirely on your own machine.** Takes generated, audio produced, voices, days used, and a breakdown by mode and language — all computed from the history already in your own database. It collects nothing new, stores nothing new, and transmits nothing anywhere, no matter what you've chosen under Settings → Privacy: this panel is *yours*, it works with analytics switched off, and it never phones home. If you want to know what you've been making, the answer shouldn't require sending it to anyone.
 
-- **The memory panel now tells the whole truth.** `Settings → Models` (and `GET /model/loaded`) used to report only the VoiceStudio core model — a resident second engine like MLX-Audio, or the warm dictation model, was invisible, so the memory picture looked ~2 GB lighter than reality. It now lists every resident model (in-process engines and the dictation ASR included) and adds a system block with free/total RAM (and free VRAM on a dedicated GPU) plus a low-memory warning. On top of that, a load that starts while memory is already low leaves a breadcrumb in the backend log, so a subsequent out-of-memory kill points at the load that tipped it instead of dying silently. Advisory only — nothing is blocked (the OS can reclaim memory, and refusing a load on an estimate would brick machines that would actually cope). Tune the threshold with `OMNIVOICE_LOW_MEMORY_HEADROOM_GB` (default 2).
+- **The memory panel now tells the whole truth.** `Settings → Models` (and `GET /model/loaded`) used to report only the smartoai.voicestudio core model — a resident second engine like MLX-Audio, or the warm dictation model, was invisible, so the memory picture looked ~2 GB lighter than reality. It now lists every resident model (in-process engines and the dictation ASR included) and adds a system block with free/total RAM (and free VRAM on a dedicated GPU) plus a low-memory warning. On top of that, a load that starts while memory is already low leaves a breadcrumb in the backend log, so a subsequent out-of-memory kill points at the load that tipped it instead of dying silently. Advisory only — nothing is blocked (the OS can reclaim memory, and refusing a load on an estimate would brick machines that would actually cope). Tune the threshold with `OMNIVOICE_LOW_MEMORY_HEADROOM_GB` (default 2).
 
 ### Fixed
 
@@ -7171,13 +7171,13 @@ The dubbing release. Dubbed videos stop sounding like a compromise: the music ke
 
 - **Clicking "Install" on an engine right after opening Settings could silently do nothing.** When the Engines page opens, it quietly checks each installable engine for an in-flight install to re-attach to. If you clicked Install while that check was still running, your click's status update was thrown away to keep requests orderly — so no progress panel, no error, no retry, just nothing (the install itself *did* start in the background; the UI simply never showed it). Fast machines usually won the race, which is why this mostly showed up as a once-in-a-while CI test failure. The Install click's update can no longer be dropped — it politely waits out the startup check instead. (#1131)
 
-- **Cloning re-listened to your reference clip for every chunk of text — now it listens once.** Before VoiceStudio can speak in a cloned voice it has to *encode* the reference clip you gave it. That encode was being redone on **every single piece of the job**: long text is split into chunks, and each chunk re-encoded the same reference from scratch; so did each `[pause]` span, and each chapter segment of an audiobook. A cache to prevent exactly this was written a while back — and then quietly bypassed on the path the Generate button actually takes, so for several releases it only ever helped the API. It's now wired into every path. Measured on an M2, one encode costs **0.4 seconds**, so this gives back roughly **3–4 seconds on a long paragraph** and **about a minute on a 166-segment audiobook** — the same voice, the same audio out, just without listening to your reference clip 166 times. As a bonus, `preprocess_prompt` on the OpenAI-compatible endpoint now actually does something; it was being accepted and silently discarded. (#1130)
+- **Cloning re-listened to your reference clip for every chunk of text — now it listens once.** Before smartoai.voicestudio can speak in a cloned voice it has to *encode* the reference clip you gave it. That encode was being redone on **every single piece of the job**: long text is split into chunks, and each chunk re-encoded the same reference from scratch; so did each `[pause]` span, and each chapter segment of an audiobook. A cache to prevent exactly this was written a while back — and then quietly bypassed on the path the Generate button actually takes, so for several releases it only ever helped the API. It's now wired into every path. Measured on an M2, one encode costs **0.4 seconds**, so this gives back roughly **3–4 seconds on a long paragraph** and **about a minute on a 166-segment audiobook** — the same voice, the same audio out, just without listening to your reference clip 166 times. As a bonus, `preprocess_prompt` on the OpenAI-compatible endpoint now actually does something; it was being accepted and silently discarded. (#1130)
 
 - **Dubbing loaded the 3 GB voice model, threw it away, and loaded it again.** Before transcribing, a dub pulled the entire voice model into memory to read a single setting off it — one that is empty unless you've turned on an off-by-default flag. So it loaded ~3 GB, found nothing, released it a moment later (on Apple Silicon that's a *full* unload), and then had to load the very same model again from cold when it was time to actually speak. Every dub paid for that round trip — roughly **8 seconds**, plus the memory churn on exactly the 16 GB machines where memory pressure is the problem. It now only loads the model when there's genuinely something to read. (#1130)
 
-- **The backend stopped holding the voice model hostage while it loads the transcription model — the 16 GB dub crash.** Before transcribing a dub, VoiceStudio makes room by setting the TTS model aside. On an NVIDIA GPU it did. On **Apple Silicon it did nothing at all** — the code bailed out with "unified memory doesn't benefit from offloading". That was half right and wholly wrong: on unified memory, *moving* a model to "CPU" frees nothing (it's the same RAM), but the answer is to **release** it, not to skip the step. So a 16 GB Mac went into a dub holding the ~3 GB voice model, then loaded a ~3 GB transcription model on top of it — measured here: 4.1 GB free before, and large-v3 needs 3 — and the operating system killed the backend mid-transcription. That's the dub that "dropped before emitting any segments". The voice model is now genuinely released when memory is tight (and left alone when it isn't, so a roomy machine pays nothing); it reloads by itself on your next generation. (#1119)
+- **The backend stopped holding the voice model hostage while it loads the transcription model — the 16 GB dub crash.** Before transcribing a dub, smartoai.voicestudio makes room by setting the TTS model aside. On an NVIDIA GPU it did. On **Apple Silicon it did nothing at all** — the code bailed out with "unified memory doesn't benefit from offloading". That was half right and wholly wrong: on unified memory, *moving* a model to "CPU" frees nothing (it's the same RAM), but the answer is to **release** it, not to skip the step. So a 16 GB Mac went into a dub holding the ~3 GB voice model, then loaded a ~3 GB transcription model on top of it — measured here: 4.1 GB free before, and large-v3 needs 3 — and the operating system killed the backend mid-transcription. That's the dub that "dropped before emitting any segments". The voice model is now genuinely released when memory is tight (and left alone when it isn't, so a roomy machine pays nothing); it reloads by itself on your next generation. (#1119)
 
-- **Dubbing on a Mac was transcribing on the CPU — with the GPU sitting idle.** VoiceStudio picked its transcription engine without ever looking at your hardware: WhisperX won every time, and WhisperX (like faster-whisper) is built on CTranslate2, which **has no Metal backend at all**. So on Apple Silicon it ran whisper-large-v3 on the *processor*. Measured on an M2, one 30-second chunk: **90 seconds on the CPU versus 20 on the GPU** — slower than realtime, which turned a 16-minute video into a ~48-minute transcribe that looked exactly like a hang. Worse, the slowest chunks blew past the 2-minute per-chunk timeout and were **abandoned entirely**, so the transcript came back with pieces missing and the app blamed a "VRAM-starved GPU" — on a machine that has no VRAM. Apple Silicon now uses MLX, which runs the **same** whisper-large-v3 on the GPU, roughly **4x faster**. Word timing is unchanged: the wav2vec2 forced alignment that lip-sync depends on (±10-30 ms, versus Whisper's own ±100-300 ms) is layered on top exactly as before. Same model, same alignment, four times the speed. Nothing changes on NVIDIA or Linux, where WhisperX already used the GPU. (#1127)
+- **Dubbing on a Mac was transcribing on the CPU — with the GPU sitting idle.** smartoai.voicestudio picked its transcription engine without ever looking at your hardware: WhisperX won every time, and WhisperX (like faster-whisper) is built on CTranslate2, which **has no Metal backend at all**. So on Apple Silicon it ran whisper-large-v3 on the *processor*. Measured on an M2, one 30-second chunk: **90 seconds on the CPU versus 20 on the GPU** — slower than realtime, which turned a 16-minute video into a ~48-minute transcribe that looked exactly like a hang. Worse, the slowest chunks blew past the 2-minute per-chunk timeout and were **abandoned entirely**, so the transcript came back with pieces missing and the app blamed a "VRAM-starved GPU" — on a machine that has no VRAM. Apple Silicon now uses MLX, which runs the **same** whisper-large-v3 on the GPU, roughly **4x faster**. Word timing is unchanged: the wav2vec2 forced alignment that lip-sync depends on (±10-30 ms, versus Whisper's own ±100-300 ms) is layered on top exactly as before. Same model, same alignment, four times the speed. Nothing changes on NVIDIA or Linux, where WhisperX already used the GPU. (#1127)
 
 - **The transcribe screen invented its ETA, and the number was a fiction.** It assumed transcription runs at ~20x realtime — true on a fast GPU — and predicted from the video's length alone. For a 16-minute video it promised **56 seconds**. Once reality overran the guess it pinned itself at "~0s remaining" with the bar frozen at 95%, and sat there for the next three quarters of an hour. It now reports the *real* fraction of the audio transcribed and extrapolates the time left from the speed it can actually observe — so it is right on a fast machine and a slow one, and says nothing at all until it has something true to say. (#1127)
 
@@ -7191,59 +7191,59 @@ The memory release. The reason the app kept saying "Can't reach the local backen
 
 ### Added
 
-- **Factory reset grew up: Settings → Storage → "Reset & remove".** It used to do exactly one thing — clear your UI preferences — while the only other option was deleting everything and starting over. Between "forget my theme" and "wipe the machine" sat every reset people actually needed. Now there are four one-click tiers — **UI preferences**, **all settings**, **downloaded assets & models**, and **everything VoiceStudio did** — plus a per-item checklist if you want to drop just the model weights, just a wedged sidecar engine, or just the history. Every option shows its **real size on disk before you commit**, and the number on the button is exactly what gets freed. Deleting voices, projects or audio asks you to type `DELETE`; nothing irreversible happens on a single click. "Everything" deliberately stops short of the Python environment, so you land on a working first-run screen rather than a rebuild — the app stops its engine, deletes, and starts it again for you. On macOS and Linux the model cache is the **shared** Hugging Face cache, so it's its own checkbox and says so; on Windows and portable installs it's VoiceStudio's own, and the app doesn't pretend otherwise.
+- **Factory reset grew up: Settings → Storage → "Reset & remove".** It used to do exactly one thing — clear your UI preferences — while the only other option was deleting everything and starting over. Between "forget my theme" and "wipe the machine" sat every reset people actually needed. Now there are four one-click tiers — **UI preferences**, **all settings**, **downloaded assets & models**, and **everything smartoai.voicestudio did** — plus a per-item checklist if you want to drop just the model weights, just a wedged sidecar engine, or just the history. Every option shows its **real size on disk before you commit**, and the number on the button is exactly what gets freed. Deleting voices, projects or audio asks you to type `DELETE`; nothing irreversible happens on a single click. "Everything" deliberately stops short of the Python environment, so you land on a working first-run screen rather than a rebuild — the app stops its engine, deletes, and starts it again for you. On macOS and Linux the model cache is the **shared** Hugging Face cache, so it's its own checkbox and says so; on Windows and portable installs it's smartoai.voicestudio's own, and the app doesn't pretend otherwise.
 
 - **The Storage panels got a design.** "Remove all data" and "Reset & remove" listed folders as a flat run of text, so a 7.5 GB model cache and a 391-byte config file carried exactly the same visual weight — the one thing you actually wanted to see (where the space went) was the one thing you couldn't. Every row now has an icon, a dimmed path, and a **proportional bar showing its share of what will be freed**, so the big one looks big. The shared Hugging Face cache is promoted out of the confirm dialog into its own "Optional" row with a checkbox, so ticking it moves the running total **in front of you** instead of springing a different number on you at the point of no return, and the dialog now lists exactly what is about to go.
 
 ### Fixed
 
-- **Switching TTS engines no longer stacks their models in memory.** Using a second engine in a session (or a per-request engine override) loaded its model *on top of* the first one's, because the VoiceStudio core model and the other engines live in two separate caches that never coordinated — measured on a 16 GB M2, an `omnivoice` → `mlx-audio` switch left the machine holding both (footprint 3.9 GB → 4.3 GB, the ~2.8 GB core never freed). That accumulation is a direct contributor to the memory pressure behind the "Can't reach the local backend" OOM deaths. Now only one TTS engine's model stays resident: resolving an engine hands back every *other* resident engine first (the same `omnivoice → mlx-audio` switch now drops to ~1.5 GB). Steady-state single-engine use is unaffected; an A/B switch pays a re-load on the way back (~8 s for the VoiceStudio core, ~1–2 s for the lighter engines). Opt out with `OMNIVOICE_SINGLE_ENGINE_RESIDENT=0` if you have RAM to keep several warm. Two underlying leaks are fixed as part of this: every in-process TTS engine's `unload()` now actually frees its model and empties the device cache (previously all but VoiceStudio were silent no-ops), and `faster-whisper`'s `unload()` cleared the wrong attribute so its model was never released.
+- **Switching TTS engines no longer stacks their models in memory.** Using a second engine in a session (or a per-request engine override) loaded its model *on top of* the first one's, because the smartoai.voicestudio core model and the other engines live in two separate caches that never coordinated — measured on a 16 GB M2, an `omnivoice` → `mlx-audio` switch left the machine holding both (footprint 3.9 GB → 4.3 GB, the ~2.8 GB core never freed). That accumulation is a direct contributor to the memory pressure behind the "Can't reach the local backend" OOM deaths. Now only one TTS engine's model stays resident: resolving an engine hands back every *other* resident engine first (the same `omnivoice → mlx-audio` switch now drops to ~1.5 GB). Steady-state single-engine use is unaffected; an A/B switch pays a re-load on the way back (~8 s for the smartoai.voicestudio core, ~1–2 s for the lighter engines). Opt out with `OMNIVOICE_SINGLE_ENGINE_RESIDENT=0` if you have RAM to keep several warm. Two underlying leaks are fixed as part of this: every in-process TTS engine's `unload()` now actually frees its model and empties the device cache (previously all but smartoai.voicestudio were silent no-ops), and `faster-whisper`'s `unload()` cleared the wrong attribute so its model was never released.
 
-- **The backend no longer sits on ~2 GB of idle dictation model — the real reason it was being killed on 16 GB Macs.** Four reports of *"Can't reach the local VoiceStudio backend"* (#1076, #1092, #1093, #1101) all died at the same moment: during a generate, on a 16 GB machine. Measuring it showed the generate was never the problem — it costs about 116 MB. The problem was the **baseline**: the backend sat at **~6.2 GB even while idle**. The TTS model has always been unloaded after an idle timeout, but the speech-recognition model used for dictation never was — so once you dictated a single time, ~2 GB stayed resident for as long as the app ran. On a 16 GB Mac, that plus the app, macOS, and your other programs is enough for the system to run out of memory and kill the backend, which surfaced as the "can't reach the backend" error. Dictation's model now gets the same idle release the TTS model already had, handing that memory back. The only cost is a ~1.4-second re-warm on your next dictation after a long pause, and a live dictation session is pinned so nothing is ever unloaded mid-sentence.
+- **The backend no longer sits on ~2 GB of idle dictation model — the real reason it was being killed on 16 GB Macs.** Four reports of *"Can't reach the local smartoai.voicestudio backend"* (#1076, #1092, #1093, #1101) all died at the same moment: during a generate, on a 16 GB machine. Measuring it showed the generate was never the problem — it costs about 116 MB. The problem was the **baseline**: the backend sat at **~6.2 GB even while idle**. The TTS model has always been unloaded after an idle timeout, but the speech-recognition model used for dictation never was — so once you dictated a single time, ~2 GB stayed resident for as long as the app ran. On a 16 GB Mac, that plus the app, macOS, and your other programs is enough for the system to run out of memory and kill the backend, which surfaced as the "can't reach the backend" error. Dictation's model now gets the same idle release the TTS model already had, handing that memory back. The only cost is a ~1.4-second re-warm on your next dictation after a long pause, and a live dictation session is pinned so nothing is ever unloaded mid-sentence.
 
 - **Folder sizes under 1 KB displayed as "0 KB".** The uninstall panel's `391 B` config folder rendered as `0 KB` — which reads as "nothing here" for a folder that very much exists. The Storage panels now share one byte formatter that can say `391 B`.
 
 - **Some styling silently did nothing.** A handful of components referenced CSS custom properties that were never defined (`--chrome-fg-subtle`, `--chrome-bg-raised`, `--color-warning`). An undefined `var()` makes the whole declaration invalid, so the browser drops it and the element quietly inherits — the dimmed folder paths in the Storage panels weren't dimmed at all. Fixed in those panels, and a new guard (`frontend/src/test/cssTokens.test.js`) fails on any bare `var(--token)` in JSX that isn't defined in a stylesheet or documented as runtime-injected, so a typo can't ship as invisible styling again.
 
-- **Uninstalling now removes the saved-environment file it used to leave behind.** VoiceStudio keeps a small `~/.config/omnivoice/env` file (the model-cache location you chose, and any saved Hugging Face token). Every uninstall path — the in-app "Remove all data", `scripts/uninstall.sh`, and `scripts/uninstall.ps1` — walked right past it, so a later reinstall silently picked the *old* file back up and redirected its downloads to a location you may have long since deleted. All three now list and remove it (it's the same `~/.config/omnivoice` path on every OS, Windows included), and the per-platform tables in `docs/install/uninstall.md` document it.
+- **Uninstalling now removes the saved-environment file it used to leave behind.** smartoai.voicestudio keeps a small `~/.config/omnivoice/env` file (the model-cache location you chose, and any saved Hugging Face token). Every uninstall path — the in-app "Remove all data", `scripts/uninstall.sh`, and `scripts/uninstall.ps1` — walked right past it, so a later reinstall silently picked the *old* file back up and redirected its downloads to a location you may have long since deleted. All three now list and remove it (it's the same `~/.config/omnivoice` path on every OS, Windows included), and the per-platform tables in `docs/install/uninstall.md` document it.
 
 - **Disk usage now counts installed sidecar engines instead of hiding them.** Settings → Storage measured engine venvs in `backend/engines` — the built-in engine *code*, which has no venvs — so a multi-GB IndexTTS-2 install (which actually lives in `DATA_DIR/engines/<id>`) was invisible in the engine row and quietly rolled into the data dir's "other" subtotal. The report now points at the real install location and sizes the **whole** install (venv + checkout + weights), counted once, so "IndexTTS-2 — 6.2 GB" shows up where you'd look for it.
 
 ## [0.3.20] — 2026-07-12
 
-The follow-through release. v0.3.19 promised that "Can't reach the local VoiceStudio backend" would stop firing while the backend was merely restarting — and then a user hit it anyway, on 0.3.19, because the fix had a race in it. That's closed properly here. Uninstalling also stopped being a thing only maintainers could do: it's now a button in the app, where the person who asked for it can actually reach it.
+The follow-through release. v0.3.19 promised that "Can't reach the local smartoai.voicestudio backend" would stop firing while the backend was merely restarting — and then a user hit it anyway, on 0.3.19, because the fix had a race in it. That's closed properly here. Uninstalling also stopped being a thing only maintainers could do: it's now a button in the app, where the person who asked for it can actually reach it.
 
 ### Added
 
-- **Uninstall is now in the app: Settings → Storage → "Remove all data".** The v0.3.19 uninstaller was a *script* — which never reached the people who needed it, since anyone who installed the .dmg / .msi / AppImage has no repo to run it from (exactly the case in #1089). The app now lists every folder this install owns with its real size, deletes them behind a typed confirmation, and quits. The **downloaded model weights are a separate, opt-in checkbox**, because that's the standard Hugging Face cache shared with other AI tools on your machine — removing it can delete models VoiceStudio never downloaded. Custom and portable install locations are honored, and nothing outside VoiceStudio's own folders can be touched. The scripts now also ship as **release assets**, so you can clean up without launching the app at all. (#1089)
+- **Uninstall is now in the app: Settings → Storage → "Remove all data".** The v0.3.19 uninstaller was a *script* — which never reached the people who needed it, since anyone who installed the .dmg / .msi / AppImage has no repo to run it from (exactly the case in #1089). The app now lists every folder this install owns with its real size, deletes them behind a typed confirmation, and quits. The **downloaded model weights are a separate, opt-in checkbox**, because that's the standard Hugging Face cache shared with other AI tools on your machine — removing it can delete models smartoai.voicestudio never downloaded. Custom and portable install locations are honored, and nothing outside smartoai.voicestudio's own folders can be touched. The scripts now also ship as **release assets**, so you can clean up without launching the app at all. (#1089)
 
 ### Fixed
 
-- **"Can't reach the local VoiceStudio backend" could still fire on 0.3.19 — the fix had a hole.** The app asks the desktop shell whether a start/restart is in progress before showing that error, but the shell learns of a dead backend from a **2-second poll**: when the backend dies mid-generation, the supervisor needs a moment to notice it, record the crash, and flip its state to "restarting". The app was asking **once**, ~3 seconds in — often still hearing "everything's fine" — and dead-ending on the generic toast anyway. A failed connection *contradicts* "everything's fine", so that answer is now treated as stale rather than authoritative: the app keeps retrying briefly, letting the shell catch up, which turns the failure into the "backend is restarting — hang tight" banner (and gives the crash report time to be written, so you get the real cause instead of a guess). A shell that has genuinely given up, or no shell at all, still errors immediately. (#1101)
+- **"Can't reach the local smartoai.voicestudio backend" could still fire on 0.3.19 — the fix had a hole.** The app asks the desktop shell whether a start/restart is in progress before showing that error, but the shell learns of a dead backend from a **2-second poll**: when the backend dies mid-generation, the supervisor needs a moment to notice it, record the crash, and flip its state to "restarting". The app was asking **once**, ~3 seconds in — often still hearing "everything's fine" — and dead-ending on the generic toast anyway. A failed connection *contradicts* "everything's fine", so that answer is now treated as stale rather than authoritative: the app keeps retrying briefly, letting the shell catch up, which turns the failure into the "backend is restarting — hang tight" banner (and gives the crash report time to be written, so you get the real cause instead of a guess). A shell that has genuinely given up, or no shell at all, still errors immediately. (#1101)
 
 - **The uninstaller was leaving the backend's log folder behind on Linux and Windows.** It cleaned the app-data, config, and Python-env folders but missed where the backend actually writes `backend.log` / `backend_err.log` — `~/.local/state/OmniVoice` on Linux and `%LOCALAPPDATA%\OmniVoice\Logs` on Windows. Both the scripts and the documented path lists now cover them. (#1089)
 
 ## [0.3.19] — 2026-07-12
 
-The honesty release. Every error in here was already *technically* true and practically useless — so this round went after the lies the app tells when something goes wrong. "Can't reach the local VoiceStudio backend" no longer fires while the backend is simply still starting; a dead Hugging Face mirror no longer strands the setup wizard with advice it can't follow; and a dub that dies mid-transcription now names the actual cause instead of guessing at it. Alongside that: generated speech starts playing on the *first* chunk instead of the last, and there's finally a real uninstaller.
+The honesty release. Every error in here was already *technically* true and practically useless — so this round went after the lies the app tells when something goes wrong. "Can't reach the local smartoai.voicestudio backend" no longer fires while the backend is simply still starting; a dead Hugging Face mirror no longer strands the setup wizard with advice it can't follow; and a dub that dies mid-transcription now names the actual cause instead of guessing at it. Alongside that: generated speech starts playing on the *first* chunk instead of the last, and there's finally a real uninstaller.
 
 ### Added
 
 - **Generated speech starts playing on the first chunk, instead of after the last one.** Long text is synthesized in chunks, but you used to sit through the entire render before hearing anything. The Studio now streams the preview: audio begins the moment the first chunk is ready and the rest arrives as it renders, so a long passage is audible in about the time the first sentence takes. The take saved to your history is **byte-identical** to the non-streaming render — streaming is a delivery channel, not a different synthesis path — and if a stream fails mid-flight the app falls back to the classic whole-file flow with nothing half-written to disk. (#1088)
 
-- **A clean uninstaller + a straight answer to "where's my data?"** VoiceStudio is fully local, so removing it is just deleting the folders it wrote — but until now users had to guess which ones. New `scripts/uninstall.sh` (macOS/Linux) and `scripts/uninstall.ps1` (Windows) find every VoiceStudio folder — app data, the multi-GB managed Python env, config, logs, and (separately, because it's shared) the Hugging Face model cache — print each with its size as a **dry-run first**, and delete only on `--yes`. They honor your custom locations (`OMNIVOICE_DATA_DIR`, `HF_HOME`, portable mode) and never touch the app binary. The complete per-platform path list lives in the new `docs/install/uninstall.md`, linked from the README FAQ, SUPPORT, and troubleshooting. (#1089)
+- **A clean uninstaller + a straight answer to "where's my data?"** smartoai.voicestudio is fully local, so removing it is just deleting the folders it wrote — but until now users had to guess which ones. New `scripts/uninstall.sh` (macOS/Linux) and `scripts/uninstall.ps1` (Windows) find every smartoai.voicestudio folder — app data, the multi-GB managed Python env, config, logs, and (separately, because it's shared) the Hugging Face model cache — print each with its size as a **dry-run first**, and delete only on `--yes`. They honor your custom locations (`OMNIVOICE_DATA_DIR`, `HF_HOME`, portable mode) and never touch the app binary. The complete per-platform path list lives in the new `docs/install/uninstall.md`, linked from the README FAQ, SUPPORT, and troubleshooting. (#1089)
 
 ### Fixed
 
 - **A dub that dies mid-transcription now says what actually happened instead of guessing.** "Transcribe stream dropped before emitting any segments. Likely ASR backend failed to load" was a *guess* — and usually the wrong one. The backend is contract-bound to emit a terminal event on every stream even when it fails, so a stream that simply goes silent means the backend **process died underneath it** — on smaller GPUs, almost always a native out-of-memory abort while loading the ASR model on top of a still-resident TTS model. The app now consults the desktop shell's crash forensics and tells you that: the exit code, when it happened, a one-click "View crash details" with the captured error output, and the actual next step (free VRAM / pick a smaller ASR model) rather than "check the backend log". With no crash recorded, the original message still stands. (#1062)
 
-- **"Can't reach the local VoiceStudio backend" stopped crying wolf during startups and restarts.** A real backend start or auto-restart takes 10–20+ seconds (Python spawn plus the PyTorch import), but the app's transport retry only bridged ~3 seconds — every click inside that window dead-ended with the scary toast, over and over, even though the backend healed itself moments later. The app now asks the desktop shell whether a start/restart is actually in progress and simply waits for it (up to the shell's own 2-minute restart budget), and shows a single "backend is restarting — hang tight" banner with a "back — carrying on" confirmation — the reconnecting affordance the supervisor has promised since #567. A truly dead backend (or a non-desktop deployment) still errors promptly, and the crash notice keeps telling the honest story.
+- **"Can't reach the local smartoai.voicestudio backend" stopped crying wolf during startups and restarts.** A real backend start or auto-restart takes 10–20+ seconds (Python spawn plus the PyTorch import), but the app's transport retry only bridged ~3 seconds — every click inside that window dead-ended with the scary toast, over and over, even though the backend healed itself moments later. The app now asks the desktop shell whether a start/restart is actually in progress and simply waits for it (up to the shell's own 2-minute restart budget), and shows a single "backend is restarting — hang tight" banner with a "back — carrying on" confirmation — the reconnecting affordance the supervisor has promised since #567. A truly dead backend (or a non-desktop deployment) still errors promptly, and the crash notice keeps telling the honest story.
 
 - **A dead Hugging Face mirror can no longer strand the first-run wizard.** When a model download failed because the *configured* mirror was unreachable, the error pointed at Settings — which first-run users can't open (the wizard gates the studio) — and falsely claimed the mirror setting only applies after a restart (downloads actually pick it up per call, immediately). Now the wizard shows the mirror quick-pick (including "Hugging Face (official)") right next to the failed download and retries it the moment you switch; the corrected hint says retry-first, restart only if it still fails. Two backend holes in the same flow are closed too: switching endpoints clears the "failed recently" retry cooldown (no more 429 on the immediate retry), and clearing to official also removes the legacy `hf_endpoint` pref, which used to silently keep the dead mirror in effect.
 
 ### Changed
 
-- **The first-run wizard shows the app version in its masthead**, next to the VoiceStudio title — so setup-time screenshots and bug reports identify the build at a glance (the install splash already did).
+- **The first-run wizard shows the app version in its masthead**, next to the smartoai.voicestudio title — so setup-time screenshots and bug reports identify the build at a glance (the install splash already did).
 
 - **Repo root decluttered.** Retired the finished planning archives (`.planning/`, `specs/`), the pre-React design mockups (`design/`), the legacy research dir (`research/`), and stale third-party agent rules (`.agents/`) — ~110 files of process noise gone; everything stays in git history, and the four load-bearing engine decision docs moved to `docs/adr/`. Contributor-facing only; the app is unchanged.
 
@@ -7356,7 +7356,7 @@ The community-fixes release. Two contributors didn't just report bugs — they d
 
 ### Added
 
-- **A path to Qwen3-ASR today: generic OpenAI-compatible transcription.** The direct integration is still blocked on `transformers>=5.13` stabilizing upstream, but a community member proposed splitting the work — add a backend that talks to any OpenAI-compatible transcription server right now. Point VoiceStudio at a self-hosted Qwen3-ASR/FunASR/SenseVoice server, or OpenAI's own API, configured in Settings → Models. No install; audio does leave your machine to whichever server you configure, unlike every other ASR engine. (#877)
+- **A path to Qwen3-ASR today: generic OpenAI-compatible transcription.** The direct integration is still blocked on `transformers>=5.13` stabilizing upstream, but a community member proposed splitting the work — add a backend that talks to any OpenAI-compatible transcription server right now. Point smartoai.voicestudio at a self-hosted Qwen3-ASR/FunASR/SenseVoice server, or OpenAI's own API, configured in Settings → Models. No install; audio does leave your machine to whichever server you configure, unlike every other ASR engine. (#877)
 
 ### Fixed
 
@@ -7372,7 +7372,7 @@ The community-fixes release. Two contributors didn't just report bugs — they d
 
 ### Changed
 
-- **Removed the donate heart from the nav rail.** Support VoiceStudio is still one click away from Settings and the Contact page.
+- **Removed the donate heart from the nav rail.** Support smartoai.voicestudio is still one click away from Settings and the Contact page.
 
 ### CI
 
@@ -7389,14 +7389,14 @@ A community-issue sweep — nineteen open reports triaged in one pass, most fixe
 ### Fixed
 
 - **First-run no longer dead-ends behind restricted networks (e.g. China).** The system check probed hardcoded huggingface.co, and any failure locked the Continue button — users behind the Great Firewall were stuck on the very first screen, even when they had already configured a working mirror. The check now probes the Hugging Face endpoint actually in effect, an unreachable endpoint is a warning instead of a blocker (models already on disk keep working offline), and when huggingface.co is blocked but the hf-mirror.com community mirror answers, the wizard says so and offers a one-click mirror switch right on the check screen — no restart needed. (#984)
-- **Installs behind a corporate or antivirus TLS-inspecting proxy no longer fail with a raw SSL error.** `SSLV3_ALERT_HANDSHAKE_FAILURE` happens when a proxy re-signs HTTPS traffic with a root CA your OS trusts but Python's bundled certificate list doesn't — a different failure mode from the network-blocking case above. VoiceStudio now trusts your OS's certificate store directly, which should resolve the handshake outright rather than just explain it better. (#976)
-- **The loaded-models panel now says when a resident model is not your active engine.** Switching TTS engines keeps the previous model in VRAM (so switching back is instant) — but the panel showed it with no context, so "VoiceStudio TTS — 1.9 GB" after selecting VoxCPM2 looked like the selection was ignored. A field report confirmed the confusion. Resident-but-inactive models are now tagged "not active — safe to unload", and the API self-describes each entry's engine. (#985)
+- **Installs behind a corporate or antivirus TLS-inspecting proxy no longer fail with a raw SSL error.** `SSLV3_ALERT_HANDSHAKE_FAILURE` happens when a proxy re-signs HTTPS traffic with a root CA your OS trusts but Python's bundled certificate list doesn't — a different failure mode from the network-blocking case above. smartoai.voicestudio now trusts your OS's certificate store directly, which should resolve the handshake outright rather than just explain it better. (#976)
+- **The loaded-models panel now says when a resident model is not your active engine.** Switching TTS engines keeps the previous model in VRAM (so switching back is instant) — but the panel showed it with no context, so "smartoai.voicestudio TTS — 1.9 GB" after selecting VoxCPM2 looked like the selection was ignored. A field report confirmed the confusion. Resident-but-inactive models are now tagged "not active — safe to unload", and the API self-describes each entry's engine. (#985)
 - **Voices no longer ship with a hidden echo.** Every non-raw synthesis was getting a small room reverb baked in by the mastering pre-stage — on top of whatever effect preset you chose, so even "Podcast" (which promises *no reverb*) had some, and Cinematic/Warm got it twice. A field report ("a lot of echo/reverb on some of the voices") led straight to it. The mastering stage is now highpass + compressor only; reverb happens only when a preset explicitly declares it. Also documented: cloned voices reproduce the reference clip's room acoustics — dry, close-mic references clone cleanest. (#986)
-- **Your engine selection now actually applies to Dubbing and Batch TTS.** Both hardcoded VoiceStudio regardless of what was picked in Settings → Engines — pick VoxCPM2, dub anyway with VoiceStudio, no error. Both now resolve the active engine up front; an engine that can't clone from reference audio (KittenTTS, Sherpa-ONNX, Supertonic 3 — fixed preset voices only) fails the job immediately with a clear message naming which engines do support it, instead of silently substituting VoiceStudio or mis-cloning every speaker into one voice. Batch only requires cloning when a specific voice is pinned — an unpinned batch job runs on any engine. (#987)
+- **Your engine selection now actually applies to Dubbing and Batch TTS.** Both hardcoded smartoai.voicestudio regardless of what was picked in Settings → Engines — pick VoxCPM2, dub anyway with smartoai.voicestudio, no error. Both now resolve the active engine up front; an engine that can't clone from reference audio (KittenTTS, Sherpa-ONNX, Supertonic 3 — fixed preset voices only) fails the job immediately with a clear message naming which engines do support it, instead of silently substituting smartoai.voicestudio or mis-cloning every speaker into one voice. Batch only requires cloning when a specific voice is pinned — an unpinned batch job runs on any engine. (#987)
 - **AMD ROCm torch install no longer silently falls back to CPU.** A community member (Kaihui-AMD) diagnosed it precisely: the ROCm wheel index we pointed at tops out at PyTorch 2.5.1, but the app pins `torch==2.8.0` — the reinstall was unsatisfiable and silently kept the default CUDA build, which runs on CPU on an AMD GPU. Bumped the default index to one that actually carries the pinned version. (#972)
 - **mlx-audio no longer crashes on unsupported languages.** Selecting a language like Dutch, Spanish, or Portuguese with mlx-audio's Kokoro model crashed with a raw, unreadable internal-details dump instead of a real error — the code was guessing an ISO language code by truncating the language name, which only worked by coincidence for a few languages. Unsupported languages now fail cleanly with a message naming what's actually supported, and no engine can leak a raw crash-internals dump into an error message again. (#977)
 - **The voice-design panel no longer crashes on certain saved voice profiles.** A genuine regression: an earlier translation fix accidentally introduced a crash when a saved design profile's data was incomplete (possible from an older app version or a partial save). Fixed at every layer — the render no longer crashes, both places that restore saved data complete it first, and profiles can no longer be *saved* with incomplete data in the first place. (#983)
-- **Windows: the dictation pill no longer steals focus.** Pressing the dictation shortcut activated the pill window, which meant the auto-paste landed back in VoiceStudio instead of whatever app you were dictating into, and the pill would get stuck on screen. Precisely diagnosed by a community reporter; fixed to match how this already worked on macOS. (#982)
+- **Windows: the dictation pill no longer steals focus.** Pressing the dictation shortcut activated the pill window, which meant the auto-paste landed back in smartoai.voicestudio instead of whatever app you were dictating into, and the pill would get stuck on screen. Precisely diagnosed by a community reporter; fixed to match how this already worked on macOS. (#982)
 - **The nemo-parakeet ASR engine's install hint no longer breaks your backend.** Following the in-app "pip install nemo_toolkit[asr]" instruction silently downgraded core packages your backend needs to start — the install reported success, and the breakage only showed up on the next restart. The hint now says plainly that this isn't safe to install into the shared environment. (#974)
 - **A stuck generate now tells you the actual fix.** When a job times out from GPU/VRAM contention, the error explained why but never mentioned Flush/Unload — the one action that actually resolves it, and one the sibling ASR-timeout error already recommended. (#939)
 
@@ -7446,15 +7446,15 @@ The dictation release — and a deep reliability pass driven by live-testing the
 
 ### Added
 
-- **Sponsor VoiceStudio.** A new `SPONSORS.md` (tiers, logo guidelines, how to sponsor), a README Sponsors section, and an in-app Sponsors area (Support page + a footer link) let people back the project — with a one-click "Become a sponsor" that opens a structured GitHub issue form, no account or token needed. Sponsorship is a thank-you, not a paywall: VoiceStudio stays free and AGPL-3.0. (#923, #924)
-- **OpenAPI reference in Settings.** A new Settings → OpenAPI page embeds an interactive Scalar reference for VoiceStudio's local backend API, with a one-click footer button. Fully local — Scalar is bundled, not loaded from a CDN, and phones home to nothing. (#928)
+- **Sponsor smartoai.voicestudio.** A new `SPONSORS.md` (tiers, logo guidelines, how to sponsor), a README Sponsors section, and an in-app Sponsors area (Support page + a footer link) let people back the project — with a one-click "Become a sponsor" that opens a structured GitHub issue form, no account or token needed. Sponsorship is a thank-you, not a paywall: smartoai.voicestudio stays free and AGPL-3.0. (#923, #924)
+- **OpenAPI reference in Settings.** A new Settings → OpenAPI page embeds an interactive Scalar reference for smartoai.voicestudio's local backend API, with a one-click footer button. Fully local — Scalar is bundled, not loaded from a CDN, and phones home to nothing. (#928)
 - **Engine Self-test.** The Engines matrix gains a "Self-test" button for in-process TTS engines that runs a tiny real synthesis and reports duration + sample rate — proving an engine actually makes audio, not just imports — plus a copy-paste `export OMNIVOICE_*_DIR=…` setup line for opt-in engines right in the "Why unavailable?" panel. (#930)
 - **One canonical HuggingFace-token store + incomplete-download visibility.** The Model Store token field now saves to and is cleared from the same encrypted store as Settings → Credentials (no more two-stores split), and a truncated model cache shows an "incomplete · N MB" state with one-click Repair and Delete instead of masquerading as "not installed". (#927)
 - **Launchpad, reimagined as a deck of cards.** The seven feature cards now fan out with animated waveform faces in each card's accent color; hover or keyboard-focus any card and it comes forward while the rest tuck underneath, and the layout stays usable down to the minimum window size. (#904)
-- **See exactly what VoiceStudio keeps on disk — and get warned before space runs out.** Settings → Storage shows real usage for the model cache (with your largest models), app data, engine environments and temp files, plus a free-space gauge and low-disk / near-full-volume warnings with one-click paths to open folders or reclaim space. (#906)
+- **See exactly what smartoai.voicestudio keeps on disk — and get warned before space runs out.** Settings → Storage shows real usage for the model cache (with your largest models), app data, engine environments and temp files, plus a free-space gauge and low-disk / near-full-volume warnings with one-click paths to open folders or reclaim space. (#906)
 - **A "What's new" changelog reader in Settings → Updates.** The available update's real release notes now render in-app, alongside an offline changelog viewer and a one-time "what's new" note after each update. (#909)
 - **Route each AI feature to its own LLM — or switch it off.** A new Settings → LLM Skills panel lists every LLM-powered capability (Cinematic/Autofit translation, slot fitting, glossary auto-extract, direction parsing, dictation cleanup) with a per-skill toggle and provider picker, so sensitive work can stay on a local model while heavier jobs use a remote one. Disabled skills fall back to the exact non-LLM behavior. (#912)
-- **A small thank-you moment, done right.** After a successful export, dub, audiobook, or batch run, VoiceStudio may — rarely — show a friendly, dismissible note by the footer heart about supporting development: never more than once a session, at most every 7 days, never for brand-new users, with a permanent "don't ask again". The logs bar also gained an icon and the footer icons now share one size. (#898)
+- **A small thank-you moment, done right.** After a successful export, dub, audiobook, or batch run, smartoai.voicestudio may — rarely — show a friendly, dismissible note by the footer heart about supporting development: never more than once a session, at most every 7 days, never for brand-new users, with a permanent "don't ask again". The logs bar also gained an icon and the footer icons now share one size. (#898)
 
 - **Dictation, rebuilt.** The dictation pill now shows a live waveform the moment the mic opens, streams words as you speak with real download/loading progress on first use, and finishes what you say in about half a second of silence instead of two-and-a-half. Transcripts come out properly capitalized and punctuated. Text insertion is now honest and safe: your clipboard is preserved and restored, failures show what to do (including a one-click jump to macOS Accessibility settings when permission is missing) instead of a false "Pasted", and Esc cancels cleanly at any point. The dictation model also pre-warms in the background after launch, so the first press of the hotkey no longer sits on a cold model load.
 
@@ -7463,7 +7463,7 @@ The dictation release — and a deep reliability pass driven by live-testing the
 ### Changed
 
 - **A "Get in touch" page that actually guides you.** The Contact page is now clearly-labelled cards (report a bug, request a feature, get community help, support the project, report a security issue) with a sentence each on when to use them, instead of a flat link list. (#925)
-- **Release titles are version-first.** GitHub's release-list sidebar truncates the title, so "VoiceStudio v0.3.8" hid the version; releases are now named "vX.Y.Z — VoiceStudio" so the version is always visible. (#922)
+- **Release titles are version-first.** GitHub's release-list sidebar truncates the title, so "smartoai.voicestudio v0.3.8" hid the version; releases are now named "vX.Y.Z — smartoai.voicestudio" so the version is always visible. (#922)
 - **Launchpad feature cards now fill the window.** The seven cards (Voice Clone, Voice Design, Video Dubbing, Stories, Audiobook, Voice Gallery, Transcripts) span the full content width on a maximized display instead of a fixed ~780px fan, and reflow responsively (7→3→1 columns) down to the 900×600 minimum — driven by the shell's own width, keeping the animated card faces, hover/keyboard-focus raise, and reduced-motion fallback. (#915)
 - **LLM Providers settings, de-confused.** The old inline "LLM endpoint" box in Translation is gone — LLM Providers is now the one place that owns it. Fields pinned by an environment variable are shown disabled with an explainer instead of silently reverting, the make-active button explains when a provider is env-pinned, and the Cloudflare Account ID is remembered and editable. (#907)
 - **Intel Macs: honestly unsupported for the local backend.** PyTorch no longer ships Intel-Mac builds, so the backend cannot run there; instead of a cryptic dependency error, Intel users now get a clear explanation up front (with the remote-backend option), and the README/docs say so plainly. (#889, #891)
@@ -7493,7 +7493,7 @@ The dictation release — and a deep reliability pass driven by live-testing the
 
 - **Parakeet TDT transcription now works without an NVIDIA GPU.** The `nemo-parakeet` ASR engine (parakeet-tdt-0.6b-v3, 25 languages, word timestamps) was hard-gated behind CUDA — but a live measurement on an Apple Silicon M2 shows it transcribing at ~10× realtime *on CPU*, roughly 20× faster than the default whisper-large-v3 on the same machine at equal accuracy. The false GPU gate is removed, so Mac and CPU-only users can now pick the dramatically faster engine in Settings → Engines.
 
-- **8 GB GPUs: voice-clone/dub transcription no longer kills the backend.** On cards where the TTS model already held most of the VRAM (e.g. RTX 4060 Ti 8 GB), loading whisper `large-v3` in float16 for a reference-clip or dub transcription died as a *native* CUDA out-of-memory abort — the whole backend process vanished with no error logged, and the app showed "Can't reach the local VoiceStudio backend." A new VRAM preflight re-checks free GPU memory right before the ASR load and steps down float16 → int8 → CPU instead of attempting a load that can't fit (opt-out: `OMNIVOICE_ASR_VRAM_PREFLIGHT=0`). (#723)
+- **8 GB GPUs: voice-clone/dub transcription no longer kills the backend.** On cards where the TTS model already held most of the VRAM (e.g. RTX 4060 Ti 8 GB), loading whisper `large-v3` in float16 for a reference-clip or dub transcription died as a *native* CUDA out-of-memory abort — the whole backend process vanished with no error logged, and the app showed "Can't reach the local smartoai.voicestudio backend." A new VRAM preflight re-checks free GPU memory right before the ASR load and steps down float16 → int8 → CPU instead of attempting a load that can't fit (opt-out: `OMNIVOICE_ASR_VRAM_PREFLIGHT=0`). (#723)
 
 ### CI
 
@@ -7716,9 +7716,9 @@ across dub, generate, and design (a corrupt-binary failure no longer poses as
 
 - **Dubbing a video URL no longer fails with "ffmpeg is not installed."** yt-dlp
   downloads video and audio as separate streams and muxes them with ffmpeg, but
-  it only looked on PATH — so on Windows (where VoiceStudio's ffmpeg is a bundled
+  it only looked on PATH — so on Windows (where smartoai.voicestudio's ffmpeg is a bundled
   sidecar / `imageio-ffmpeg` binary off PATH) the merge aborted before the dub
-  could start. yt-dlp is now pointed at the same ffmpeg VoiceStudio resolves. (#712)
+  could start. yt-dlp is now pointed at the same ffmpeg smartoai.voicestudio resolves. (#712)
 - **A synth that succeeded no longer 500s because of a history-logging hiccup.**
   If the local database somehow missed schema init, recording the clip to
   generation history failed with *"no such table: generation_history"* and
@@ -7812,7 +7812,7 @@ across dub, generate, and design (a corrupt-binary failure no longer poses as
 - **Dubbing a URL no longer fails with `[Errno 22] Invalid argument` on Windows.**
   yt-dlp stamps the downloaded file's modified-time with the video's upload
   date; an out-of-range/invalid timestamp makes the `os.utime` call raise
-  `[Errno 22]` and aborts the whole URL ingest. VoiceStudio downloads to a throwaway
+  `[Errno 22]` and aborts the whole URL ingest. smartoai.voicestudio downloads to a throwaway
   file and never uses its mtime, so it now skips the stamp entirely
   (`updatetime=False`). (#642)
 
@@ -7909,7 +7909,7 @@ across dub, generate, and design (a corrupt-binary failure no longer poses as
   field now owns its own height (starts taller, and the corner grip grows it
   reliably on every platform). (#595)
 - **An interrupted model download now self-repairs instead of dead-ending.**
-  When the VoiceStudio TTS cache was missing weight shards (the usual aftermath of
+  When the smartoai.voicestudio TTS cache was missing weight shards (the usual aftermath of
   an interrupted first download), the next synthesize failed with a 500 and a
   "delete the model and install it again" instruction — a manual dead-end. The
   backend now detects the truncated-cache error on load, re-fetches just the
@@ -8187,7 +8187,7 @@ first-run, and install reliability all get a pass too.
 - **Portable personas (`.ovsvoice`).** Export any voice as a self-contained,
   fully-local persona bundle — identity, optional reference clip, consent
   attestation, SPDX license, and a watermarked preview — and import it back into
-  another VoiceStudio install. A privacy toggle ships a **preview-only** bundle so
+  another smartoai.voicestudio install. A privacy toggle ships a **preview-only** bundle so
   no raw recording of your voice has to travel. Verified-own-voice status can't
   be forged by hand-editing a bundle (real recording + consent text + attestation
   required). Legacy `.omnivoice` files still import. See
@@ -8241,7 +8241,7 @@ first-run, and install reliability all get a pass too.
   crossfade removes the per-generation length cap, and a new sentence-by-sentence
   `/ws/tts` streams audio as it's produced. An inline `[pause Nms]` marker
   inserts measured silence in generated speech. (#276, #357, #358)
-- **MCP server v1.** VoiceStudio mounts an MCP server on `/mcp` (with a stdio shim
+- **MCP server v1.** smartoai.voicestudio mounts an MCP server on `/mcp` (with a stdio shim
   and per-agent voice binding) so it can act as a local TTS/STT provider for
   agentic pipelines. (#368)
 - **Remote-backend access.** Point the desktop UI at a remote backend URL with a
@@ -8257,7 +8257,7 @@ first-run, and install reliability all get a pass too.
 ### Fixed
 
 - **Transcription/dubbing failed when ffmpeg wasn't on `PATH`** (notably on
-  Windows). WhisperX now decodes audio through VoiceStudio's own validated ffmpeg
+  Windows). WhisperX now decodes audio through smartoai.voicestudio's own validated ffmpeg
   binary instead of a bare `PATH` lookup, so ASR works without a system ffmpeg
   install. (#479)
 - **Translation defaulted the source language to English.** Dubbing/translation
