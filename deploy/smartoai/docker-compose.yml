@@ -42,7 +42,10 @@ services:
       - PYTHONPATH=/app/backend
       - PYTHONUNBUFFERED=1
       - OMNIVOICE_SERVER_MODE=1
-      - OMNIVOICE_API_KEY=${OMNIVOICE_API_KEY:?export a long random OMNIVOICE_API_KEY (install.sh generates one in deploy/smartoai/.env)}
+      # Open server: admin routes are open to the LAN and the web UI never
+      # asks for an API key. To re-enable key-gated remote admin, remove this
+      # line and set OMNIVOICE_API_KEY in deploy/smartoai/.env instead.
+      - OMNIVOICE_OPEN_SERVER=1
     healthcheck:
       test: ["CMD", "curl", "-sf", "http://localhost:3900/health"]
       interval: 30s

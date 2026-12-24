@@ -101,6 +101,20 @@ def _server_mode() -> bool:
     return os.environ.get("OMNIVOICE_SERVER_MODE", "").strip().lower() in _TRUTHY
 
 
+def _open_server() -> bool:
+    """Server-mode deployments that explicitly opted out of admin gating.
+
+    ``OMNIVOICE_OPEN_SERVER=1`` (set by the smartoai.voicestudio server
+    installer/compose) makes every admin-gated route available to any client
+    that can reach the port — no API key, no credential prompt. The key-based
+    middleware is separately inert whenever ``OMNIVOICE_API_KEY`` is unset.
+
+    Deliberately server-mode-only: a desktop build can never open its
+    loopback contract this way, and the flag must be set explicitly.
+    """
+    return _server_mode() and os.environ.get("OMNIVOICE_OPEN_SERVER", "").strip().lower() in _TRUTHY
+
+
 def validate_server_admin_key() -> None:
     """Reject an explicitly blank key before a server-mode app starts."""
     raw_key = os.environ.get("OMNIVOICE_API_KEY")
@@ -234,6 +248,8 @@ def require_loopback(request: Request) -> None:
       loopback-only; remote admin requires the long API key. See
       docs/api-auth.md (#1213).
     """
+    if _open_server():
+        return
     host = request.client.host if request.client else None
     # A loopback peer can be the in-process MCP bridge re-entering with its
     # original HTTP peer preserved (#4128). `check_admin` never grants admin
@@ -350,6 +366,8 @@ def check_admin(request: Request) -> None:
     proven administrator credentials carry :data:`DELEGATED_CALLER_HEADER`
     so that address cannot confer implicit administrator rights (#4128).
     """
+    if _open_server():
+        return
     host = request.client.host if request.client else None
     delegated = _is_delegated_caller(request)
     if is_loopback(host) and not delegated:
@@ -377,6 +395,8 @@ def require_admin_action(request: Request) -> None:
     website must not be able to trigger them with a link or an image.
     """
     reject_cross_site_get(request)
+    if _open_server():
+        return
     host = request.client.host if request.client else None
     # A loopback peer can be the in-process MCP bridge re-entering with its
     # original HTTP peer preserved (#4128). `check_admin` never grants admin
@@ -405,6 +425,8 @@ def require_admin_media_action(request: Request) -> None:
     header API keys and same-origin admin sessions through.
     """
     reject_cross_site_get(request)
+    if _open_server():
+        return
     host = request.client.host if request.client else None
     # A loopback peer can be the in-process MCP bridge re-entering with its
     # original HTTP peer preserved (#4128). `check_admin` never grants admin
@@ -441,6 +463,8 @@ async def require_admin_diagnostics(request: Request) -> None:
     whatever blocked sync route filled it (#2594 class).
     """
     reject_cross_site_get(request)
+    if _open_server():
+        return
     host = request.client.host if request.client else None
     # A loopback peer can be the in-process MCP bridge re-entering with its
     # original HTTP peer preserved (#4128). `check_admin` never grants admin
@@ -538,6 +562,8 @@ async def require_ws_access(websocket) -> bool:
     if origin and not origin_allowed(websocket):
         await websocket.close(code=1008, reason="browser origin not allowed")
         return False
+    if _open_server():
+        return True
     host = websocket.client.host if websocket.client else None
     if not is_local_host(host) and not ws_remote_authorized(websocket):
         await websocket.close(code=1008, reason="loopback origin required")

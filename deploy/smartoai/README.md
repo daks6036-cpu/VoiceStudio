@@ -44,9 +44,12 @@ refreshes dependencies, takes the port over from any previous instance
 
 ## What it sets up
 
-- `deploy/smartoai/.env` — generated `OMNIVOICE_API_KEY` (long random),
-  `OMNIVOICE_SERVER_MODE=1` (headless server: relaxes the desktop loopback
-  origin gate), optional `HF_TOKEN` for gated models.
+- `deploy/smartoai/.env` — `OMNIVOICE_OPEN_SERVER=1` (**open server: no
+  API key, the web UI never prompts for one**), `OMNIVOICE_SERVER_MODE=1`
+  (headless server: relaxes the desktop loopback origin gate), optional
+  `HF_TOKEN` for gated models. To require a key again: delete
+  `OMNIVOICE_OPEN_SERVER` and set `OMNIVOICE_API_KEY` to a long random
+  value, then restart the service.
 - persistent data in `<repo>/.data` (SQLite DB, outputs, HF cache) —
   Docker mode uses the `smartoai-data` volume instead.
 - service name: `smartoai-voicestudio` (systemd: `systemctl status|logs|restart smartoai-voicestudio`).
@@ -70,9 +73,11 @@ open http://<server-ip>:3900/               # smartoai.voicestudio web UI
 
 Notes:
 
-- The port binds `0.0.0.0` so the LAN can reach it. Before exposing it
-  beyond a trusted network, front it with TLS (Caddy/nginx) or an encrypted
-  overlay, and keep `OMNIVOICE_API_KEY` secret.
+- The port binds `0.0.0.0` so the LAN can reach it, and the server is
+  **open** (no API key, no login). Anyone who can reach the port has full
+  access — before exposing it beyond a trusted network, front it with TLS
+  (Caddy/nginx) or an encrypted overlay, or switch to key auth (see *What
+  it sets up*).
 - First boot may download engine models on demand (several GB) when you
   use a feature; the API/UI come up immediately.
 - ffmpeg + libsndfile1 are installed by the native path (audio tooling);
@@ -83,8 +88,7 @@ Notes:
 ## Manual commands
 
 ```sh
-# Docker
-export OMNIVOICE_API_KEY="$(openssl rand -hex 32)"
+# Docker (open server — no API key needed)
 docker compose -f deploy/smartoai/docker-compose.yml up -d --build
 
 # Native (equivalent of the systemd ExecStart)
