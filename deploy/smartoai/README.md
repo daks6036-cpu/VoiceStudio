@@ -24,6 +24,24 @@ The installer picks a mode automatically:
 
 Force one with `--docker` / `--native`.
 
+### The native path needs no container runtime
+
+`./deploy/smartoai/install.sh --native` (what the auto mode picks when Docker
+is absent) is verified to run the full stack with **only**:
+
+- `python3` ≥ 3.11 (+ pip or curl, to bootstrap `uv`)
+- network access to PyPI (plus GitHub release assets for two engine wheels —
+  see *Offline wheels* below if those are unreachable)
+- optionally: root or passwordless sudo (for ffmpeg and the systemd unit),
+  and systemd (without it the installer falls back to a `setsid nohup`
+  service that survives SSH logout)
+
+Everything degrades gracefully: no apt → warn and continue (audio features
+degraded), no systemd → detached nohup service, missing GitHub wheels →
+offline wheel placeholders. Re-running the installer is idempotent: it
+refreshes dependencies, takes the port over from any previous instance
+(systemd ⇄ nohup either direction) and restarts the service.
+
 ## What it sets up
 
 - `deploy/smartoai/.env` — generated `OMNIVOICE_API_KEY` (long random),
@@ -32,6 +50,16 @@ Force one with `--docker` / `--native`.
 - persistent data in `<repo>/.data` (SQLite DB, outputs, HF cache) —
   Docker mode uses the `smartoai-data` volume instead.
 - service name: `smartoai-voicestudio` (systemd: `systemctl status|logs|restart smartoai-voicestudio`).
+
+## Offline wheels (air-gapped hosts)
+
+Two dependencies are pinned to GitHub **release-asset** wheels that PyPI does
+not host (`kittentts`, `en-core-web-sm`). On hosts that cannot reach GitHub
+release downloads, drop replacement `.whl` files into
+`deploy/smartoai/offline-wheels/` (or point `SMARTOA_OFFLINE_WHEELS` at a
+directory) — the installer turns every wheel found there into a local
+`file://` dependency override, exactly like `deploy/uv-overrides.txt`.
+Without that directory the install uses the canonical GitHub URLs unchanged.
 
 ## After install
 

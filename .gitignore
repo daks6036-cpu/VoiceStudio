@@ -206,5 +206,6 @@ backend/assets/samples/demo/dubbing/*.src.wav
 
 # smartoai.voicestudio server deployment
 /deploy/smartoai/.env
+/deploy/smartoai/offline-wheels/
 /.data/
 /smartoai-voicestudio-full.tar.gz
