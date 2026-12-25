@@ -4640,5 +4640,34 @@
     "loading": "API-Aktivität wird geladen…",
     "no_matches": "Keine Anfragen entsprechen diesem Filter.",
     "updated": "Zuletzt aktualisiert: {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · lokales Stimm-Studio",
+    "title": "Sprich alles. Stimmen klonen, gestalten und synchronisieren auf deinem eigenen Server.",
+    "lede": "Erzeuge natürliche Sprache, gestalte neue Stimmen aus einer Beschreibung und synchronisiere Clips in andere Sprachen. Ohne API-Schlüssel, ohne Cloud-Konto und ohne Abrechnung pro Zeichen.",
+    "ctaPrimary": "Klonen starten",
+    "ctaSecondary": "Stimme gestalten",
+    "badgesLabel": "Highlights",
+    "badgeNoKey": "Kein API-Schlüssel nötig",
+    "badgeLocal": "Läuft auf deinem eigenen Rechner",
+    "badgeLicence": "Standard-Engine: Apache-2.0",
+    "scrollHint": "Scrollen zum Entdecken",
+    "stories": {
+      "clone": {
+        "title": "Stimme aus einer kurzen Probe klonen",
+        "body": "Gib dem Studio ein paar Sekunden Referenzaudio, und es spricht neuen Text mit dieser Stimme.",
+        "cta": "Klonen öffnen"
+      },
+      "design": {
+        "title": "Stimme aus Worten gestalten",
+        "body": "Beschreibe die gewünschte Stimme (Alter, Klang, Akzent) und erzeuge sie, ohne etwas aufzunehmen.",
+        "cta": "Gestalten öffnen"
+      },
+      "dub": {
+        "title": "Einen Clip in eine andere Sprache synchronisieren",
+        "body": "Transkribiere, übersetze und vertone einen Clip neu und behalte das Ergebnis in deinen Projekten.",
+        "cta": "Synchronisieren öffnen"
+      }
+    }
   }
 }

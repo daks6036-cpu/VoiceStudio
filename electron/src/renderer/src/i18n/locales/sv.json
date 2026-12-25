@@ -4640,5 +4640,34 @@
     "loading": "Läser in API-aktivitet…",
     "no_matches": "Inga anrop matchar detta filter.",
     "updated": "Senast uppdaterad {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · lokal röststudio",
+    "title": "Säg vad som helst. Klona, designa och dubba röster på din egen server.",
+    "lede": "Skapa naturligt tal, designa nya röster utifrån en beskrivning och dubba klipp till andra språk. Ingen API-nyckel, inget molnkonto och ingen avgift per tecken.",
+    "ctaPrimary": "Börja klona",
+    "ctaSecondary": "Designa en röst",
+    "badgesLabel": "Höjdpunkter",
+    "badgeNoKey": "Ingen API-nyckel behövs",
+    "badgeLocal": "Körs på din egen dator",
+    "badgeLicence": "Standardmotor: Apache-2.0",
+    "scrollHint": "Scrolla för att utforska",
+    "stories": {
+      "clone": {
+        "title": "Klona en röst från ett kort prov",
+        "body": "Ge studion några sekunder referensljud så talar den ny text med den rösten.",
+        "cta": "Öppna Klona"
+      },
+      "design": {
+        "title": "Designa en röst med ord",
+        "body": "Beskriv rösten du vill ha (ålder, ton, accent) och generera den utan att spela in något.",
+        "cta": "Öppna Designa"
+      },
+      "dub": {
+        "title": "Dubba ett klipp till ett annat språk",
+        "body": "Transkribera, översätt och läs in klippet på nytt, och spara resultatet i dina projekt.",
+        "cta": "Öppna Dubbning"
+      }
+    }
   }
 }

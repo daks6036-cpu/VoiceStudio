@@ -4642,5 +4642,34 @@
     "loading": "Chargement de l’activité de l’API…",
     "no_matches": "Aucune requête ne correspond à ce filtre.",
     "updated": "Dernière mise à jour : {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · studio vocal local",
+    "title": "Dites tout. Clonez, concevez et doublez des voix sur votre propre serveur.",
+    "lede": "Générez une parole naturelle, concevez de nouvelles voix à partir d'une description et doublez des clips dans d'autres langues. Sans clé d'API, sans compte cloud et sans facturation à la lettre.",
+    "ctaPrimary": "Commencer le clonage",
+    "ctaSecondary": "Concevoir une voix",
+    "badgesLabel": "Points forts",
+    "badgeNoKey": "Aucune clé d'API nécessaire",
+    "badgeLocal": "Fonctionne sur votre propre machine",
+    "badgeLicence": "Moteur par défaut : Apache-2.0",
+    "scrollHint": "Faites défiler pour explorer",
+    "stories": {
+      "clone": {
+        "title": "Cloner une voix à partir d'un court échantillon",
+        "body": "Donnez quelques secondes d'audio de référence au studio : il prononcera un nouveau texte avec cette voix.",
+        "cta": "Ouvrir Clonage"
+      },
+      "design": {
+        "title": "Concevoir une voix à partir de mots",
+        "body": "Décrivez la voix voulue (âge, ton, accent) et générez-la sans rien enregistrer.",
+        "cta": "Ouvrir Conception"
+      },
+      "dub": {
+        "title": "Doubler un clip dans une autre langue",
+        "body": "Transcrivez, traduisez et refaites la voix d'un clip, puis gardez le résultat dans vos projets.",
+        "cta": "Ouvrir Doublage"
+      }
+    }
   }
 }

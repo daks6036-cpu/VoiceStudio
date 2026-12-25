@@ -4640,5 +4640,34 @@
     "loading": "Đang tải hoạt động API…",
     "no_matches": "Không có yêu cầu nào khớp bộ lọc này.",
     "updated": "Cập nhật lần cuối {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · studio giọng nói cục bộ",
+    "title": "Nói bất cứ điều gì. Nhân bản, thiết kế và lồng tiếng giọng nói trên máy chủ của bạn.",
+    "lede": "Tạo giọng nói tự nhiên, thiết kế giọng mới từ mô tả và lồng tiếng các đoạn clip sang ngôn ngữ khác. Không cần khóa API, không cần tài khoản đám mây và không tính phí theo ký tự.",
+    "ctaPrimary": "Bắt đầu nhân bản",
+    "ctaSecondary": "Thiết kế giọng",
+    "badgesLabel": "Điểm nổi bật",
+    "badgeNoKey": "Không cần khóa API",
+    "badgeLocal": "Chạy trên máy của bạn",
+    "badgeLicence": "Engine mặc định: Apache-2.0",
+    "scrollHint": "Cuộn để khám phá",
+    "stories": {
+      "clone": {
+        "title": "Nhân bản giọng từ một mẫu ngắn",
+        "body": "Cung cấp cho studio vài giây âm thanh tham chiếu, và nó sẽ đọc văn bản mới bằng giọng đó.",
+        "cta": "Mở Nhân bản"
+      },
+      "design": {
+        "title": "Thiết kế giọng bằng lời",
+        "body": "Mô tả giọng bạn muốn (độ tuổi, ngữ điệu, giọng vùng miền) và tạo ra mà không cần thu âm.",
+        "cta": "Mở Thiết kế"
+      },
+      "dub": {
+        "title": "Lồng tiếng clip sang ngôn ngữ khác",
+        "body": "Chép lời, dịch và lồng tiếng lại clip, rồi giữ kết quả trong các dự án của bạn.",
+        "cta": "Mở Lồng tiếng"
+      }
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 const projects = vi.hoisted(() => ({
@@ -175,7 +175,9 @@ it('names the feature Dubbing consistently while preserving the existing route',
 
 it('credits qualifying contributors and opens their GitHub profiles externally', () => {
   render(<HomePage />);
-  const credits = screen.getAllByRole('listitem');
+  const credits = within(
+    document.querySelector('.home-contributors') as HTMLElement,
+  ).getAllByRole('listitem');
   expect(
     Array.from(document.querySelectorAll('[data-core-maintainer]'), (badge) =>
       badge.getAttribute('data-core-maintainer'),

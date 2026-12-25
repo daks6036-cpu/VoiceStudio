@@ -4642,5 +4642,34 @@
     "loading": "Carregando atividade da API…",
     "no_matches": "Nenhuma solicitação corresponde a este filtro.",
     "updated": "Última atualização: {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · estúdio de voz local",
+    "title": "Diga qualquer coisa. Clone, crie e dublagem de vozes no seu próprio servidor.",
+    "lede": "Gere fala natural, crie novas vozes a partir de uma descrição e dublagem clipes para outros idiomas. Sem chave de API, sem conta na nuvem e sem cobrança por caractere.",
+    "ctaPrimary": "Começar a clonar",
+    "ctaSecondary": "Criar uma voz",
+    "badgesLabel": "Destaques",
+    "badgeNoKey": "Não precisa de chave de API",
+    "badgeLocal": "Roda na sua própria máquina",
+    "badgeLicence": "Motor padrão: Apache-2.0",
+    "scrollHint": "Role para explorar",
+    "stories": {
+      "clone": {
+        "title": "Clone uma voz a partir de uma amostra curta",
+        "body": "Dê ao estúdio alguns segundos de áudio de referência e ele falará novo texto com essa voz.",
+        "cta": "Abrir Clonar"
+      },
+      "design": {
+        "title": "Crie uma voz com palavras",
+        "body": "Descreva a voz que você quer (idade, tom, sotaque) e gere-a sem gravar nada.",
+        "cta": "Abrir Criar"
+      },
+      "dub": {
+        "title": "Dublar um clipe em outro idioma",
+        "body": "Transcreva, traduza e regrave um clipe, e guarde o resultado nos seus projetos.",
+        "cta": "Abrir Dublagem"
+      }
+    }
   }
 }

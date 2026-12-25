@@ -4642,5 +4642,34 @@
     "loading": "Cargando actividad de la API…",
     "no_matches": "Ninguna solicitud coincide con este filtro.",
     "updated": "Última actualización: {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · estudio de voz local",
+    "title": "Di cualquier cosa. Clona, diseña y dobla voces en tu propio servidor.",
+    "lede": "Genera voz natural, diseña voces nuevas a partir de una descripción y dobla clips a otros idiomas. Sin clave de API, sin cuenta en la nube y sin cargo por carácter.",
+    "ctaPrimary": "Empezar a clonar",
+    "ctaSecondary": "Diseñar una voz",
+    "badgesLabel": "Destacados",
+    "badgeNoKey": "No necesitas clave de API",
+    "badgeLocal": "Funciona en tu propia máquina",
+    "badgeLicence": "Motor predeterminado: Apache-2.0",
+    "scrollHint": "Desplázate para explorar",
+    "stories": {
+      "clone": {
+        "title": "Clona una voz a partir de una muestra corta",
+        "body": "Dale al estudio unos segundos de audio de referencia y hablará texto nuevo con esa voz.",
+        "cta": "Abrir Clonar"
+      },
+      "design": {
+        "title": "Diseña una voz con palabras",
+        "body": "Describe la voz que quieres (edad, tono, acento) y genérala sin grabar nada.",
+        "cta": "Abrir Diseñar"
+      },
+      "dub": {
+        "title": "Dobla un clip a otro idioma",
+        "body": "Transcribe, traduce y vuelve a locutar un clip, y guarda el resultado en tus proyectos.",
+        "cta": "Abrir Doblaje"
+      }
+    }
   }
 }

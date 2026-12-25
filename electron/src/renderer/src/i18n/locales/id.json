@@ -4640,5 +4640,34 @@
     "loading": "Memuat aktivitas API…",
     "no_matches": "Tidak ada permintaan yang cocok dengan filter ini.",
     "updated": "Terakhir diperbarui {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · studio suara lokal",
+    "title": "Ucapkan apa saja. Kloning, rancang, dan dubbing suara di server Anda sendiri.",
+    "lede": "Hasilkan ucapan alami, rancang suara baru dari deskripsi, dan dubbing klip ke bahasa lain. Tanpa kunci API, tanpa akun cloud, dan tanpa tagihan per karakter.",
+    "ctaPrimary": "Mulai kloning",
+    "ctaSecondary": "Rancang suara",
+    "badgesLabel": "Sorotan",
+    "badgeNoKey": "Tidak perlu kunci API",
+    "badgeLocal": "Berjalan di mesin Anda sendiri",
+    "badgeLicence": "Engine default: Apache-2.0",
+    "scrollHint": "Gulir untuk menjelajah",
+    "stories": {
+      "clone": {
+        "title": "Kloning suara dari sampel singkat",
+        "body": "Berikan studio beberapa detik audio referensi, lalu studio akan mengucapkan teks baru dengan suara itu.",
+        "cta": "Buka Kloning"
+      },
+      "design": {
+        "title": "Rancang suara dari kata-kata",
+        "body": "Jelaskan suara yang Anda inginkan (usia, nada, aksen) dan hasilkan tanpa merekam apa pun.",
+        "cta": "Buka Rancang"
+      },
+      "dub": {
+        "title": "Dubbing klip ke bahasa lain",
+        "body": "Transkripsikan, terjemahkan, dan rekam ulang klip, lalu simpan hasilnya di proyek Anda.",
+        "cta": "Buka Dubbing"
+      }
+    }
   }
 }

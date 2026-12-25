@@ -4640,5 +4640,34 @@
     "loading": "Cargando actividade da API…",
     "no_matches": "Ningunha solicitude coincide con este filtro.",
     "updated": "Última actualización: {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · estudio de voz local",
+    "title": "Di calquera cousa. Clona, deseña e dobra voces no teu propio servidor.",
+    "lede": "Xera fala natural, deseña voces novas a partir dunha descrición e dobra clips a outras linguas. Sen clave de API, sen conta na nube e sen cobro por carácter.",
+    "ctaPrimary": "Comezar a clonar",
+    "ctaSecondary": "Deseñar unha voz",
+    "badgesLabel": "Destacados",
+    "badgeNoKey": "Non precisas clave de API",
+    "badgeLocal": "Funciona na túa propia máquina",
+    "badgeLicence": "Motor predeterminado: Apache-2.0",
+    "scrollHint": "Desprázate para explorar",
+    "stories": {
+      "clone": {
+        "title": "Clona unha voz a partir dunha mostra curta",
+        "body": "Dálle ao estudio uns segundos de audio de referencia e falará texto novo con esa voz.",
+        "cta": "Abrir Clonar"
+      },
+      "design": {
+        "title": "Deseña unha voz con palabras",
+        "body": "Describe a voz que queres (idade, ton, acento) e xérala sen gravar nada.",
+        "cta": "Abrir Deseñar"
+      },
+      "dub": {
+        "title": "Dobra un clip a outra lingua",
+        "body": "Transcribe, traduce e volve locutar un clip, e garda o resultado nos teus proxectos.",
+        "cta": "Abrir Dobraxe"
+      }
+    }
   }
 }

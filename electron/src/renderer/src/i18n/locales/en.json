@@ -4640,5 +4640,34 @@
     "loading": "Loading API activity…",
     "no_matches": "No requests match this filter.",
     "updated": "Last updated {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · local voice studio",
+    "title": "Speak anything. Clone, design and dub voices on your own server.",
+    "lede": "Generate natural speech, design new voices from a description, and dub clips into other languages. No API key, no cloud account and no per-character bill.",
+    "ctaPrimary": "Start cloning",
+    "ctaSecondary": "Design a voice",
+    "badgesLabel": "Highlights",
+    "badgeNoKey": "No API key needed",
+    "badgeLocal": "Runs on your own machine",
+    "badgeLicence": "Default engine: Apache-2.0",
+    "scrollHint": "Scroll to explore",
+    "stories": {
+      "clone": {
+        "title": "Clone a voice from a short sample",
+        "body": "Give the studio a few seconds of reference audio and it speaks new text in that voice.",
+        "cta": "Open Clone"
+      },
+      "design": {
+        "title": "Design a voice from words",
+        "body": "Describe the voice you want (age, tone, accent) and generate it without recording anything.",
+        "cta": "Open Design"
+      },
+      "dub": {
+        "title": "Dub a clip into another language",
+        "body": "Transcribe, translate and re-voice a clip, then keep the result in your projects.",
+        "cta": "Open Dub"
+      }
+    }
   }
 }

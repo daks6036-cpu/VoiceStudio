@@ -4640,5 +4640,34 @@
     "loading": "正在加载 API 活动…",
     "no_matches": "没有符合此筛选条件的请求。",
     "updated": "上次更新于 {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · 本地语音工作室",
+    "title": "说出任何内容。在您自己的服务器上克隆、设计和配音语音。",
+    "lede": "生成自然语音，根据描述设计新声音，并将片段配音成其他语言。无需 API 密钥，无需云账户，也没有按字符计费。",
+    "ctaPrimary": "开始克隆",
+    "ctaSecondary": "设计声音",
+    "badgesLabel": "亮点",
+    "badgeNoKey": "无需 API 密钥",
+    "badgeLocal": "在您自己的机器上运行",
+    "badgeLicence": "默认引擎：Apache-2.0",
+    "scrollHint": "滚动探索",
+    "stories": {
+      "clone": {
+        "title": "用简短样本克隆声音",
+        "body": "给工作室几秒钟的参考音频，它就能用这个声音朗读新文本。",
+        "cta": "打开克隆"
+      },
+      "design": {
+        "title": "用文字设计声音",
+        "body": "描述您想要的声音（年龄、语气、口音），无需录音即可生成。",
+        "cta": "打开设计"
+      },
+      "dub": {
+        "title": "将片段配音成另一种语言",
+        "body": "转写、翻译并重新配音片段，然后将结果保存在您的项目中。",
+        "cta": "打开配音"
+      }
+    }
   }
 }

@@ -4674,5 +4674,34 @@
     "loading": "Wczytywanie aktywności API…",
     "no_matches": "Żadne żądania nie pasują do tego filtra.",
     "updated": "Ostatnia aktualizacja: {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · lokalne studio głosu",
+    "title": "Mów cokolwiek. Klonuj, projektuj i dubbinguj głosy na własnym serwerze.",
+    "lede": "Generuj naturalną mowę, projektuj nowe głosy na podstawie opisu i dubbinguj klipy na inne języki. Bez klucza API, bez konta w chmurze i bez opłat za znak.",
+    "ctaPrimary": "Zacznij klonowanie",
+    "ctaSecondary": "Zaprojektuj głos",
+    "badgesLabel": "Najważniejsze",
+    "badgeNoKey": "Nie potrzeba klucza API",
+    "badgeLocal": "Działa na Twoim komputerze",
+    "badgeLicence": "Domyślny silnik: Apache-2.0",
+    "scrollHint": "Przewiń, aby poznać",
+    "stories": {
+      "clone": {
+        "title": "Sklonuj głos z krótkiej próbki",
+        "body": "Daj studiu kilka sekund nagrania referencyjnego, a wypowie nowy tekst tym głosem.",
+        "cta": "Otwórz Klonowanie"
+      },
+      "design": {
+        "title": "Zaprojektuj głos słowami",
+        "body": "Opisz głos, którego potrzebujesz (wiek, ton, akcent), i wygeneruj go bez nagrywania.",
+        "cta": "Otwórz Projektowanie"
+      },
+      "dub": {
+        "title": "Zdubbinguj klip na inny język",
+        "body": "Transkrybuj, przetłumacz i ponownie nagraj klip, a wynik zachowaj w projektach.",
+        "cta": "Otwórz Dubbing"
+      }
+    }
   }
 }

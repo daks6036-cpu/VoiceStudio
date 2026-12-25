@@ -1,5 +1,6 @@
 import { HomeRecentProjects, type HomeRecentProject } from './home-recent-projects';
 import { HomeFeatureIcon } from './home-feature-icon';
+import { HomeLanding } from './home-landing';
 import { HomeAbout } from './home-about';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ConfirmDialog } from '@/features/clone/confirm-dialog';
@@ -304,6 +305,7 @@ export function HomePage() {
   };
   return (
     <div className="flex h-full min-h-0 flex-col">
+      <HomeLanding />
       {projectError && (
         <p role="alert" className="text-sm text-destructive">
           {projectError}

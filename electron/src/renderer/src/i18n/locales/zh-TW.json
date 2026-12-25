@@ -4640,5 +4640,34 @@
     "loading": "正在載入 API 活動…",
     "no_matches": "沒有符合此篩選條件的請求。",
     "updated": "上次更新於 {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · 本機語音工作室",
+    "title": "說出任何內容。在您自己的伺服器上複製、設計與配音語音。",
+    "lede": "生成自然語音，依描述設計新聲音，並將片段配音成其他語言。無需 API 金鑰，無需雲端帳戶，也沒有按字元計費。",
+    "ctaPrimary": "開始複製",
+    "ctaSecondary": "設計聲音",
+    "badgesLabel": "重點",
+    "badgeNoKey": "無需 API 金鑰",
+    "badgeLocal": "在您自己的電腦上執行",
+    "badgeLicence": "預設引擎：Apache-2.0",
+    "scrollHint": "捲動探索",
+    "stories": {
+      "clone": {
+        "title": "用簡短樣本複製聲音",
+        "body": "給工作室幾秒鐘的參考音訊，它就能用這個聲音朗讀新文字。",
+        "cta": "開啟複製"
+      },
+      "design": {
+        "title": "用文字設計聲音",
+        "body": "描述您想要的聲音（年齡、語氣、口音），無需錄音即可生成。",
+        "cta": "開啟設計"
+      },
+      "dub": {
+        "title": "將片段配音成另一種語言",
+        "body": "轉寫、翻譯並重新配音片段，然後將結果保存在您的專案中。",
+        "cta": "開啟配音"
+      }
+    }
   }
 }

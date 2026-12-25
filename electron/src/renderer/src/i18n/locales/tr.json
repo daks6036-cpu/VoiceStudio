@@ -4640,5 +4640,34 @@
     "loading": "API etkinliği yükleniyor…",
     "no_matches": "Bu filtreyle eşleşen istek yok.",
     "updated": "Son güncelleme: {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · yerel ses stüdyosu",
+    "title": "Her şeyi söyleyin. Sesleri kendi sunucunuzda klonlayın, tasarlayın ve dublaj yapın.",
+    "lede": "Doğal konuşma üretin, bir açıklamadan yeni sesler tasarlayın ve klipleri başka dillere dublajlayın. API anahtarı, bulut hesabı ve karakter başına ücret gerekmez.",
+    "ctaPrimary": "Klonlamaya başla",
+    "ctaSecondary": "Bir ses tasarla",
+    "badgesLabel": "Öne çıkanlar",
+    "badgeNoKey": "API anahtarı gerekmez",
+    "badgeLocal": "Kendi makinenizde çalışır",
+    "badgeLicence": "Varsayılan motor: Apache-2.0",
+    "scrollHint": "Keşfetmek için kaydırın",
+    "stories": {
+      "clone": {
+        "title": "Kısa bir örnekten ses klonlayın",
+        "body": "Stüdyoya birkaç saniyelik referans ses verin, o sesle yeni metni okusun.",
+        "cta": "Klonlamayı aç"
+      },
+      "design": {
+        "title": "Kelimelerle ses tasarlayın",
+        "body": "İstediğiniz sesi (yaş, ton, aksan) tarif edin ve hiçbir kayıt yapmadan üretin.",
+        "cta": "Tasarımı aç"
+      },
+      "dub": {
+        "title": "Bir klibi başka bir dile dublajlayın",
+        "body": "Bir klibi yazıya dökün, çevirin ve yeniden seslendirin; sonucu projelerinizde saklayın.",
+        "cta": "Dublajı aç"
+      }
+    }
   }
 }

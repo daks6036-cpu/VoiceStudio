@@ -4640,5 +4640,34 @@
     "loading": "API-activiteit laden…",
     "no_matches": "Geen verzoeken komen overeen met dit filter.",
     "updated": "Laatst bijgewerkt: {{time}}"
+  },
+  "landing": {
+    "eyebrow": "smartoai.voicestudio · lokale voicestudio",
+    "title": "Zeg alles. Kloon, ontwerp en nasynchroniseer stemmen op je eigen server.",
+    "lede": "Genereer natuurlijke spraak, ontwerp nieuwe stemmen op basis van een beschrijving en nasynchroniseer clips naar andere talen. Geen API-sleutel, geen cloudaccount en geen kosten per teken.",
+    "ctaPrimary": "Begin met klonen",
+    "ctaSecondary": "Een stem ontwerpen",
+    "badgesLabel": "Highlights",
+    "badgeNoKey": "Geen API-sleutel nodig",
+    "badgeLocal": "Draait op je eigen machine",
+    "badgeLicence": "Standaardengine: Apache-2.0",
+    "scrollHint": "Scrol om te verkennen",
+    "stories": {
+      "clone": {
+        "title": "Een stem klonen uit een kort voorbeeld",
+        "body": "Geef de studio een paar seconden referentieaudio en hij spreekt nieuwe tekst met die stem uit.",
+        "cta": "Klonen openen"
+      },
+      "design": {
+        "title": "Een stem ontwerpen met woorden",
+        "body": "Beschrijf de gewenste stem (leeftijd, toon, accent) en genereer die zonder iets op te nemen.",
+        "cta": "Ontwerpen openen"
+      },
+      "dub": {
+        "title": "Een clip naar een andere taal nasynchroniseren",
+        "body": "Transcribeer, vertaal en spreek een clip opnieuw in, en bewaar het resultaat in je projecten.",
+        "cta": "Nasynchroniseren openen"
+      }
+    }
   }
 }
