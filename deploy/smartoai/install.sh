@@ -105,11 +105,16 @@ install_native() {
     log "installing system packages (ffmpeg, libsndfile1, build-essential, curl)…"
     run_as_root apt-get update -qq || warn "apt-get update failed — continuing with existing packages"
     run_as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
-      ffmpeg libsndfile1 espeak-ng build-essential curl python3 python3-venv python3-pip >/dev/null || warn "apt reported issues — continuing"
+      ffmpeg libsndfile1 build-essential curl python3 python3-venv python3-pip >/dev/null || warn "apt reported issues — continuing"
+    # Separate call: a missing espeak-ng name must not abort the batch above.
+    run_as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends espeak-ng >/dev/null \
+      || warn "espeak-ng not installed — non-English Kokoro voices will be unavailable"
   elif have dnf; then
-    run_as_root dnf install -y -q ffmpeg libsndfile espeak-ng build-essential curl python3 python3-pip >/dev/null || warn "dnf reported issues — continuing"
+    run_as_root dnf install -y -q ffmpeg libsndfile build-essential curl python3 python3-pip >/dev/null || warn "dnf reported issues — continuing"
+    run_as_root dnf install -y -q espeak-ng >/dev/null || warn "espeak-ng not installed — non-English Kokoro voices will be unavailable"
   elif have yum; then
-    run_as_root yum install -y -q ffmpeg libsndfile espeak-ng gcc make curl python3 python3-pip >/dev/null || warn "yum reported issues — continuing"
+    run_as_root yum install -y -q ffmpeg libsndfile gcc make curl python3 python3-pip >/dev/null || warn "yum reported issues — continuing"
+    run_as_root yum install -y -q espeak-ng >/dev/null || warn "espeak-ng not installed — non-English Kokoro voices will be unavailable"
   fi
 
   # 2. uv (fast installer used by the repo's own Dockerfile)
