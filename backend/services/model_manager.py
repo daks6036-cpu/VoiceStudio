@@ -2676,7 +2676,7 @@ def _load_model_sync():
         _set_loading("importing", "Importing PyTorch & smartoai.voicestudio runtime…")
         logger.info("Importing PyTorch & smartoai.voicestudio runtime…")
         torch = _lazy_torch()
-        smartoai.voicestudio = _lazy_omnivoice()
+        VoiceStudio = _lazy_omnivoice()
         device = get_best_device()
         from omnivoice.utils.dtype import tts_dtype_name
 
@@ -2709,7 +2709,7 @@ def _load_model_sync():
         _preflight_truncated_weights(checkpoint)
 
         def _load():
-            return smartoai.voicestudio.from_pretrained(
+            return VoiceStudio.from_pretrained(
                 checkpoint, device_map=device,
                 dtype=getattr(torch, tts_dtype_name(device)), load_asr=False,
                 tokenizer_fallback_guard=_guard_tokenizer_fallback,
