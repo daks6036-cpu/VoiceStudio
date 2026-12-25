@@ -358,7 +358,7 @@ models:
     size_gb: 0.4
 
   - repo_id: "hexgrad/Kokoro-82M"
-    label: "Kokoro-82M (English, 11 preset voices, Apache-2.0, CPU or GPU)"
+    label: "Kokoro-82M (7 languages, 41 preset voices, Apache-2.0, CPU or GPU)"
     role: TTS
     engines: [kokoro]
     size_gb: 0.33

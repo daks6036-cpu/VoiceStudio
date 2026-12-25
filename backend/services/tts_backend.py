@@ -2637,22 +2637,50 @@ class MossTTSNanoBackend(TTSBackend):
 
 # ── Kokoro-82M (Apache-2.0 weights — the default, legally clear engine) ─────
 
+# Full language names and ISO-ish tags -> Kokoro's single-letter lang_code.
+# Only pipelines that need espeak-ng (already a dependency) or misaki[en] are
+# listed; Japanese (j) and Mandarin (z) need extra packages and are excluded.
+_KOKORO_LANG_CODE = {
+    "en": "a", "en-us": "a", "english": "a", "american english": "a",
+    "en-gb": "b", "british english": "b",
+    "es": "e", "spanish": "e",
+    "fr": "f", "fr-fr": "f", "french": "f",
+    "hi": "h", "hindi": "h",
+    "it": "i", "italian": "i",
+    "pt": "p", "pt-br": "p", "portuguese": "p",
+}
+
+
+def resolve_kokoro_lang(language: str) -> str:
+    """Map a language name or tag to Kokoro's lang_code; ValueError if unknown."""
+    key = (language or "").strip().lower()
+    code = _KOKORO_LANG_CODE.get(key)
+    if code is None:
+        supported = ", ".join(sorted({k for k in _KOKORO_LANG_CODE if "-" not in k and len(k) == 2}))
+        raise ValueError(
+            f"Kokoro doesn't support language={language!r}. "
+            f"Supported: English, British English, Spanish, French, Hindi, "
+            f"Italian, Portuguese (codes: {supported})."
+        )
+    return code
+
 
 class KokoroTTSBackend(TTSBackend):
     """hexgrad/Kokoro-82M — 82M-parameter StyleTTS 2 / ISTFTNet model.
 
-    Licence: Apache-2.0 for the weights, stated on the model card and in the
-    Hugging Face API metadata (``cardData.license``); the ``kokoro`` package is
-    Apache-2.0. Unlike OmniVoice (CC-BY-NC weights, non-commercial), this
-    engine is safe to run in a commercial product. The repo's licence registry
-    pins the exact revision (see ``backend/config/model_licenses.json``).
+    Licence: Apache-2.0 for the weights (model card and HF API
+    ``cardData.license``); the ``kokoro`` package is Apache-2.0. Unlike
+    OmniVoice (CC-BY-NC weights), this engine is safe for commercial use. The
+    licence registry pins the revision (``backend/config/model_licenses.json``).
 
-    Preset voices only: no reference-audio cloning, no instruct/voice design.
-    English (American ``a`` and British ``b`` voices) in this adapter.
+    Preset voices only: no reference-audio cloning and no voice design.
+    Long text is split at sentence boundaries and joined with short pauses,
+    which mitigates the model's known rushing on long utterances. Output peaks
+    are limited so the audio never clips.
     """
 
     id = "kokoro"
-    display_name = "Kokoro-82M (English, 11 preset voices, Apache-2.0)"
+    display_name = "Kokoro-82M (7 languages, 41 preset voices, Apache-2.0)"
     gpu_compat = ("cpu", "cuda")
     supports_cloning = False
     supports_voice_design = False
@@ -2660,13 +2688,33 @@ class KokoroTTSBackend(TTSBackend):
     supports_guidance_scale = False
 
     REPO_ID = "hexgrad/Kokoro-82M"
+    _DEFAULT_SAMPLE_RATE = 24000
+    _MAX_CHUNK_CHARS = 350
+    _PAUSE_SECONDS = 0.15
+    _PEAK_LIMIT = 0.97
+    _SPEED_RANGE = (0.5, 2.0)
+
+    # The supported roster: every shipped Kokoro voice whose lang_code this
+    # adapter can run (a, b, e, f, h, i, p). Japanese and Mandarin voices are
+    # left out until their extra packages are part of the install.
     PRESET_VOICES = [
-        "af_heart", "af_bella", "af_nicole", "af_sarah", "af_sky",
-        "am_adam", "am_michael",
-        "bf_emma", "bf_isabella", "bm_george", "bm_lewis",
+        "af_alloy", "af_aoede", "af_bella", "af_heart", "af_jessica",
+        "af_kore", "af_nicole", "af_nova", "af_river", "af_sarah", "af_sky",
+        "am_adam", "am_echo", "am_eric", "am_fenrir", "am_liam", "am_michael",
+        "am_onyx", "am_puck", "am_santa",
+        "bf_alice", "bf_emma", "bf_isabella", "bf_lily",
+        "bm_daniel", "bm_fable", "bm_george", "bm_lewis",
+        "ef_dora", "em_alex", "em_santa",
+        "ff_siwis",
+        "hf_alpha", "hf_beta", "hm_omega", "hm_psi",
+        "if_sara", "im_nicola",
+        "pf_dora", "pm_alex", "pm_santa",
     ]
     DEFAULT_VOICE = "af_heart"
-    _DEFAULT_SAMPLE_RATE = 24000
+    KOKORO_DEFAULT_VOICE_BY_LANG_CODE = {
+        "a": "af_heart", "b": "bf_emma", "e": "ef_dora", "f": "ff_siwis",
+        "h": "hf_alpha", "i": "if_sara", "p": "pf_dora",
+    }
 
     def __init__(self):
         self._pipelines: dict[str, object] = {}
@@ -2685,10 +2733,16 @@ class KokoroTTSBackend(TTSBackend):
 
     @property
     def supported_languages(self) -> list[str]:
-        return ["en"]
+        return ["en", "en-gb", "es", "fr", "hi", "it", "pt"]
+
+    def _check_language(self, language: object) -> Optional[str]:
+        # Accept full names the frontend sends ("Spanish") as well as tags.
+        if isinstance(language, str) and language.strip() and language.strip().lower() != "auto":
+            resolve_kokoro_lang(language)
+        return None
 
     def _pipeline(self, lang_code: str):
-        """One KPipeline per language code ('a' US English, 'b' UK English)."""
+        """One KPipeline per language code, created on first use."""
         if lang_code not in self._pipelines:
             from kokoro import KPipeline
             self._pipelines[lang_code] = _retry_once_with_fresh_hf_client(
@@ -2697,38 +2751,80 @@ class KokoroTTSBackend(TTSBackend):
             )
         return self._pipelines[lang_code]
 
+    def _choose_voice(self, voice, language) -> tuple[str, str]:
+        """Return (voice_id, lang_code). A valid voice wins over `language`."""
+        if voice in self.PRESET_VOICES:
+            return voice, voice[0]
+        if voice:
+            logger.info("Kokoro: unknown voice %r; using a default for the language.", voice)
+        code = resolve_kokoro_lang(language) if (language or "").strip().lower() not in ("", "auto") else "a"
+        return self.KOKORO_DEFAULT_VOICE_BY_LANG_CODE[code], code
+
+    @staticmethod
+    def _chunk_text(text: str, max_chars: int) -> list[str]:
+        """Split at sentence ends, then pack sentences up to max_chars."""
+        text = " ".join(text.split())
+        if not text:
+            return []
+        sentences = re.split(r"(?<=[.!?。！？])\s+", text)
+        chunks: list[str] = []
+        current = ""
+        for sentence in sentences:
+            while len(sentence) > max_chars:  # no sentence end: hard-wrap at a space
+                cut = sentence.rfind(" ", 0, max_chars)
+                cut = cut if cut > 0 else max_chars
+                if current:
+                    chunks.append(current)
+                    current = ""
+                chunks.append(sentence[:cut].strip())
+                sentence = sentence[cut:].strip()
+            if current and len(current) + 1 + len(sentence) > max_chars:
+                chunks.append(current)
+                current = sentence
+            else:
+                current = f"{current} {sentence}".strip()
+        if current:
+            chunks.append(current)
+        return [c for c in chunks if c]
+
     def generate(self, text: str, **kw) -> torch.Tensor:
         self._check_language(kw.get("language"))
         import numpy as np
 
-        voice = kw.get("voice") or self.DEFAULT_VOICE
-        if voice not in self.PRESET_VOICES:
-            logger.info(
-                "Kokoro: unknown voice %r, falling back to %r. Valid: %s",
-                voice, self.DEFAULT_VOICE, self.PRESET_VOICES,
-            )
-            voice = self.DEFAULT_VOICE
-        speed = float(kw.get("speed", 1.0))
-        # Voice ids are <lang><gender>_<name>: 'a' = American, 'b' = British.
-        pipeline = self._pipeline(voice[0])
+        voice, code = self._choose_voice(kw.get("voice"), kw.get("language"))
+        lo, hi = self._SPEED_RANGE
+        speed = min(max(float(kw.get("speed", 1.0) or 1.0), lo), hi)
+        pipeline = self._pipeline(code)
 
-        chunks: list = []
-        for result in pipeline(text.strip(), voice=voice, speed=speed):
-            audio = getattr(result, "audio", None)
-            if audio is None and isinstance(result, tuple) and len(result) >= 3:
-                audio = result[2]
-            if audio is None:
-                continue
-            if hasattr(audio, "detach"):
-                audio = audio.detach().cpu().numpy()
-            chunks.append(np.asarray(audio, dtype=np.float32).reshape(-1))
+        chunks = self._chunk_text(text, self._MAX_CHUNK_CHARS)
         if not chunks:
             raise TTSInputError(
                 "Kokoro: the input contains no speakable text (empty or "
                 "punctuation-only) — send at least one word."
             )
-        wav = torch.from_numpy(np.concatenate(chunks)).float()
-        return wav.unsqueeze(0)
+        pause = np.zeros(int(self._DEFAULT_SAMPLE_RATE * self._PAUSE_SECONDS), dtype=np.float32)
+        pieces: list = []
+        for chunk in chunks:
+            for result in pipeline(chunk, voice=voice, speed=speed):
+                audio = getattr(result, "audio", None)
+                if audio is None and isinstance(result, tuple) and len(result) >= 3:
+                    audio = result[2]
+                if audio is None:
+                    continue
+                if hasattr(audio, "detach"):
+                    audio = audio.detach().cpu().numpy()
+                if pieces:
+                    pieces.append(pause)
+                pieces.append(np.asarray(audio, dtype=np.float32).reshape(-1))
+        if not pieces:
+            raise TTSInputError(
+                "Kokoro produced no audio for this input. Try a longer sentence."
+            )
+        wav = np.concatenate(pieces)
+        peak = float(np.max(np.abs(wav))) if wav.size else 0.0
+        if peak > self._PEAK_LIMIT:  # limit, never clip
+            wav = wav * (self._PEAK_LIMIT / peak)
+        return torch.from_numpy(wav).float().unsqueeze(0)
 
 
 # ── KittenTTS (lightweight English "Turbo" tier) ────────────────────────────

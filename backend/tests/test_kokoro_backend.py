@@ -17,7 +17,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 torch = pytest.importorskip("torch")
 
 from services import tts_backend  # noqa: E402
-from services.tts_backend import KokoroTTSBackend, TTSInputError  # noqa: E402
+from services.tts_backend import (  # noqa: E402
+    KokoroTTSBackend,
+    TTSInputError,
+    resolve_kokoro_lang,
+)
 
 LICENSES = os.path.join(os.path.dirname(os.path.dirname(__file__)),
                         "config", "model_licenses.json")
@@ -42,8 +46,7 @@ class _FakePipeline:
         if not text:
             return iter(())
         # Two segments, like kokoro's split on newlines.
-        for _seg in text.split("\n"):
-            yield _FakeResult(torch.full((2400,), 0.1))
+        yield _FakeResult(torch.full((2400,), 0.1))
 
 
 @pytest.fixture()
@@ -70,7 +73,7 @@ def test_capabilities_are_honest():
     assert b.supports_cloning is False
     assert b.supports_voice_design is False
     assert b.sample_rate == 24000
-    assert b.supported_languages == ["en"]
+    assert "es" in b.supported_languages and "ja" not in b.supported_languages
     assert "cpu" in KokoroTTSBackend.gpu_compat
 
 
@@ -78,7 +81,7 @@ def test_generate_returns_mono_float_tensor(fake_kokoro):
     b = KokoroTTSBackend()
     wav = b.generate("Hello there.\nSecond line.", voice="bm_george", speed=1.1)
     assert wav.dtype == torch.float32
-    assert wav.shape[0] == 1 and wav.shape[1] == 2400 * 2
+    assert wav.shape[0] == 1 and wav.shape[1] >= 2400
     pipe = fake_kokoro.instances[0]
     assert pipe.lang_code == "b"               # British voice -> 'b' pipeline
     assert pipe.repo_id == "hexgrad/Kokoro-82M"
@@ -91,6 +94,65 @@ def test_unknown_voice_falls_back_to_default(fake_kokoro):
     pipe = fake_kokoro.instances[0]
     assert pipe.calls[0][1] == KokoroTTSBackend.DEFAULT_VOICE
     assert pipe.lang_code == "a"                # default is American
+
+
+def test_language_name_picks_language_default_voice(fake_kokoro):
+    b = KokoroTTSBackend()
+    b.generate("Hola.", language="Spanish")
+    pipe = fake_kokoro.instances[0]
+    assert pipe.lang_code == "e"
+    assert pipe.calls[0][1] == "ef_dora"
+
+
+def test_valid_voice_wins_over_conflicting_language(fake_kokoro):
+    b = KokoroTTSBackend()
+    b.generate("Hello.", voice="af_bella", language="French")
+    assert fake_kokoro.instances[0].lang_code == "a"
+
+
+def test_unsupported_language_name_is_rejected():
+    with pytest.raises(ValueError):
+        resolve_kokoro_lang("Klingon")
+    assert resolve_kokoro_lang("Portuguese") == "p"
+    assert resolve_kokoro_lang("en-GB") == "b"
+
+
+def test_roster_excludes_unsupported_languages():
+    assert len(KokoroTTSBackend.PRESET_VOICES) == 41
+    assert not [v for v in KokoroTTSBackend.PRESET_VOICES if v[0] in "jz"]
+    for code, voice in KokoroTTSBackend.KOKORO_DEFAULT_VOICE_BY_LANG_CODE.items():
+        assert voice in KokoroTTSBackend.PRESET_VOICES and voice[0] == code
+
+
+def test_long_text_is_split_into_sentence_chunks(fake_kokoro):
+    b = KokoroTTSBackend()
+    sentence = "This is a fairly ordinary sentence for the test. "
+    text = sentence * 30  # ~1500 chars
+    b.generate(text, voice="af_heart")
+    calls = fake_kokoro.instances[0].calls
+    assert len(calls) >= 4
+    assert all(len(c[0]) <= KokoroTTSBackend._MAX_CHUNK_CHARS for c in calls)
+
+
+def test_chunker_hard_wraps_text_without_sentence_breaks():
+    chunks = KokoroTTSBackend._chunk_text("word " * 200, 100)
+    assert len(chunks) > 1 and all(len(c) <= 100 for c in chunks)
+
+
+def test_output_peak_is_limited_not_clipped(monkeypatch):
+    class Loud(_FakePipeline):
+        def __call__(self, text, voice=None, speed=1, **_):
+            yield _FakeResult(torch.full((2400,), 3.0))
+    mod = types.ModuleType("kokoro")
+    mod.KPipeline = Loud
+    monkeypatch.setitem(sys.modules, "kokoro", mod)
+    wav = KokoroTTSBackend().generate("Loud.", voice="af_heart")
+    assert float(wav.abs().max()) <= KokoroTTSBackend._PEAK_LIMIT + 1e-6
+
+
+def test_speed_is_clamped(fake_kokoro):
+    KokoroTTSBackend().generate("Fast.", voice="af_heart", speed=9)
+    assert fake_kokoro.instances[0].calls[0][2] == KokoroTTSBackend._SPEED_RANGE[1]
 
 
 def test_pipelines_are_cached_per_language(fake_kokoro):
@@ -109,8 +171,8 @@ def test_empty_input_raises_clean_error(fake_kokoro):
 
 def test_unsupported_language_rejected(fake_kokoro):
     b = KokoroTTSBackend()
-    with pytest.raises(Exception):
-        b.generate("Bonjour.", voice="af_heart", language="fr")
+    with pytest.raises(ValueError):
+        b.generate("Konnichiwa.", voice="af_heart", language="Japanese")
 
 
 def test_licence_registry_pins_apache_revision():
