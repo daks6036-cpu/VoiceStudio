@@ -118,6 +118,10 @@ dependencies = [
     # the exact wheel because the project is in developer preview and the
     # 0.x API is explicitly unstable.
     "kittentts @ https://github.com/KittenML/KittenTTS/releases/download/0.8.1/kittentts-0.8.1-py3-none-any.whl",
+    # Kokoro-82M: the default engine. Apache-2.0 package and weights (the
+    # model card and HF API metadata state Apache-2.0), so it is safe to ship
+    # commercially, unlike the CC-BY-NC OmniVoice weights.
+    "kokoro==0.9.4",
     # Invisible audio watermarking — embeds imperceptible neural watermarks
     # in AI-generated speech for provenance detection (SynthID-like).
     # MIT license, ~5ms per segment on CPU, 16-bit message payload.

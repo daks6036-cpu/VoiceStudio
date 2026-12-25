@@ -357,6 +357,13 @@ models:
     engines: [moss-tts-nano]
     size_gb: 0.4
 
+  - repo_id: "hexgrad/Kokoro-82M"
+    label: "Kokoro-82M (English, 11 preset voices, Apache-2.0, CPU or GPU)"
+    role: TTS
+    engines: [kokoro]
+    size_gb: 0.33
+    curated_on: [all]
+
   - repo_id: "KittenML/kitten-tts-mini-0.8"
     label: "KittenTTS (English, 8 preset voices, CPU realtime)"
     role: TTS

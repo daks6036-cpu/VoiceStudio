@@ -10,7 +10,7 @@ A uniform protocol for every TTS engine. Today we ship:
 
 Callers should use `get_active_tts_backend()` to pick the configured engine
 instead of importing a specific class. The selection is controlled by the
-`OMNIVOICE_TTS_BACKEND` env var (default: `"omnivoice"`).
+`OMNIVOICE_TTS_BACKEND` env var (default: `"kokoro"`, Apache-2.0).
 
 The protocol deliberately stays narrow: `generate(...)` returns a 1-channel
 tensor sampled at `sample_rate`. Streaming is left for a later pass — the
@@ -2635,6 +2635,102 @@ class MossTTSNanoBackend(TTSBackend):
         return wav
 
 
+# ── Kokoro-82M (Apache-2.0 weights — the default, legally clear engine) ─────
+
+
+class KokoroTTSBackend(TTSBackend):
+    """hexgrad/Kokoro-82M — 82M-parameter StyleTTS 2 / ISTFTNet model.
+
+    Licence: Apache-2.0 for the weights, stated on the model card and in the
+    Hugging Face API metadata (``cardData.license``); the ``kokoro`` package is
+    Apache-2.0. Unlike OmniVoice (CC-BY-NC weights, non-commercial), this
+    engine is safe to run in a commercial product. The repo's licence registry
+    pins the exact revision (see ``backend/config/model_licenses.json``).
+
+    Preset voices only: no reference-audio cloning, no instruct/voice design.
+    English (American ``a`` and British ``b`` voices) in this adapter.
+    """
+
+    id = "kokoro"
+    display_name = "Kokoro-82M (English, 11 preset voices, Apache-2.0)"
+    gpu_compat = ("cpu", "cuda")
+    supports_cloning = False
+    supports_voice_design = False
+    supports_num_step = False
+    supports_guidance_scale = False
+
+    REPO_ID = "hexgrad/Kokoro-82M"
+    PRESET_VOICES = [
+        "af_heart", "af_bella", "af_nicole", "af_sarah", "af_sky",
+        "am_adam", "am_michael",
+        "bf_emma", "bf_isabella", "bm_george", "bm_lewis",
+    ]
+    DEFAULT_VOICE = "af_heart"
+    _DEFAULT_SAMPLE_RATE = 24000
+
+    def __init__(self):
+        self._pipelines: dict[str, object] = {}
+
+    @classmethod
+    def is_available(cls) -> tuple[bool, str]:
+        try:
+            import kokoro  # noqa: F401
+            return True, "ready"
+        except ImportError as e:
+            return False, f"kokoro not installed: {e}"
+
+    @property
+    def sample_rate(self) -> int:
+        return self._DEFAULT_SAMPLE_RATE
+
+    @property
+    def supported_languages(self) -> list[str]:
+        return ["en"]
+
+    def _pipeline(self, lang_code: str):
+        """One KPipeline per language code ('a' US English, 'b' UK English)."""
+        if lang_code not in self._pipelines:
+            from kokoro import KPipeline
+            self._pipelines[lang_code] = _retry_once_with_fresh_hf_client(
+                lambda: KPipeline(lang_code=lang_code, repo_id=self.REPO_ID),
+                what="Kokoro",
+            )
+        return self._pipelines[lang_code]
+
+    def generate(self, text: str, **kw) -> torch.Tensor:
+        self._check_language(kw.get("language"))
+        import numpy as np
+
+        voice = kw.get("voice") or self.DEFAULT_VOICE
+        if voice not in self.PRESET_VOICES:
+            logger.info(
+                "Kokoro: unknown voice %r, falling back to %r. Valid: %s",
+                voice, self.DEFAULT_VOICE, self.PRESET_VOICES,
+            )
+            voice = self.DEFAULT_VOICE
+        speed = float(kw.get("speed", 1.0))
+        # Voice ids are <lang><gender>_<name>: 'a' = American, 'b' = British.
+        pipeline = self._pipeline(voice[0])
+
+        chunks: list = []
+        for result in pipeline(text.strip(), voice=voice, speed=speed):
+            audio = getattr(result, "audio", None)
+            if audio is None and isinstance(result, tuple) and len(result) >= 3:
+                audio = result[2]
+            if audio is None:
+                continue
+            if hasattr(audio, "detach"):
+                audio = audio.detach().cpu().numpy()
+            chunks.append(np.asarray(audio, dtype=np.float32).reshape(-1))
+        if not chunks:
+            raise TTSInputError(
+                "Kokoro: the input contains no speakable text (empty or "
+                "punctuation-only) — send at least one word."
+            )
+        wav = torch.from_numpy(np.concatenate(chunks)).float()
+        return wav.unsqueeze(0)
+
+
 # ── KittenTTS (lightweight English "Turbo" tier) ────────────────────────────
 
 
@@ -4340,6 +4436,7 @@ _REGISTRY: dict[str, type[TTSBackend]] = _LazyRegistry({
     "omnivoice":     OmniVoiceBackend,
     "cosyvoice":     CosyVoiceBackend,
     "kittentts":     KittenTTSBackend,
+    "kokoro":        KokoroTTSBackend,
     "mlx-audio":     MLXAudioBackend,
     "voxcpm2":       VoxCPM2Backend,
     "moss-tts-nano": MossTTSNanoBackend,
@@ -5016,7 +5113,7 @@ def active_backend_id() -> str:
     # Env var > persisted UI choice > default. Env wins so power-users can
     # pin a backend without the Settings picker silently undoing it.
     from core import prefs
-    return prefs.resolve("tts_backend", env="OMNIVOICE_TTS_BACKEND", default="omnivoice")
+    return prefs.resolve("tts_backend", env="OMNIVOICE_TTS_BACKEND", default="kokoro")
 
 
 # Cached active backend instance + its id (MM2-01). Without this, every call
