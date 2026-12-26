@@ -100,7 +100,7 @@ export function HeroScene({ progressRef }: { progressRef: ProgressRef }) {
         scene.add(shell);
         disposables.push(shellGeometry, shellMaterial);
 
-        // Floating solids on an orbit; scroll spreads the orbit outward.
+        // Floating solids on an orbit; scroll widens the orbit and speeds them up.
         const solidSpecs = [
           {
             geometry: new THREE.TorusKnotGeometry(0.42, 0.14, 160, 24),
@@ -123,6 +123,34 @@ export function HeroScene({ progressRef }: { progressRef: ProgressRef }) {
             rough: 0.4,
             opacity: 1,
           },
+          {
+            geometry: new THREE.DodecahedronGeometry(0.4, 0),
+            color: AURORA.violet,
+            metal: 0.5,
+            rough: 0.3,
+            opacity: 1,
+          },
+          {
+            geometry: new THREE.TorusGeometry(0.34, 0.09, 16, 48),
+            color: AURORA.cyan,
+            metal: 0.6,
+            rough: 0.2,
+            opacity: 1,
+          },
+          {
+            geometry: new THREE.ConeGeometry(0.3, 0.7, 6),
+            color: AURORA.amber,
+            metal: 0.3,
+            rough: 0.35,
+            opacity: 0.85,
+          },
+          {
+            geometry: new THREE.BoxGeometry(0.46, 0.46, 0.46),
+            color: AURORA.rose,
+            metal: 0.4,
+            rough: 0.2,
+            opacity: 0.9,
+          },
         ];
         const solids = solidSpecs.map((spec, i) => {
           const material = new THREE.MeshStandardMaterial({
@@ -135,8 +163,37 @@ export function HeroScene({ progressRef }: { progressRef: ProgressRef }) {
           const mesh = new THREE.Mesh(spec.geometry, material);
           scene.add(mesh);
           disposables.push(spec.geometry, material);
-          return { mesh, angle: (i / solidSpecs.length) * Math.PI * 2, phase: i * 1.3 };
+          return {
+            mesh,
+            angle: (i / solidSpecs.length) * Math.PI * 2,
+            phase: i * 1.3,
+            lift: 0.6 + (i % 3) * 0.35,
+          };
         });
+
+        // Swarm: 90 small spheres on tilted orbits, one InstancedMesh (one draw call).
+        const SWARM = 90;
+        const swarmGeometry = new THREE.SphereGeometry(0.035, 8, 6);
+        const swarmMaterial = new THREE.MeshBasicMaterial({
+          color: AURORA.cyan,
+          transparent: true,
+          opacity: 0.9,
+        });
+        const swarm = new THREE.InstancedMesh(swarmGeometry, swarmMaterial, SWARM);
+        scene.add(swarm);
+        disposables.push(swarmGeometry, swarmMaterial);
+
+        // Audio bars: 64 bars around the core that rise and fall like a waveform.
+        const BARS = 64;
+        const barGeometry = new THREE.BoxGeometry(0.03, 1, 0.03);
+        const barMaterial = new THREE.MeshBasicMaterial({
+          color: AURORA.violet,
+          transparent: true,
+          opacity: 0.8,
+        });
+        const bars = new THREE.InstancedMesh(barGeometry, barMaterial, BARS);
+        scene.add(bars);
+        disposables.push(barGeometry, barMaterial);
 
         // Particle halo on a Fibonacci sphere: an even spread with no clumping.
         const COUNT = 1800;
@@ -245,20 +302,52 @@ export function HeroScene({ progressRef }: { progressRef: ProgressRef }) {
 
           // Solids orbit; scroll widens the orbit and makes them spin faster.
           const orbit = 3.1 + progress * 1.3;
-          solids.forEach(({ mesh, angle, phase }, i) => {
+          solids.forEach(({ mesh, angle, phase, lift }, i) => {
             const a = angle + t * (0.22 + i * 0.05) + progress * 0.8;
             mesh.position.set(
               Math.cos(a) * orbit,
-              Math.sin(a * 1.3 + phase) * 0.9,
+              Math.sin(a * 1.3 + phase) * lift,
               Math.sin(a) * orbit * 0.55,
             );
-            mesh.rotation.x = t * (0.5 + i * 0.2);
+            mesh.rotation.x = t * (0.5 + i * 0.12);
             mesh.rotation.y = t * (0.4 + i * 0.15) + progress * 2;
           });
 
           rings.forEach((ring, i) => {
             ring.rotation.z = t * (0.12 + i * 0.05) * (i % 2 ? -1 : 1);
           });
+
+          // Swarm drifts on three tilted orbits.
+          const dummy = new THREE.Object3D();
+          for (let i = 0; i < SWARM; i++) {
+            const a = (i / SWARM) * Math.PI * 2 + t * (0.3 + (i % 3) * 0.08);
+            const r = 3.4 + progress * 1.2 + Math.sin(t + i) * 0.15;
+            const tilt = (i % 3) * 0.6;
+            dummy.position.set(
+              Math.cos(a) * r,
+              Math.sin(a) * r * Math.sin(tilt + 0.4),
+              Math.sin(a) * r * Math.cos(tilt),
+            );
+            dummy.scale.setScalar(0.7 + 0.6 * Math.abs(Math.sin(t * 2 + i)));
+            dummy.updateMatrix();
+            swarm.setMatrixAt(i, dummy.matrix);
+          }
+          swarm.instanceMatrix.needsUpdate = true;
+          swarm.rotation.y = spin * -0.4;
+
+          // Audio bars: height follows a travelling wave; the ring turns slowly.
+          for (let i = 0; i < BARS; i++) {
+            const a = (i / BARS) * Math.PI * 2;
+            const h = 0.18 + 0.32 * (0.5 + 0.5 * Math.sin(a * 4 - t * 4 + envelope * 2));
+            dummy.position.set(Math.cos(a) * 1.25, 0, Math.sin(a) * 1.25);
+            dummy.rotation.set(0, -a, 0);
+            dummy.scale.set(1, h * 2.2, 1);
+            dummy.updateMatrix();
+            bars.setMatrixAt(i, dummy.matrix);
+          }
+          bars.instanceMatrix.needsUpdate = true;
+          bars.rotation.y = spin * 0.3;
+          barMaterial.opacity = 0.8 - progress * 0.5;
 
           camera.position.z = 8 + progress * 3.5;
           haloMaterial.opacity = 0.85 - progress * 0.6;

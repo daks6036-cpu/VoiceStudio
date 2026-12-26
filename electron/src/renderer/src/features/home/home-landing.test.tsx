@@ -75,3 +75,25 @@ it('keeps the shell displacement bounded so the core never explodes', () => {
     expect(Math.abs(v)).toBeLessThanOrEqual(1);
   }
 });
+
+it('renders four feature cards, each with a decorative 3D object hidden from assistive tech', () => {
+  const { container } = render(<HomeLanding />);
+  const cards = container.querySelectorAll('.landing-features .landing-feature');
+  expect(cards).toHaveLength(4);
+  cards.forEach((card) => {
+    expect(card.getAttribute('href')).toMatch(/^\//);
+    expect(card.querySelector('.landing-obj')).toHaveAttribute('aria-hidden', 'true');
+  });
+  const shapes = Array.from(container.querySelectorAll('.landing-obj')).map((el) =>
+    Array.from(el.classList).find((c) => c.startsWith('landing-obj--')),
+  );
+  expect(new Set(shapes).size).toBe(4);
+});
+
+it('moves the cursor spotlight with the pointer', () => {
+  const { container } = render(<HomeLanding />);
+  const root = container.querySelector('.landing') as HTMLElement;
+  fireEvent.pointerMove(root, { clientX: 120, clientY: 80 });
+  expect(root.style.getPropertyValue('--spot-x')).toMatch(/px$/);
+  expect(root.style.getPropertyValue('--spot-y')).toMatch(/px$/);
+});

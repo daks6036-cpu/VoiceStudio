@@ -94,6 +94,75 @@ function Story({
   );
 }
 
+/** Feature grid: existing nav strings, each with its own CSS 3D object. */
+const FEATURES = [
+  { key: 'nav.gallery', to: '/gallery', shape: 'cube', accent: 'violet' },
+  { key: 'nav.batch_dub', to: '/batch', shape: 'orbit', accent: 'cyan' },
+  { key: 'nav.persona', to: '/personas', shape: 'sphere', accent: 'amber' },
+  { key: 'nav.api_activity', to: '/api-activity', shape: 'stack', accent: 'rose' },
+] as const;
+
+function Feature({
+  index,
+  label,
+  to,
+  shape,
+  accent,
+}: {
+  index: number;
+  label: string;
+  to: string;
+  shape: string;
+  accent: string;
+}) {
+  const [revealRef, visible] = useReveal<HTMLAnchorElement>();
+  const tilt = useTilt();
+  const setRef = useCallback(
+    (node: HTMLAnchorElement | null) => {
+      (revealRef as { current: HTMLElement | null }).current = node;
+      (tilt.ref as { current: HTMLElement | null }).current = node;
+    },
+    [revealRef, tilt.ref],
+  );
+  return (
+    <Link
+      ref={setRef}
+      to={to}
+      className={`landing-feature landing-story--${accent}${visible ? ' is-visible' : ''}`}
+      style={{ '--stagger': index } as CSSProperties}
+      onPointerMove={tilt.onMove}
+      onPointerLeave={tilt.onLeave}
+    >
+      <span className={`landing-obj landing-obj--${shape}`} aria-hidden="true">
+        {shape === 'cube' ? (
+          <>
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </>
+        ) : shape === 'stack' ? (
+          <>
+            <i />
+            <i />
+            <i />
+            <i />
+          </>
+        ) : shape === 'orbit' ? (
+          <>
+            <i />
+            <i />
+            <i />
+          </>
+        ) : null}
+      </span>
+      <span className="landing-feature-label">{label}</span>
+    </Link>
+  );
+}
+
 /**
  * Landing section at the top of Home: a 3D hero driven by pointer and scroll,
  * a reading-progress bar, tilt-on-hover feature stories, a capability strip
@@ -111,6 +180,13 @@ export function HomeLanding() {
     progressRef.current = progress;
     heroRef.current?.style.setProperty('--landing-progress', progress.toFixed(3));
   }, []);
+  const onSpotlight = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    const el = rootRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+  }, []);
   const onStoriesProgress = useCallback((progress: number) => {
     rootRef.current?.style.setProperty('--stories-progress', progress.toFixed(3));
   }, []);
@@ -118,7 +194,8 @@ export function HomeLanding() {
   useScrollProgress(storiesRef, onStoriesProgress);
 
   return (
-    <div ref={rootRef} className="landing">
+    <div ref={rootRef} className="landing" onPointerMove={onSpotlight}>
+      <div className="landing-spotlight" aria-hidden="true" />
       <div className="landing-reading-progress" aria-hidden="true" />
       <header ref={heroRef} className="landing-hero">
         <HeroScene progressRef={progressRef} />
@@ -154,6 +231,19 @@ export function HomeLanding() {
           ))}
         </div>
       </div>
+
+      <section className="landing-features">
+        {FEATURES.map((feature, index) => (
+          <Feature
+            key={feature.to}
+            index={index}
+            label={t(feature.key)}
+            to={feature.to}
+            shape={feature.shape}
+            accent={feature.accent}
+          />
+        ))}
+      </section>
 
       <div id="landing-stories" ref={storiesRef} className="landing-stories">
         {STORIES.map((story, index) => (
