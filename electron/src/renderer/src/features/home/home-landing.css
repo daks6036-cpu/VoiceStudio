@@ -158,9 +158,14 @@
   background: rgb(255 255 255 / 0.04);
 }
 
-.landing-ctas a:hover,
 .landing-story-link:hover {
   transform: translateY(-2px);
+}
+
+/* Magnetic CTAs: the pointer offset is written by landing-effects.tsx. */
+.landing-cta-primary,
+.landing-cta-secondary {
+  transform: translate(var(--mx, 0px), var(--my, 0px));
 }
 
 .landing-badges {
@@ -431,7 +436,10 @@
 
 /* Cursor spotlight: a soft glow that follows the pointer across the page. */
 
-.landing > *:not(.landing-spotlight):not(.landing-reading-progress) {
+.landing
+  > *:not(.landing-spotlight):not(.landing-reading-progress):not(.landing-blobs):not(
+    .landing-trail
+  ):not(.landing-ring) {
   position: relative;
   z-index: 1;
 }
@@ -624,5 +632,277 @@
     opacity: 1;
     translate: none;
     transform: none;
+  }
+}
+
+/* Ambient blobs: slow drifting colour behind the content. */
+.landing-blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-blob {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.32;
+  animation: landing-drift 18s ease-in-out infinite alternate;
+}
+
+.landing-blob--a {
+  top: -140px;
+  left: -90px;
+  background: var(--violet);
+}
+.landing-blob--b {
+  top: 35%;
+  right: -120px;
+  background: var(--cyan);
+  animation-duration: 22s;
+}
+.landing-blob--c {
+  bottom: -170px;
+  left: 38%;
+  background: var(--amber);
+  animation-duration: 26s;
+  opacity: 0.2;
+}
+
+@keyframes landing-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(70px, -50px) scale(1.15);
+  }
+}
+
+/* Cursor trail: dots eased by landing-effects.tsx. */
+.landing-trail {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-trail-dot {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, #ffffff 0%, var(--cyan) 45%, transparent 75%);
+  will-change: transform, opacity;
+}
+
+/* Progress ring: stroke driven by the stories' scroll progress. */
+.landing-ring {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.landing-ring circle {
+  fill: none;
+  stroke-width: 3;
+  stroke-dasharray: 1;
+}
+
+.landing-ring-track {
+  stroke: rgb(255 255 255 / 0.12);
+}
+
+.landing-ring-fill {
+  stroke: var(--cyan);
+  stroke-linecap: round;
+  stroke-dashoffset: calc(1 - var(--stories-progress, 0));
+  filter: drop-shadow(0 0 4px rgb(34 211 238 / 0.7));
+}
+
+/* Word reveal for the lede. */
+.landing-word {
+  display: inline-block;
+  opacity: 0;
+  animation: landing-word-in 0.6s ease forwards;
+  animation-delay: calc(var(--w) * 45ms + 150ms);
+}
+
+@keyframes landing-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Signal chain: nodes joined by connectors with travelling light. */
+.landing-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.landing-chain-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.landing-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgb(15 12 31 / 0.7);
+  color: var(--text) !important;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.landing-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+}
+
+.landing-node-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: landing-node-pulse 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.5s);
+}
+
+.landing-connector {
+  position: relative;
+  width: 36px;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgb(167 139 250 / 0.25);
+}
+
+.landing-connector i {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  animation: landing-pulse-travel 2.4s linear infinite;
+  animation-delay: calc(var(--i) * 0.6s);
+}
+
+@keyframes landing-pulse-travel {
+  from {
+    left: -30%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes landing-node-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 1;
+  }
+}
+
+/* Rotating conic border on feature cards, shown on hover. */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.landing-feature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0 62%,
+    rgb(var(--accent-rgb)) 78%,
+    transparent 92%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  animation: landing-angle 3s linear infinite;
+}
+
+.landing-feature {
+  position: relative;
+}
+
+.landing-feature:hover::before {
+  opacity: 1;
+}
+
+@keyframes landing-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-blob,
+  .landing-node-dot,
+  .landing-connector i,
+  .landing-feature::before {
+    animation: none;
+  }
+
+  .landing-word {
+    opacity: 1;
+    animation: none;
+  }
+
+  .landing-trail {
+    display: none;
+  }
+
+  .landing-cta-primary,
+  .landing-cta-secondary {
+    transform: none !important;
   }
 }

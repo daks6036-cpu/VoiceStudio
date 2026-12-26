@@ -97,3 +97,28 @@ it('moves the cursor spotlight with the pointer', () => {
   expect(root.style.getPropertyValue('--spot-x')).toMatch(/px$/);
   expect(root.style.getPropertyValue('--spot-y')).toMatch(/px$/);
 });
+
+it('adds the signal chain, progress ring, trail and ambient layers', () => {
+  const { container } = render(<HomeLanding />);
+  const nodes = container.querySelectorAll('.landing-chain .landing-node');
+  expect(nodes).toHaveLength(4);
+  expect(container.querySelectorAll('.landing-connector')).toHaveLength(3);
+  expect(container.querySelector('.landing-ring')).toHaveAttribute('aria-hidden', 'true');
+  expect(container.querySelectorAll('.landing-trail-dot')).toHaveLength(9);
+  expect(container.querySelectorAll('.landing-blob')).toHaveLength(3);
+});
+
+it('reveals the lede word by word without losing any word', () => {
+  const { container } = render(<HomeLanding />);
+  const lede = container.querySelector('.landing-lede') as HTMLElement;
+  // The test mock returns translation keys, so the lede is one word here.
+  expect(lede.querySelectorAll('.landing-word')).toHaveLength(1);
+  expect(lede.textContent?.trim()).toBe('landing.lede');
+});
+
+it('keeps the magnetic CTAs as real links', () => {
+  const { container } = render(<HomeLanding />);
+  const ctas = container.querySelectorAll('.landing-cta-primary, .landing-cta-secondary');
+  expect(ctas.length).toBe(4);
+  ctas.forEach((cta) => expect(cta.getAttribute('href')).toMatch(/^\//));
+});

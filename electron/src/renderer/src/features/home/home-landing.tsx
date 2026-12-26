@@ -9,6 +9,14 @@ import { useTranslation } from 'react-i18next';
 import { HeroScene } from './hero-scene';
 import { useReveal } from './scroll-reveal';
 import { useScrollProgress } from './use-scroll-progress';
+import {
+  AmbientBlobs,
+  CursorTrail,
+  MagneticLink,
+  ProgressRing,
+  SignalChain,
+  WordReveal,
+} from './landing-effects';
 import './home-landing.css';
 
 type StoryId = 'clone' | 'design' | 'dub';
@@ -197,19 +205,22 @@ export function HomeLanding() {
     <div ref={rootRef} className="landing" onPointerMove={onSpotlight}>
       <div className="landing-spotlight" aria-hidden="true" />
       <div className="landing-reading-progress" aria-hidden="true" />
+      <AmbientBlobs />
+      <CursorTrail rootRef={rootRef} />
+      <ProgressRing />
       <header ref={heroRef} className="landing-hero">
         <HeroScene progressRef={progressRef} />
         <div className="landing-hero-copy">
           <p className="landing-eyebrow">{t('landing.eyebrow')}</p>
           <h1>{t('landing.title')}</h1>
-          <p className="landing-lede">{t('landing.lede')}</p>
+          <WordReveal text={t('landing.lede')} className="landing-lede" />
           <div className="landing-ctas">
-            <Link to="/clone" className="landing-cta-primary">
+            <MagneticLink to="/clone" className="landing-cta-primary">
               {t('landing.ctaPrimary')}
-            </Link>
-            <Link to="/design" className="landing-cta-secondary">
+            </MagneticLink>
+            <MagneticLink to="/design" className="landing-cta-secondary">
               {t('landing.ctaSecondary')}
-            </Link>
+            </MagneticLink>
           </div>
           <ul className="landing-badges" aria-label={t('landing.badgesLabel')}>
             <li>{t('landing.badgeNoKey')}</li>
@@ -245,6 +256,8 @@ export function HomeLanding() {
         ))}
       </section>
 
+      <SignalChain />
+
       <div id="landing-stories" ref={storiesRef} className="landing-stories">
         {STORIES.map((story, index) => (
           <Story key={story.id} index={index} id={story.id} to={story.to} accent={story.accent} />
@@ -254,12 +267,12 @@ export function HomeLanding() {
       <section className="landing-finale" aria-label={t('landing.title')}>
         <h2>{t('landing.title')}</h2>
         <div className="landing-ctas">
-          <Link to="/clone" className="landing-cta-primary">
+          <MagneticLink to="/clone" className="landing-cta-primary">
             {t('landing.ctaPrimary')}
-          </Link>
-          <Link to="/design" className="landing-cta-secondary">
+          </MagneticLink>
+          <MagneticLink to="/design" className="landing-cta-secondary">
             {t('landing.ctaSecondary')}
-          </Link>
+          </MagneticLink>
         </div>
       </section>
     </div>
