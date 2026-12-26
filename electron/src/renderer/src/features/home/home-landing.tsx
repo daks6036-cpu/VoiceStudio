@@ -1,4 +1,9 @@
-import { useCallback, useRef } from 'react';
+import {
+  useCallback,
+  useRef,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { HeroScene } from './hero-scene';
@@ -6,21 +11,77 @@ import { useReveal } from './scroll-reveal';
 import { useScrollProgress } from './use-scroll-progress';
 import './home-landing.css';
 
-const STORIES = [
-  { id: 'clone', to: '/clone' },
-  { id: 'design', to: '/design' },
-  { id: 'dub', to: '/dub' },
+type StoryId = 'clone' | 'design' | 'dub';
+
+const STORIES: ReadonlyArray<{ id: StoryId; to: string; accent: 'violet' | 'cyan' | 'amber' }> = [
+  { id: 'clone', to: '/clone', accent: 'violet' },
+  { id: 'design', to: '/design', accent: 'cyan' },
+  { id: 'dub', to: '/dub', accent: 'amber' },
+];
+
+/** Existing app strings, so the capability strip needs no new translations. */
+const CAPABILITIES = [
+  { key: 'nav.clone', to: '/clone' },
+  { key: 'nav.design', to: '/design' },
+  { key: 'nav.dub', to: '/dub' },
+  { key: 'nav.transcribe', to: '/transcriptions' },
+  { key: 'nav.stories', to: '/stories' },
 ] as const;
 
-function Story({ index, id, to }: { index: number; id: (typeof STORIES)[number]['id']; to: string }) {
+/**
+ * Pointer tilt for a story card: writes --tilt-x / --tilt-y (degrees) so CSS
+ * does the 3D transform. Resets on leave; skipped for reduced motion.
+ */
+function useTilt() {
+  const ref = useRef<HTMLElement>(null);
+  const onMove = useCallback((event: ReactPointerEvent<HTMLElement>) => {
+    const el = ref.current;
+    if (!el || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = el.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+    const py = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    el.style.setProperty('--tilt-x', `${(-py * 10).toFixed(2)}deg`);
+    el.style.setProperty('--tilt-y', `${(px * 12).toFixed(2)}deg`);
+  }, []);
+  const onLeave = useCallback(() => {
+    const el = ref.current;
+    el?.style.setProperty('--tilt-x', '0deg');
+    el?.style.setProperty('--tilt-y', '0deg');
+  }, []);
+  return { ref, onMove, onLeave };
+}
+
+function Story({
+  index,
+  id,
+  to,
+  accent,
+}: {
+  index: number;
+  id: StoryId;
+  to: string;
+  accent: string;
+}) {
   const { t } = useTranslation();
-  const [ref, visible] = useReveal<HTMLElement>();
+  const [revealRef, visible] = useReveal<HTMLElement>();
+  const tilt = useTilt();
+  const setRef = useCallback(
+    (node: HTMLElement | null) => {
+      (revealRef as { current: HTMLElement | null }).current = node;
+      (tilt.ref as { current: HTMLElement | null }).current = node;
+    },
+    [revealRef, tilt.ref],
+  );
   return (
     <section
-      ref={ref}
-      className={`landing-story${visible ? ' is-visible' : ''}`}
+      ref={setRef}
+      className={`landing-story landing-story--${accent}${visible ? ' is-visible' : ''}`}
+      style={{ '--stagger': index } as CSSProperties}
+      onPointerMove={tilt.onMove}
+      onPointerLeave={tilt.onLeave}
       aria-labelledby={`landing-story-${id}`}
     >
+      <div className="landing-story-orb" aria-hidden="true" />
       <span className="landing-story-number" aria-hidden="true">
         {String(index + 1).padStart(2, '0')}
       </span>
@@ -35,21 +96,30 @@ function Story({ index, id, to }: { index: number; id: (typeof STORIES)[number][
 
 /**
  * Landing section at the top of Home: a 3D hero driven by pointer and scroll,
- * then scroll-revealed feature stories. Everything sits inside the app shell,
- * so the sidebar stays available on every screen.
+ * a reading-progress bar, tilt-on-hover feature stories, a capability strip
+ * that slides with the stories, and a closing call to action. Everything sits
+ * inside the app shell, so the sidebar stays available on every screen.
  */
 export function HomeLanding() {
   const { t } = useTranslation();
+  const rootRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const storiesRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
-  const onProgress = useCallback((progress: number) => {
+
+  const onHeroProgress = useCallback((progress: number) => {
     progressRef.current = progress;
     heroRef.current?.style.setProperty('--landing-progress', progress.toFixed(3));
   }, []);
-  useScrollProgress(heroRef, onProgress);
+  const onStoriesProgress = useCallback((progress: number) => {
+    rootRef.current?.style.setProperty('--stories-progress', progress.toFixed(3));
+  }, []);
+  useScrollProgress(heroRef, onHeroProgress);
+  useScrollProgress(storiesRef, onStoriesProgress);
 
   return (
-    <div className="landing">
+    <div ref={rootRef} className="landing">
+      <div className="landing-reading-progress" aria-hidden="true" />
       <header ref={heroRef} className="landing-hero">
         <HeroScene progressRef={progressRef} />
         <div className="landing-hero-copy">
@@ -74,11 +144,34 @@ export function HomeLanding() {
           {t('landing.scrollHint')}
         </a>
       </header>
-      <div id="landing-stories" className="landing-stories">
+
+      <div className="landing-capabilities" aria-hidden="true">
+        <div className="landing-capabilities-track">
+          {[...CAPABILITIES, ...CAPABILITIES].map((item, i) => (
+            <Link key={`${item.to}-${i}`} to={item.to} tabIndex={-1} className="landing-chip">
+              {t(item.key)}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div id="landing-stories" ref={storiesRef} className="landing-stories">
         {STORIES.map((story, index) => (
-          <Story key={story.id} index={index} id={story.id} to={story.to} />
+          <Story key={story.id} index={index} id={story.id} to={story.to} accent={story.accent} />
         ))}
       </div>
+
+      <section className="landing-finale" aria-label={t('landing.title')}>
+        <h2>{t('landing.title')}</h2>
+        <div className="landing-ctas">
+          <Link to="/clone" className="landing-cta-primary">
+            {t('landing.ctaPrimary')}
+          </Link>
+          <Link to="/design" className="landing-cta-secondary">
+            {t('landing.ctaSecondary')}
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,25 +1,64 @@
-/* Landing section on Home. Motion is progressive: scroll-driven animations
-   where the browser supports them, IntersectionObserver classes elsewhere,
-   and everything static under prefers-reduced-motion. */
+/* Landing section on Home. Aurora palette on a dark ink base. Motion is
+   progressive: scroll progress is written to CSS variables by JS (one value per
+   frame), and everything is static under prefers-reduced-motion. */
 
 .landing {
+  --ink: #07060f;
+  --ink-2: #0f0c1f;
+  --panel: rgb(20 16 40 / 0.72);
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --text: #f5f3ff;
+  --muted: #a5a3c2;
+  --line: rgb(167 139 250 / 0.2);
+  --stories-progress: 0;
+
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 3.5rem;
-  padding: 1.5rem 1.25rem 4rem;
+  padding: 0 1.25rem 4.5rem;
+  color: var(--text);
+  background:
+    radial-gradient(60% 40% at 15% 0%, rgb(139 92 246 / 0.16), transparent 70%),
+    radial-gradient(50% 35% at 90% 30%, rgb(34 211 238 / 0.1), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgb(251 191 36 / 0.08), transparent 70%), var(--ink);
+  border-radius: 28px;
+  overflow: hidden;
 }
+
+/* Reading progress across the stories, pinned to the top of the section. */
+.landing-reading-progress {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 3px;
+  margin: 0 -1.25rem;
+  background: linear-gradient(90deg, var(--violet), var(--cyan), var(--amber), var(--rose));
+  transform-origin: left center;
+  transform: scaleX(var(--stories-progress));
+}
+
+/* Hero */
 
 .landing-hero {
   --landing-progress: 0;
   position: relative;
   isolation: isolate;
-  min-height: min(80vh, 760px);
+  margin-top: 1.5rem;
+  min-height: min(82vh, 780px);
   display: grid;
   place-items: center;
   overflow: hidden;
   border-radius: 28px;
-  border: 1px solid rgb(148 163 184 / 0.18);
-  background: radial-gradient(120% 90% at 50% 0%, rgb(15 23 42) 0%, rgb(2 6 23) 70%);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(70% 60% at 50% 35%, rgb(139 92 246 / 0.35), transparent 70%),
+    radial-gradient(40% 40% at 78% 75%, rgb(34 211 238 / 0.18), transparent 70%),
+    linear-gradient(180deg, var(--ink-2), var(--ink));
+  box-shadow: 0 30px 80px -30px rgb(139 92 246 / 0.45);
 }
 
 .landing-scene {
@@ -38,8 +77,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 42%, rgb(94 234 212 / 0.28), transparent 58%),
-    radial-gradient(circle at 62% 72%, rgb(196 181 253 / 0.22), transparent 55%);
+    radial-gradient(circle at 50% 42%, rgb(139 92 246 / 0.45), transparent 52%),
+    radial-gradient(circle at 66% 70%, rgb(34 211 238 / 0.25), transparent 50%),
+    radial-gradient(circle at 34% 64%, rgb(251 191 36 / 0.15), transparent 45%);
   opacity: calc(1 - var(--landing-progress, 0) * 0.6);
 }
 
@@ -48,51 +88,51 @@
 }
 
 .landing-hero-copy {
-  max-width: 46rem;
+  max-width: 48rem;
   padding: 3rem 1.5rem 4.5rem;
   text-align: center;
-  transform: translateY(calc(var(--landing-progress, 0) * -48px));
+  transform: translateY(calc(var(--landing-progress, 0) * -56px))
+    scale(calc(1 - var(--landing-progress, 0) * 0.06));
   opacity: calc(1 - var(--landing-progress, 0) * 1.6);
 }
 
 .landing-eyebrow {
   margin: 0 0 1rem;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgb(94 234 212);
+  color: var(--cyan);
 }
 
 .landing-hero h1 {
-  margin: 0;
-  font-size: clamp(2.2rem, 5vw, 4.25rem);
-  line-height: 1.04;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  background: linear-gradient(120deg, #f8fafc 10%, #5eead4 55%, #c4b5fd 92%);
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, #ffffff 10%, #c4b5fd 45%, #67e8f9 75%, #fde68a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .landing-lede {
-  margin: 1.25rem auto 0;
-  max-width: 36rem;
+  margin: 0 auto 2rem;
+  max-width: 38rem;
   font-size: 1.05rem;
   line-height: 1.6;
-  color: rgb(203 213 225);
+  color: var(--muted);
 }
 
 .landing-ctas {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.75rem;
-  margin-top: 2rem;
+  justify-content: center;
 }
 
-.landing-cta-primary,
-.landing-cta-secondary {
+.landing-ctas a,
+.landing-story-link {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -100,43 +140,46 @@
   border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
 .landing-cta-primary {
-  background: linear-gradient(120deg, #5eead4, #c4b5fd);
-  color: #020617;
-  box-shadow: 0 10px 30px -10px rgb(94 234 212 / 0.6);
+  color: #120c24 !important;
+  background: linear-gradient(120deg, var(--amber), var(--rose) 55%, var(--violet));
+  box-shadow: 0 10px 30px -10px rgb(251 113 133 / 0.7);
 }
 
 .landing-cta-secondary {
-  border: 1px solid rgb(148 163 184 / 0.35);
-  color: #e2e8f0;
-  background: rgb(15 23 42 / 0.5);
+  color: var(--text) !important;
+  border: 1px solid rgb(196 181 253 / 0.4);
+  background: rgb(255 255 255 / 0.04);
 }
 
-.landing-cta-primary:hover,
-.landing-cta-secondary:hover {
+.landing-ctas a:hover,
+.landing-story-link:hover {
   transform: translateY(-2px);
 }
 
 .landing-badges {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.5rem;
+  justify-content: center;
   margin: 1.75rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .landing-badges li {
-  padding: 0.3rem 0.75rem;
+  padding: 0.35rem 0.8rem;
   border-radius: 999px;
   font-size: 0.8rem;
-  color: #cbd5e1;
-  background: rgb(30 41 59 / 0.6);
-  border: 1px solid rgb(148 163 184 / 0.2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: rgb(15 12 31 / 0.6);
 }
 
 .landing-scroll-hint {
@@ -145,92 +188,243 @@
   left: 50%;
   transform: translateX(-50%);
   font-size: 0.8rem;
-  color: rgb(148 163 184);
+  color: var(--muted);
   text-decoration: none;
-  opacity: calc(1 - var(--landing-progress, 0) * 3);
+  opacity: calc(1 - var(--landing-progress, 0) * 2);
 }
+
+.landing-scroll-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 22px;
+  margin: 0.4rem auto 0;
+  background: linear-gradient(var(--cyan), transparent);
+  animation: landing-drip 1.8s ease-in-out infinite;
+}
+
+@keyframes landing-drip {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Capability strip: slides left as the stories scroll past. */
+
+.landing-capabilities {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.landing-capabilities-track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  transform: translateX(calc(var(--stories-progress, 0) * -50%));
+  will-change: transform;
+}
+
+.landing-chip {
+  padding: 0.6rem 1.1rem;
+  border-radius: 14px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: var(--text) !important;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgb(139 92 246 / 0.16), rgb(34 211 238 / 0.06));
+}
+
+.landing-chip:nth-child(3n + 2) {
+  background: linear-gradient(135deg, rgb(34 211 238 / 0.16), rgb(251 191 36 / 0.05));
+}
+
+.landing-chip:nth-child(3n) {
+  background: linear-gradient(135deg, rgb(251 191 36 / 0.14), rgb(251 113 133 / 0.05));
+}
+
+/* Stories: tilt cards with a reveal stagger. */
 
 .landing-stories {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  perspective: 1000px;
 }
 
 .landing-story {
+  --accent-rgb: 139 92 246;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --stagger: 0;
   position: relative;
-  padding: 1.75rem;
+  overflow: hidden;
+  padding: 1.75rem 1.5rem 1.5rem;
   border-radius: 22px;
-  border: 1px solid rgb(148 163 184 / 0.18);
-  background: linear-gradient(160deg, rgb(15 23 42 / 0.85), rgb(2 6 23 / 0.85));
+  border: 1px solid rgb(var(--accent-rgb) / 0.3);
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.7s ease,
+    border-color 0.25s ease;
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  translate: 0 28px;
+  box-shadow: 0 20px 50px -28px rgb(var(--accent-rgb) / 0.6);
 }
 
 .landing-story.is-visible {
   opacity: 1;
-  transform: none;
+  translate: 0 0;
+  transition-delay: calc(var(--stagger) * 120ms);
+}
+
+.landing-story:hover {
+  border-color: rgb(var(--accent-rgb) / 0.7);
+  box-shadow: 0 26px 60px -24px rgb(var(--accent-rgb) / 0.8);
+}
+
+.landing-story--violet {
+  --accent-rgb: 139 92 246;
+}
+.landing-story--cyan {
+  --accent-rgb: 34 211 238;
+}
+.landing-story--amber {
+  --accent-rgb: 251 191 36;
+}
+
+.landing-story-orb {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgb(var(--accent-rgb) / 0.9),
+    rgb(var(--accent-rgb) / 0.15) 60%,
+    transparent 70%
+  );
+  filter: blur(2px);
+  transform: translate3d(calc(var(--tilt-y) * -1.2), calc(var(--tilt-x) * 1.2), 40px);
+  transition: transform 0.25s ease;
+  pointer-events: none;
 }
 
 .landing-story-number {
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  color: rgb(94 234 212);
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--accent-rgb));
+  letter-spacing: 0.1em;
 }
 
 .landing-story h2 {
-  margin: 0.5rem 0 0.5rem;
+  margin: 0 0 0.6rem;
   font-size: 1.2rem;
   font-weight: 650;
+  color: var(--text);
 }
 
 .landing-story p {
-  margin: 0;
+  margin: 0 0 1.25rem;
   font-size: 0.95rem;
   line-height: 1.55;
-  color: rgb(203 213 225);
+  color: var(--muted);
 }
 
 .landing-story-link {
-  display: inline-block;
-  margin-top: 1rem;
-  font-weight: 600;
-  color: #5eead4;
-  text-decoration: none;
+  color: #0b0817 !important;
+  background: rgb(var(--accent-rgb));
 }
 
-@supports (animation-timeline: view()) {
-  .landing-story {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    animation: landing-rise linear both;
-    animation-timeline: view();
-    animation-range: entry 5% cover 35%;
-  }
+.landing-story-link:hover {
+  box-shadow: 0 10px 26px -10px rgb(var(--accent-rgb) / 0.9);
 }
 
-@keyframes landing-rise {
-  from {
-    opacity: 0;
-    transform: translateY(44px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Closing call to action. */
+
+.landing-finale {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(60% 80% at 50% 0%, rgb(139 92 246 / 0.3), transparent 70%),
+    radial-gradient(40% 60% at 100% 100%, rgb(251 191 36 / 0.16), transparent 70%), var(--ink-2);
 }
 
+.landing-finale h2 {
+  margin: 0;
+  max-width: 40rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+/* Reduced motion: keep layout and colour, drop movement. */
 @media (prefers-reduced-motion: reduce) {
   .landing-story,
-  .landing-cta-primary,
-  .landing-cta-secondary {
+  .landing-story.is-visible {
     opacity: 1;
+    translate: none;
     transform: none;
     transition: none;
+  }
+
+  .landing-story-orb,
+  .landing-ctas a,
+  .landing-story-link {
+    transition: none;
+    transform: none !important;
+  }
+
+  .landing-capabilities-track {
+    transform: none;
+  }
+
+  .landing-scroll-hint::after {
     animation: none;
   }
-  .landing-scene-fallback {
+
+  .landing-hero-copy {
+    transform: none;
     opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .landing {
+    gap: 2.5rem;
+    padding: 0 0.75rem 3rem;
+  }
+
+  .landing-reading-progress {
+    margin: 0 -0.75rem;
+  }
+
+  .landing-hero {
+    min-height: 70vh;
   }
 }
