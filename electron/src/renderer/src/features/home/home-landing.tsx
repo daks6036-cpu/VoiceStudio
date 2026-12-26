@@ -3,6 +3,7 @@ import {
   useRef,
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -11,8 +12,11 @@ import { useReveal } from './scroll-reveal';
 import { useScrollProgress } from './use-scroll-progress';
 import {
   AmbientBlobs,
-  CursorTrail,
+  FloatingGlyphs,
   MagneticLink,
+  WaveBars,
+  WaveDivider,
+  CursorTrail,
   ProgressRing,
   SignalChain,
   WordReveal,
@@ -50,6 +54,8 @@ function useTilt() {
     const py = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
     el.style.setProperty('--tilt-x', `${(-py * 10).toFixed(2)}deg`);
     el.style.setProperty('--tilt-y', `${(px * 12).toFixed(2)}deg`);
+    el.style.setProperty('--glow-x', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--glow-y', `${event.clientY - rect.top}px`);
   }, []);
   const onLeave = useCallback(() => {
     const el = ref.current;
@@ -95,9 +101,9 @@ function Story({
       </span>
       <h2 id={`landing-story-${id}`}>{t(`landing.stories.${id}.title`)}</h2>
       <p>{t(`landing.stories.${id}.body`)}</p>
-      <Link to={to} className="landing-story-link">
+      <MagneticLink to={to} className="landing-story-link">
         {t(`landing.stories.${id}.cta`)}
-      </Link>
+      </MagneticLink>
     </section>
   );
 }
@@ -171,6 +177,21 @@ function Feature({
   );
 }
 
+/** Closing band: fades and scales in once it is on screen. */
+function FinaleReveal({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  const [ref, visible] = useReveal<HTMLElement>();
+  return (
+    <section
+      ref={ref}
+      className={`landing-finale${visible ? ' is-visible' : ''}`}
+      aria-label={t('landing.title')}
+    >
+      {children}
+    </section>
+  );
+}
+
 /**
  * Landing section at the top of Home: a 3D hero driven by pointer and scroll,
  * a reading-progress bar, tilt-on-hover feature stories, a capability strip
@@ -194,6 +215,14 @@ export function HomeLanding() {
     const rect = el.getBoundingClientRect();
     el.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
     el.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+    el.style.setProperty(
+      '--pointer-x',
+      ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5).toFixed(3),
+    );
+    el.style.setProperty(
+      '--pointer-y',
+      ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5).toFixed(3),
+    );
   }, []);
   const onStoriesProgress = useCallback((progress: number) => {
     rootRef.current?.style.setProperty('--stories-progress', progress.toFixed(3));
@@ -206,6 +235,7 @@ export function HomeLanding() {
       <div className="landing-spotlight" aria-hidden="true" />
       <div className="landing-reading-progress" aria-hidden="true" />
       <AmbientBlobs />
+      <FloatingGlyphs />
       <CursorTrail rootRef={rootRef} />
       <ProgressRing />
       <header ref={heroRef} className="landing-hero">
@@ -214,6 +244,7 @@ export function HomeLanding() {
           <p className="landing-eyebrow">{t('landing.eyebrow')}</p>
           <h1>{t('landing.title')}</h1>
           <WordReveal text={t('landing.lede')} className="landing-lede" />
+          <WaveBars />
           <div className="landing-ctas">
             <MagneticLink to="/clone" className="landing-cta-primary">
               {t('landing.ctaPrimary')}
@@ -228,10 +259,21 @@ export function HomeLanding() {
             <li>{t('landing.badgeLicence')}</li>
           </ul>
         </div>
-        <a className="landing-scroll-hint" href="#landing-stories">
+        <a
+          className="landing-scroll-hint"
+          href="#landing-stories"
+          onClick={(event) => {
+            const target = document.getElementById('landing-stories');
+            if (!target || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+            event.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+        >
           {t('landing.scrollHint')}
         </a>
       </header>
+
+      <WaveDivider />
 
       <div className="landing-capabilities" aria-hidden="true">
         <div className="landing-capabilities-track">
@@ -264,7 +306,7 @@ export function HomeLanding() {
         ))}
       </div>
 
-      <section className="landing-finale" aria-label={t('landing.title')}>
+      <FinaleReveal>
         <h2>{t('landing.title')}</h2>
         <div className="landing-ctas">
           <MagneticLink to="/clone" className="landing-cta-primary">
@@ -274,7 +316,7 @@ export function HomeLanding() {
             {t('landing.ctaSecondary')}
           </MagneticLink>
         </div>
-      </section>
+      </FinaleReveal>
     </div>
   );
 }

@@ -216,3 +216,47 @@ export function AmbientBlobs() {
     </div>
   );
 }
+
+/** Equaliser bars under the lede: decorative, animated in CSS with staggered delays. */
+export function WaveBars({ count = 24 }: { count?: number }) {
+  return (
+    <div className="landing-wavebars" aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => (
+        <span key={i} style={{ '--i': i } as CSSProperties} />
+      ))}
+    </div>
+  );
+}
+
+/** Small shapes that drift at different depths as the stories scroll past. */
+export function FloatingGlyphs() {
+  return (
+    <div className="landing-glyphs" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, i) => (
+        <span
+          key={i}
+          className={`landing-glyph landing-glyph--${i % 4}`}
+          style={{ '--i': i, '--depth': (i % 4) + 1 } as CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Wave divider between the hero and the content, looping sideways. */
+export function WaveDivider() {
+  return (
+    <svg
+      className="landing-wave"
+      viewBox="0 0 1440 80"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0 40 C 180 0, 360 80, 540 40 S 900 0, 1080 40 S 1350 80, 1440 40 L1440 80 L0 80 Z" />
+      <path
+        className="landing-wave-2"
+        d="M0 50 C 200 90, 380 10, 600 50 S 960 90, 1200 50 S 1380 20, 1440 50 L1440 80 L0 80 Z"
+      />
+    </svg>
+  );
+}

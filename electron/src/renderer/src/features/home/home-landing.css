@@ -906,3 +906,613 @@
     transform: none !important;
   }
 }
+
+/* ===== Batch: 30 landing ideas (decorative; reduced motion switches them off) ===== */
+
+/* 1. Hue-drifting atmosphere, 2. pointer parallax of the blobs. */
+.landing-blobs {
+  translate: calc(var(--pointer-x, 0) * -40px) calc(var(--pointer-y, 0) * -30px);
+  transition: translate 0.6s ease-out;
+  animation: landing-hue 28s linear infinite;
+}
+
+@keyframes landing-hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* 3. Grain overlay across the whole landing (SVG noise, no image file). */
+.landing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* 4. Starfield in the hero, twinkling at different rates. */
+.landing-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 38% 74%, #c4b5fd, transparent),
+    radial-gradient(1.5px 1.5px at 64% 14%, #67e8f9, transparent),
+    radial-gradient(1px 1px at 86% 58%, #fff, transparent),
+    radial-gradient(1px 1px at 52% 88%, #fde68a, transparent),
+    radial-gradient(1.5px 1.5px at 24% 48%, #fff, transparent);
+  animation: landing-twinkle 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes landing-twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 5. Perspective floor grid under the hero. */
+.landing-hero::after {
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -18%;
+  height: 55%;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(139 92 246 / 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(139 92 246 / 0.28) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(transparent, #000 70%);
+  animation: landing-floor 6s linear infinite;
+}
+
+@keyframes landing-floor {
+  to {
+    background-position: 0 48px;
+  }
+}
+
+/* 6. Eyebrow accent line that grows in. */
+.landing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.landing-eyebrow::before,
+.landing-eyebrow::after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+  animation: landing-grow 2.4s ease-in-out infinite alternate;
+}
+
+.landing-eyebrow::after {
+  transform: scaleX(-1);
+}
+
+@keyframes landing-grow {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* 7. Gradient headline that slowly shifts. */
+.landing-hero h1 {
+  background-size: 200% 100%;
+  animation: landing-headline 8s ease-in-out infinite alternate;
+}
+
+@keyframes landing-headline {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* 8. Hero copy rises in on load, child by child. */
+.landing-hero-copy > * {
+  animation: landing-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.landing-hero-copy > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.landing-hero-copy > *:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.landing-hero-copy > *:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.landing-hero-copy > *:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 9. Badges glow in turn. */
+.landing-badges li {
+  animation: landing-badge-glow 4s ease-in-out infinite;
+}
+
+.landing-badges li:nth-child(2) {
+  animation-delay: 1.3s;
+}
+.landing-badges li:nth-child(3) {
+  animation-delay: 2.6s;
+}
+
+@keyframes landing-badge-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(34 211 238 / 0);
+  }
+  50% {
+    box-shadow: 0 0 14px 0 rgb(34 211 238 / 0.35);
+  }
+}
+
+/* 10. Equaliser bars under the lede. */
+.landing-wavebars {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 28px;
+  margin-top: 1.25rem;
+}
+
+.landing-wavebars span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(var(--cyan), var(--violet));
+  transform-origin: center;
+  animation: landing-bar 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+@keyframes landing-bar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* 11. Wave divider between hero and content. */
+.landing-wave {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin: -30px 0 -20px;
+}
+
+.landing-wave path {
+  fill: rgb(139 92 246 / 0.14);
+  animation: landing-wave-x 9s ease-in-out infinite alternate;
+}
+
+.landing-wave .landing-wave-2 {
+  fill: rgb(34 211 238 / 0.1);
+  animation-duration: 12s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes landing-wave-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-60px);
+  }
+}
+
+/* 12. Floating glyphs: scroll parallax (translate) plus gentle float (transform). */
+.landing-glyphs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-glyph {
+  position: absolute;
+  left: calc(var(--i) * 11% + 4%);
+  top: calc(var(--i) * 9% + 8%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(167 139 250 / 0.6);
+  translate: 0 calc(var(--stories-progress, 0) * -60px * var(--depth, 1));
+  animation: landing-float 7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+
+.landing-glyph--1 {
+  width: 8px;
+  height: 8px;
+  border: none;
+  background: var(--cyan);
+}
+
+.landing-glyph--2 {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  transform: rotate(45deg);
+  border-color: rgb(251 191 36 / 0.6);
+}
+
+.landing-glyph--3 {
+  width: 10px;
+  height: 10px;
+  border: none;
+  background: var(--rose);
+  opacity: 0.6;
+}
+
+@keyframes landing-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(20deg);
+  }
+}
+
+/* 13. Feature icons drift at a different depth from their cards. */
+.landing-feature .landing-obj {
+  translate: 0 calc(var(--stories-progress, 0) * -10px);
+}
+
+/* 14. Per-card mouse glow, positioned by tilt (--glow-x / --glow-y). */
+.landing-story,
+.landing-feature {
+  background:
+    radial-gradient(
+      240px circle at var(--glow-x, 50%) var(--glow-y, 0%),
+      rgb(var(--accent-rgb) / 0.18),
+      transparent 60%
+    ),
+    var(--panel);
+}
+
+/* 15. Diagonal sheen sweep across cards on hover. */
+.landing-story::after,
+.landing-feature::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgb(255 255 255 / 0.12) 50%,
+    transparent 60%
+  );
+  translate: -120% 0;
+  transition: translate 0.9s ease;
+}
+
+.landing-story:hover::after,
+.landing-feature:hover::after {
+  translate: 120% 0;
+}
+
+/* 16. Conic rotating border on story cards (same mechanism as the feature cards). */
+.landing-story::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0 62%,
+    rgb(var(--accent-rgb)) 78%,
+    transparent 92%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  animation: landing-angle 3s linear infinite;
+}
+
+.landing-story:hover::before {
+  opacity: 1;
+}
+
+/* 17. Neon story number on hover. */
+.landing-story-number {
+  transition:
+    text-shadow 0.3s ease,
+    letter-spacing 0.3s ease;
+}
+
+.landing-story:hover .landing-story-number {
+  text-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.9);
+  letter-spacing: 0.16em;
+}
+
+/* 18. Story links use the magnetic offset too. */
+.landing-story-link {
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+}
+
+/* 19. Ripple on press for CTAs. */
+.landing-ctas a,
+.landing-story-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-ctas a::after,
+.landing-story-link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.landing-ctas a:active::after,
+.landing-story-link:active::after {
+  animation: landing-ripple 0.6s ease-out;
+}
+
+@keyframes landing-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(28);
+    opacity: 0;
+  }
+}
+
+/* 20. Light shimmer across the primary CTA. */
+.landing-cta-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.35) 50%,
+    transparent 65%
+  );
+  translate: -100% 0;
+  animation: landing-shimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes landing-shimmer {
+  0%,
+  60% {
+    translate: -100% 0;
+  }
+  100% {
+    translate: 100% 0;
+  }
+}
+
+/* 21. Chips lift and light up on hover. */
+.landing-chip {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.landing-chip:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 22px -12px rgb(34 211 238 / 0.8);
+}
+
+/* 22. Chain nodes arrive one after another. */
+.landing-chain-step {
+  animation: landing-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.landing-chain-step:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.landing-chain-step:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.landing-chain-step:nth-child(3) {
+  animation-delay: 0.25s;
+}
+.landing-chain-step:nth-child(4) {
+  animation-delay: 0.35s;
+}
+.landing-chain-step:nth-child(5) {
+  animation-delay: 0.45s;
+}
+.landing-chain-step:nth-child(6) {
+  animation-delay: 0.55s;
+}
+.landing-chain-step:nth-child(7) {
+  animation-delay: 0.65s;
+}
+
+/* 23. Finale fades and scales in when visible (set by FinaleReveal). */
+.landing-finale {
+  position: relative;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  overflow: hidden;
+}
+
+.landing-finale.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 24. Conic border on the finale band. */
+.landing-finale::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0 55%,
+    var(--violet) 70%,
+    var(--cyan) 80%,
+    transparent 92%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: landing-angle 5s linear infinite;
+}
+
+/* 25. Visible focus for keyboard users. */
+.landing a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* 26. Reading-progress bar glows. */
+.landing-reading-progress {
+  box-shadow: 0 0 12px rgb(34 211 238 / 0.6);
+}
+
+/* 27. Soft selection colour. */
+.landing ::selection {
+  background: rgb(139 92 246 / 0.45);
+  color: #fff;
+}
+
+/* 28. Lighter shadows on wide screens, deeper on hover. */
+.landing-story:hover,
+.landing-feature:hover {
+  box-shadow: 0 30px 60px -28px rgb(var(--accent-rgb) / 0.85);
+}
+
+/* 29. Scroll-linked tint on the stories grid. */
+.landing-stories {
+  filter: saturate(calc(0.8 + var(--stories-progress, 0) * 0.5));
+}
+
+/* 30. Scroll-linked fade of the hero halo into the page. */
+.landing-hero {
+  box-shadow: 0 30px 80px -30px rgb(139 92 246 / calc(0.45 - var(--landing-progress, 0) * 0.3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-blobs,
+  .landing-hero::before,
+  .landing-hero::after,
+  .landing-eyebrow::before,
+  .landing-eyebrow::after,
+  .landing-hero h1,
+  .landing-hero-copy > *,
+  .landing-badges li,
+  .landing-wavebars span,
+  .landing-wave path,
+  .landing-glyph,
+  .landing-story::before,
+  .landing-cta-primary::before,
+  .landing-finale::before,
+  .landing-chain-step {
+    animation: none !important;
+  }
+
+  .landing-glyph {
+    translate: none;
+  }
+
+  .landing-blobs,
+  .landing-story::after,
+  .landing-feature::after,
+  .landing-feature .landing-obj,
+  .landing-story-link,
+  .landing-chip,
+  .landing-chip:hover {
+    transition: none !important;
+    translate: none !important;
+  }
+
+  .landing-chip:hover,
+  .landing-story-link {
+    transform: none !important;
+  }
+
+  .landing-finale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .landing-ctas a:active::after,
+  .landing-story-link:active::after {
+    animation: none;
+  }
+}
+
+/* Keep the hero copy above the starfield and floor grid. */
+.landing-hero-copy {
+  position: relative;
+  z-index: 1;
+}
